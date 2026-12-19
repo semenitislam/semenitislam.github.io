@@ -612,6 +612,7 @@ body:has(#v-dzikir.on) .dzfz{display:flex}.dzfz button{border:0;background:none;
 .dzsp{width:40px;flex:none}.dzbar .dzrb{width:40px;min-width:40px!important;height:36px;justify-content:center}.dzbar .dzrb svg{width:19px!important;height:19px!important}
 .dztb #dzInfo{white-space:nowrap;font-weight:600}
 .dzbar .dzcnt{flex:1!important;height:44px!important;justify-content:center}.dzbar{flex-wrap:wrap}
+[data-play].on{background:var(--acc)!important;color:#fff!important}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1012,13 +1013,13 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 let S={tab:"beranda",city:0,dzm:new Date().getHours()<15?"pagi":"petang",dz:{},dzDay:today(),tb:{p:0,t:33,n:0,total:0},doaC:"Semua"};
 const saved=store.get('state',null);if(saved)S=Object.assign(S,saved);
 const DEFSET={name:"Hamba Allah",method:"kemenag",asr:1,hj:0,adj:{Subuh:0,Dzuhur:0,Ashar:0,Maghrib:0,Isya:0},
- notif:{Subuh:"makkah",Terbit:"off",Dzuhur:"makkah",Ashar:"makkah",Maghrib:"makkah",Isya:"makkah"},preP:{Subuh:10,Terbit:0,Dzuhur:10,Ashar:10,Maghrib:10,Isya:10},sound:"makkah",
+ notif:{Subuh:"a1",Terbit:"off",Dzuhur:"a1",Ashar:"a1",Maghrib:"a1",Isya:"a1"},preP:{Subuh:10,Terbit:0,Dzuhur:10,Ashar:10,Maghrib:10,Isya:10},sound:"a1",
  rem:{pagi:{on:true,t:"05:30"},petang:{on:true,t:"16:30"},tidur:{on:false,t:"21:30"},kahfi:{on:true},senkam:{on:true}},
  theme:"system",arz:.8,lat:true,tr:true,vib:true,lang:"id"};
 S.set=Object.assign({},DEFSET,S.set||{});
 for(const k of ["adj","notif","rem","preP"])S.set[k]=Object.assign({},DEFSET[k],S.set[k]||{});
 if(!S.set.arzV2){S.set.arz=.8;S.set.arzV2=1}
-for(const k in S.set.notif)if(S.set.notif[k]==="adzan")S.set.notif[k]=S.set.sound||"makkah";
+for(const k in S.set.notif)if(S.set.notif[k]==="adzan")S.set.notif[k]=S.set.sound||"a1";
 S.qBm=S.qBm||[];S.qTab=S.qTab||"surat";S.qMode=S.qMode||"tr";S.psub=null;S.dzT=S.dzT||{};
 S.log=S.log||{};S.tb.all=S.tb.all||0;if(S.tb.day!==today()){S.tb.total=0;S.tb.day=today()}
 if(S.dzDay!==today()){S.dz={};S.dzDay=today()}
@@ -1330,7 +1331,14 @@ const BELL={adzan:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="currentC
  beep:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="currentColor"/><path d="M10 20.5a2 2 0 0 0 4 0" stroke="currentColor" stroke-width="2" fill="none"/>',
  vib:'<rect x="8" y="3" width="8" height="18" rx="2" fill="currentColor"/><path d="M4 8v8M20 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
  off:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
-const ADZAN=[["makkah","Adzan Makkah","Masjidil Haram"],["madinah","Adzan Madinah","Masjid Nabawi"],["aqsa","Adzan Al-Aqsa","Baitul Maqdis"],["mesir","Adzan Mesir","Gaya Kairo"],["nusantara","Adzan Nusantara","Gaya masjid di Indonesia"]];
+const ADZAN=[["a1","Adzan merdu","Aaqib Azeez · 1:27"],["a2","Masjid Hassan II, Maroko","Rekaman langsung dari masjid · 2:56"],["a4","Adzan pendek","0:42"],["a3","Adzan singkat","0:27"]];
+const ADZOLD={makkah:1,madinah:1,aqsa:1,mesir:1,nusantara:1};
+{const st=S.set;for(const p in st.notif)if(ADZOLD[st.notif[p]])st.notif[p]='a1';if(st.lastN)for(const p in st.lastN)if(ADZOLD[st.lastN[p]])st.lastN[p]='a1';if(ADZOLD[st.sound])st.sound='a1'}
+let ADZAU=null,ADZK=null;
+function adzPlay(k,el){if(ADZAU&&ADZK===k&&!ADZAU.paused){ADZAU.pause();ADZK=null;document.querySelectorAll('[data-play].on').forEach(b=>b.classList.remove('on'));return}
+  if(ADZAU)ADZAU.pause();ADZAU=new Audio('audio/adzan/'+k+'.mp3');ADZK=k;ADZAU.play().catch(()=>toast('Ketuk sekali lagi untuk memutar'));
+  document.querySelectorAll('[data-play].on').forEach(b=>b.classList.remove('on'));if(el)el.classList.add('on');ADZAU.onended=()=>{ADZK=null;el&&el.classList.remove('on')}}
+function adzStop(){if(ADZAU){ADZAU.pause();ADZK=null}}
 const ALERT=[["beep","Bunyi notifikasi","Nada pendek bawaan ponsel"],["vib","Getar saja","Tanpa suara"],["off","Nonaktif","Tanpa pengingat"]];
 const isAdzan=m=>ADZAN.some(a=>a[0]===m);
 const modeName=m=>(ADZAN.concat(ALERT).find(a=>a[0]===m)||[0,'Nonaktif'])[1];
@@ -1366,7 +1374,7 @@ function renderProfile(){
     <div class="stats"><div><b>${streak()}</b><span>Hari beruntun</span></div><div><b>${sess}</b><span>Sesi dzikir</span></div><div><b>${S.tb.all.toLocaleString('id-ID')}</b><span>Total tasbih</span></div></div>
     <div class="gh">Tampilan</div><div class="thm">${[['light','Terang','<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'],['dark','Gelap','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],['system','Otomatis','<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/>']].map(([k,l,ic])=>`<button data-thm="${k}" class="${st.theme===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join('')}</div>
     <div class="gh">Pengaturan</div><div class="grp">
-     ${row('','bell','#0e9f6e','Adzan & notifikasi',onA+' dari 5 aktif','Suara Makkah, Madinah, dan lainnya','data-psub="adzan"')}
+     ${row('','bell','#0e9f6e','Adzan & notifikasi',onA+' dari 5 aktif','Pilih suara adzan dan pengingat','data-psub="adzan"')}
      ${row('','clock','#4c6ef5','Jadwal sholat',CITIES[S.city][0],(METHODS[st.method]||METHODS.kemenag).n,'data-psub="jadwal"')}
      ${row('','heart','#e64980','Pengingat amalan',onR+' aktif','Dzikir, Al-Kahfi, puasa sunnah','data-psub="amal"')}
      ${row('','quran','#14a3b8','Al-Qur\'an',S.qMode==='mushaf'?'Mushaf':'Terjemahan','Mode baca, ukuran teks, penanda','data-psub="quran"')}
@@ -1392,7 +1400,7 @@ function renderProfile(){
       ${pushCard()}<div style="height:14px"></div>
       <div id="adzBoxP">${adzRows(null,true)}</div>
       <div class="gh">Atur semua sekaligus</div><div class="grp">${row('allsound','bell','#e64980','Samakan suara semua waktu','','Kecuali Terbit')}</div>
-      <div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24">${BELL.beep}</svg><span>Notifikasi di web app memakai bunyi notifikasi bawaan HP. Suara adzan Makkah, Madinah, dan lainnya akan berbunyi penuh di aplikasi App Store dan Play Store.</span></div>`;
+      <div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24">${BELL.beep}</svg><span>Saat aplikasi terbuka, adzan berbunyi penuh ketika masuk waktu sholat. Saat aplikasi tertutup, notifikasi memakai bunyi bawaan HP.</span></div>`;
     }
     if(sub==='jadwal'){const adjN=Object.values(st.adj).filter(Boolean).length;
       h+=`<div class="grp" style="margin-top:14px">
@@ -1434,7 +1442,7 @@ function openPrayer(p,back){
     <div class="psec">Ingatkan sebelum waktu</div><div class="chips2">${PREV.map(v=>`<button data-pre="${v}" class="${st.preP[p]===v?'on':''}">${v?v+' menit':'Tidak'}</button>`).join('')}</div>
     <div style="padding:4px 8px 8px"><button class="btn" id="prOk">Simpan</button></div>`;
   openSheet({title:(p==='Terbit'?'Notifikasi ':'Adzan ')+p,html:build(),mount:r=>r.onclick=e=>{
-    const pl=e.target.closest('[data-play]');if(pl){e.stopPropagation();return toast('Contoh '+modeName(pl.dataset.play)+' bisa diputar di aplikasi')}
+    const pl=e.target.closest('[data-play]');if(pl){e.stopPropagation();return adzPlay(pl.dataset.play,pl)}
     const m=e.target.closest('[data-pm]');if(m){st.notif[p]=m.dataset.pm;r.innerHTML=build();upd();return}
     const pr=e.target.closest('[data-pre]');if(pr){st.preP[p]=+pr.dataset.pre;r.innerHTML=build();upd();return}
     if(e.target.id==='prOk'){closeSheet();toast(p+': '+modeName(st.notif[p]));if(back&&!$('adzBoxP')&&S.tab!=='sholat')setTimeout(()=>openAdzan(p),360)}}});
@@ -1453,7 +1461,7 @@ function openSet(id,el){
   if(id==='lang')return openSheet({title:'Bahasa',value:'id',items:[{v:'id',label:'Bahasa Indonesia'},{v:'en',label:'English',sub:'Segera hadir'},{v:'ms',label:'Bahasa Melayu',sub:'Segera hadir'}],onPick:v=>{if(v!=='id')toast('Bahasa ini segera hadir')}});
   if(id==='adj')return openSheet({title:'Koreksi waktu manual',html:`<p class="small" style="margin:0 8px 6px">Tambah atau kurangi menit agar sama dengan jadwal masjid setempat.</p>${Object.keys(st.adj).map(p=>`<div class="stp"><span>${p}</span><div><button data-adj="${p}" data-d="-1" aria-label="Kurangi ${p}">−</button><output id="adj-${p}">${st.adj[p]>0?'+':''}${st.adj[p]} mnt</output><button data-adj="${p}" data-d="1" aria-label="Tambah ${p}">+</button></div></div>`).join('')}<div style="padding:14px 8px 4px"><button class="btn" id="adjOk">Selesai</button></div>`,
     mount:r=>r.onclick=e=>{const b=e.target.closest('[data-adj]');if(b){const p=b.dataset.adj;st.adj[p]=Math.max(-30,Math.min(30,st.adj[p]+ +b.dataset.d));$('adj-'+p).textContent=(st.adj[p]>0?'+':'')+st.adj[p]+' mnt';upd()}if(e.target.id==='adjOk')closeSheet()}});
-  if(id==='src')return openSheet({title:'Sumber konten',html:`<div class="prose"><p>Semua bacaan diambil dari Al-Qur'an dan hadits yang sahih atau hasan, dengan nomor hadits di setiap kartu.</p><ul><li>Teks Al-Qur'an rasm Utsmani dan terjemahan Indonesia: QuranEnc (The Noble Qur'an Encyclopedia), via quran-json, CC-BY-4.0</li><li>Hisnul Muslim, Syaikh Sa'id bin Ali Al-Qahthani</li><li>Shahih Al-Bukhari dan Shahih Muslim</li><li>Sunan Abu Dawud, At-Tirmidzi, An-Nasa'i, Ibnu Majah</li><li>Penilaian derajat hadits merujuk takhrij Syaikh Al-Albani</li></ul><p class="small">Menemukan kekeliruan? Laporkan agar segera diperbaiki.</p></div>`});
+  if(id==='src')return openSheet({title:'Sumber konten',html:`<div class="prose"><p>Semua bacaan diambil dari Al-Qur'an dan hadits yang sahih atau hasan, dengan nomor hadits di setiap kartu.</p><ul><li>Teks Al-Qur'an rasm Utsmani dan terjemahan Indonesia: QuranEnc (The Noble Qur'an Encyclopedia), via quran-json, CC-BY-4.0</li><li>Hisnul Muslim, Syaikh Sa'id bin Ali Al-Qahthani</li><li>Shahih Al-Bukhari dan Shahih Muslim</li><li>Sunan Abu Dawud, At-Tirmidzi, An-Nasa'i, Ibnu Majah</li><li>Penilaian derajat hadits merujuk takhrij Syaikh Al-Albani</li><li>Audio adzan dari Wikimedia Commons: “The Adhan” oleh Aaqib Azeez (CC0); “Llamada a oración Mezquita Hassan II” oleh Fraguando (CC BY-SA 4.0); “Adhan wiki” oleh Jarih (CC BY-SA 3.0); “Adhan” oleh Aishatu98 (CC0). Dinormalisasi volumenya dan dikonversi ke MP3.</li></ul><p class="small">Menemukan kekeliruan? Laporkan agar segera diperbaiki.</p></div>`});
   if(id==='privacy')return openSheet({title:'Kebijakan privasi',html:`<div class="prose"><p>Semenit Islam tidak membutuhkan akun. Nama, kota, penanda, dan progres dzikir hanya disimpan di perangkat Anda.</p><p>Lokasi hanya dipakai untuk menghitung jadwal sholat dan arah kiblat, tidak dikirim ke server.</p><p class="small">Teks ini contoh untuk prototipe dan perlu disesuaikan sebelum rilis.</p></div>`});
   if(id==='install')return openInstall();
   if(id==='share')return shareApp('app');
@@ -2369,7 +2377,7 @@ document.addEventListener('click',e=>{
 const FARD=['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
 function adzOn(p){return S.set.notif[p]&&S.set.notif[p]!=='off'}
 function adzSet(p,on){const st=S.set;st.lastN=st.lastN||{};
-  if(on){st.notif[p]=st.lastN[p]&&st.lastN[p]!=='off'?st.lastN[p]:(p==='Terbit'?'beep':(st.sound||'makkah'))}
+  if(on){st.notif[p]=st.lastN[p]&&st.lastN[p]!=='off'?st.lastN[p]:(p==='Terbit'?'beep':(st.sound||'a1'))}
   else{if(adzOn(p))st.lastN[p]=st.notif[p];st.notif[p]='off'}}
 function adzPushBar(){
   if(typeof pushSupported!=='function')return'';const perm=pushPerm();
@@ -2646,6 +2654,10 @@ if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{});
 }
 setInterval(renderHome,1000);
+setInterval(()=>{try{if(document.visibilityState!=='visible')return;const [,lat,lng,tz]=CITIES[S.city],n=cityNow(),m=n.getHours()*60+n.getMinutes();
+  for(const [p,t] of prayer(n,lat,lng,tz)){if(p==='Terbit'||t!==m)continue;const mode=S.set.notif[p],key=today()+':'+p;if(!isAdzan(mode)||S.adzPlayed===key)continue;
+    S.adzPlayed=key;store.set('state',S);adzPlay(mode);toast('Telah masuk waktu '+p+'. Ketuk di mana saja untuk menghentikan adzan');
+    const stop=()=>{adzStop();document.removeEventListener('pointerdown',stop,true)};setTimeout(()=>document.addEventListener('pointerdown',stop,true),800)}}catch(e){}},15000);
 }
 </script>
 </body>
