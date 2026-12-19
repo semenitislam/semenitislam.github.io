@@ -1033,15 +1033,15 @@ const SVC=[
  {l:"Lainnya",more:1,go:"more",ic:'<g fill="#3f4643"><circle cx="13" cy="13" r="5.5"/><circle cx="27" cy="13" r="5.5"/><circle cx="13" cy="27" r="5.5"/><circle cx="27" cy="27" r="5.5"/></g>'}
 ];
 const AMAL=[
- {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",t:"Dua kalimat berat di timbangan",src:"HR. Al-Bukhari 6406, Muslim 2694"},
- {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",t:"Salah satu perbendaharaan surga",src:"HR. Al-Bukhari 4205, Muslim 2704"},
- {ar:"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",t:"Kalimat yang paling dicintai Allah",src:"HR. Muslim 2137"}
+ {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ",lat:"Subhanallahi wa bihamdih, subhanallahil ‘azhim.",tr:"Mahasuci Allah dan segala puji bagi-Nya, Mahasuci Allah Yang Maha Agung.",t:"Dua kalimat berat di timbangan",src:"HR. Al-Bukhari 6406, Muslim 2694"},
+ {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",lat:"La haula wa la quwwata illa billah.",tr:"Tiada daya dan kekuatan kecuali dengan pertolongan Allah.",t:"Salah satu perbendaharaan surga",src:"HR. Al-Bukhari 4205, Muslim 2704"},
+ {ar:"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",lat:"Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar.",tr:"Mahasuci Allah, segala puji bagi Allah, tiada ilah yang berhak disembah selain Allah, dan Allah Maha Besar.",t:"Kalimat yang paling dicintai Allah",src:"HR. Muslim 2137"}
 ];
 function setTheme(){const m=document.querySelector('meta[name=theme-color]');if(!m)return;const home=document.body.classList.contains('home');m.content=home&&skyNow&&SKY[skyNow]?SKY[skyNow].g[0]:home?'#0b1438':'#ffffff'}
 function renderHomeLast(){const L=S.qLast;$('homeLast').innerHTML=L?`<button class="last lastc" data-qopen="${L.s}" data-qa="${L.a}" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span><small>Lanjutkan membaca</small><b>${esc(SURAH[L.s-1][0])} · ayat ${L.a}</b></span></button>`:''}
 function renderSvc(){
   $('svc').innerHTML=SVC.map((x,i)=>`<button data-svc="${i}"><span class="ic${x.more?' more':''}" style="${x.bg?'background:'+x.bg:''}">${x.bd?`<span class="bd">${x.bd}</span>`:''}<svg viewBox="0 0 40 40" aria-hidden="true">${x.ic}</svg></span>${x.l}</button>`).join('');
-  $('amal').innerHTML=AMAL.map(a=>`<div class="card" style="margin:10px 0;padding:16px 18px"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><b style="font-size:15px">${esc(a.t)}</b></div><div class="ar" style="margin:8px 0 2px">${a.ar}</div><span class="src">${esc(a.src)}</span></div>`).join('');
+  $('amal').innerHTML=AMAL.map(a=>`<div class="card" style="margin:10px 0;padding:16px 18px"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><b style="font-size:15px">${esc(a.t)}</b></div><div class="ar" style="margin:8px 0 2px">${a.ar}</div><p class="lat" style="margin:4px 0 2px;font-style:italic">${esc(a.lat)}</p><p class="tr" style="margin:2px 0 8px;font-size:13.5px;color:var(--mute);line-height:1.5">${esc(a.tr)}</p><span class="src">${esc(a.src)}</span></div>`).join('');
 }
 /* ---------- Render: dzikir ---------- */
 const pick=(v,m)=>v&&typeof v==="object"?v[m==="sholat"?"pagi":m]:v;
