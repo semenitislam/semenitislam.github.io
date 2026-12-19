@@ -27,13 +27,16 @@ async function check(id: string, dbg = false) {
       },
     });
     const t = await r.text();
-    if (dbg) return { id, st: r.status, url: r.url, len: t.length, title: (t.match(/<title>([^<]*)/) || [])[1], canon: (t.match(/rel="canonical" href="([^"]+)"/) || [])[1], ctx: [...t.matchAll(/.{60}"is(Live|Upcoming|LiveNow)":true.{20}/g)].slice(0, 4).map((m) => m[0]) };
-    const vid = (t.match(/rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/) || [])[1];
-    if (vid) {
-      const live = /"isLive":true/.test(t);
-      const up = /"isUpcoming":true/.test(t);
-      const title = ((t.match(/<meta name="title" content="([^"]*)"/) || [])[1] || "")
-        .replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    // Ambil blok videoDetails dari ytInitialPlayerResponse (lebih andal daripada canonical)
+    const i = t.indexOf('"videoDetails":{"videoId":"');
+    if (dbg) return { id, st: r.status, len: t.length, vd: i, canon: (t.match(/rel="canonical" href="([^"]+)"/) || [])[1] };
+    if (i >= 0) {
+      const vid = t.slice(i + 27, i + 38);
+      const j = t.indexOf('"isLiveContent":', i);
+      const vd = t.slice(i, j > 0 ? j + 300 : i + 8000);
+      const live = /"isLive":true/.test(vd);
+      const up = /"isUpcoming":true/.test(vd);
+      const title = JSON.parse('"' + ((vd.match(/"title":"((?:[^"\\]|\\.)*)"/) || [])[1] || "") + '"');
       const st = (t.match(/"scheduledStartTime":"(\d+)"/) || [])[1];
       v = { id, live, upcoming: up && !live, video: vid, title, start: st ? +st * 1000 : null };
     }
