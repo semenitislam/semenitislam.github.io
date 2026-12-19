@@ -2608,7 +2608,7 @@ const LVF=(CFG.supabaseUrl||'https://hjgzmczjjpmfpfxfmjfw.supabase.co')+'/functi
 const HRM=[
  {k:'makkah',n:'Makkah',s:'Masjidil Haram',id:'UCos52azQNBgW63_9uDJoPDA',v:'IsJTAdC3-Jw',g:'linear-gradient(160deg,#4a3616,#140d04)',ic:'<path d="M12 40V18l20-10 20 10v22z" fill="#fff"/><path d="M12 24l20-9 20 9" stroke="#e0af52" stroke-width="3" fill="none"/>'},
  {k:'madinah',n:'Madinah',s:'Masjid Nabawi',id:'UCROKYPep-UuODNwyipe6JMw',v:'lsOqkXH9reI',g:'linear-gradient(160deg,#17543c,#06221a)',ic:'<path d="M18 40c0-10 6-16 14-17 8 1 14 7 14 17z" fill="#fff"/><path d="M31 9h2v14h-2zM8 16h4v24H8zM52 16h4v24h-4z" fill="#fff"/>'}];
-const KAJ=[['Ustadz Khalid Basalamah','UCJHC3VbFsp7kJ2NxPGltwiw','@khalidbasalamah'],['Ustadz Firanda Andirja','UCm44PmruoSbuNbZn7jFeXUw','@firandaandirjaofficial'],['Ustadz Syafiq Riza Basalamah','UC3_QdDQnRVRDJzq56JTO_Zw','@SyafiqRizaBasalamahOfficial'],['Ustadz Farhan Abu Furaihan','UCfnkRchtoRjlWv-Lizsz2OQ','@ustadzfarhanabufuraihan'],['Ustadz Ammi Nur Baits','UCJJ1iBTlStAWoBZIPH6fPYA','@amminurbaits'],['Kak Yogi Triandi','UC37Mi7_IXcaD6IU9Ou1jmTg','@KakYogiTriandiTheLittleThulab'],['Rodja TV','UCP-tWGFUAmVWFz4XyHDz07A','@rodjatv'],['Yufid TV','UCX-4mrOc5r691SzDhHtkOgw','@yufid'],['Ahsan TV','UC6c15GN6fw8ASTBKjODgtcw','@ahsantvindonesia'],['HSI Abdullah Roy','UCpxXfrttfXNsUXCDvc3MQkQ','@HSIAbdullahRoy']];
+const KAJ=[['Ustadz Khalid Basalamah','UCJHC3VbFsp7kJ2NxPGltwiw','@khalidbasalamah'],['Ustadz Syafiq Riza Basalamah','UC3_QdDQnRVRDJzq56JTO_Zw','@SyafiqRizaBasalamahOfficial'],['Ustadz Firanda Andirja','UCm44PmruoSbuNbZn7jFeXUw','@firandaandirjaofficial'],['Ustadz Farhan Abu Furaihan','UCfnkRchtoRjlWv-Lizsz2OQ','@ustadzfarhanabufuraihan'],['Ustadz Ammi Nur Baits','UCJJ1iBTlStAWoBZIPH6fPYA','@amminurbaits'],['HSI Abdullah Roy','UCpxXfrttfXNsUXCDvc3MQkQ','@HSIAbdullahRoy'],['Kak Yogi Triandi','UC37Mi7_IXcaD6IU9Ou1jmTg','@KakYogiTriandiTheLittleThulab'],['Rodja TV','UCP-tWGFUAmVWFz4XyHDz07A','@rodjatv'],['Yufid TV','UCX-4mrOc5r691SzDhHtkOgw','@yufid'],['Ahsan TV','UC6c15GN6fw8ASTBKjODgtcw','@ahsantvindonesia']];
 const LV={at:0,m:{},busy:null};
 function lvFetch(){if(Date.now()-LV.at<120000)return Promise.resolve();if(LV.busy)return LV.busy;
   LV.busy=fetch(LVF).then(r=>r.json()).then(j=>{LV.at=Date.now();(j.ch||[]).forEach(c=>{if(c.video&&!c.vd)c.live=c.upcoming=false;LV.m[c.id]=c})}).catch(()=>{}).finally(()=>LV.busy=null);return LV.busy}
@@ -2626,7 +2626,7 @@ function lvWhen(ms){const d=new Date(ms);return d.toLocaleDateString('id-ID',{we
 function lvList(){const el=$('lvList');if(!el)return;const ready=LV.at>0;
   const rows=KAJ.map(([n,id,h])=>{const c=LV.m[id]||{};const up=c.upcoming&&c.start&&c.start>Date.now()-36e5;const st=c.live?'Sedang live · '+(c.title||''):up?'Terjadwal '+lvWhen(c.start)+(c.title?' · '+c.title:''):ready?'Tidak sedang live':'Memeriksa status…';
     return {live:!!c.live,up:!!up,h:`<div class="lvk${c.live?' on':''}"><span class="av">${ini(n)}</span><span class="tx"><b>${esc(n)}</b><small>${esc(st)}</small></span>${c.live?`<button class="go" data-lvk="${id}">Tonton</button>`:`<button class="go" data-lvc="${id}">Kajian</button>`}</div>`}});
-  rows.sort((a,b)=>(b.live-a.live)||(b.up-a.up));el.innerHTML=rows.map(r=>r.h).join('')}
+  el.innerHTML=rows.map(r=>r.h).join('')}
 function renderLive(){const sel=S.lvSel||'makkah';
   $('lvView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Live</h2></div>
    <div class="lvp" id="lvP"></div><div class="lvnow" id="lvNow"></div>
