@@ -451,6 +451,9 @@ body.qpon .app{padding-bottom:180px}
 .iic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card,#fff);display:grid;place-items:center;color:#1c7ed6}.iic svg{width:22px;height:22px}
 .itt{display:block;font-style:normal;font-size:14.5px;font-weight:600}.itt b{font-weight:800}
 .isteps small{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:2px}
+.gate{padding:0 8px 4px}.gd{margin:0 0 12px;color:var(--mute);font-size:15px;line-height:1.5}
+.gl{list-style:none;margin:0 0 16px;padding:14px 16px;background:var(--soft);border-radius:18px;display:grid;gap:8px;font-size:14px}
+.gl li{display:flex;gap:10px;align-items:flex-start}.gl li:before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1318,7 +1321,7 @@ function drawAyat(){
   qpMark();qpUI();
 }
 function setLast(a){S.qLast={s:QS,a};save();drawAyat();toast('Terakhir dibaca: '+SURAH[QS-1][0]+' ayat '+a)}
-function toggleBm(a){const n=QS;if(isBm(n,a)){S.qBm=S.qBm.filter(b=>!(b.s===n&&b.a===a));toast('Penanda dihapus')}else{S.qBm.push({s:n,a,t:cleanTr(QC[n]?.[a-1]?.[1]||'').slice(0,90)});toast('Disimpan ke penanda')}save();drawAyat()}
+function toggleBm(a){const n=QS;if(isBm(n,a)){S.qBm=S.qBm.filter(b=>!(b.s===n&&b.a===a));toast('Penanda dihapus')}else{if(needLogin('bm'))return;S.qBm.push({s:n,a,t:cleanTr(QC[n]?.[a-1]?.[1]||'').slice(0,90)});toast('Disimpan ke penanda')}save();drawAyat()}
 function storyAyat(a){const n=QS,[ar,tr0]=QC[n][a-1],tr=cleanTr(tr0);openStory({kind:"Al-Qur'an",title:`QS. ${SURAH[n-1][0]}: ${a}`,ar,tr,font:'quran',stats:[['Surat',String(n)],['Juz',String(juzOf(n,a))],['Ayat',String(a)]]})}
 function ayatAct(a){
   const n=QS,[ar,tr0]=QC[n][a-1],tr=cleanTr(tr0),ref=`QS. ${SURAH[n-1][0]}: ${a}`,bm=isBm(n,a);
@@ -1530,7 +1533,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-dback]')){const v=S.dv;return dNav(v.v==='read'?{v:'cat',k:v.k}:{v:'main'})}
   const gd=e.target.closest('[data-godz]');if(gd){S.dzm=gd.dataset.godz;save();return go('dzikir')}
   if(e.target.closest('[data-drset]'))return dDisplay();
-  const f=e.target.closest('[data-dfav]');if(f){const id=f.dataset.dfav;if(isFav(id)){S.dFav=S.dFav.filter(x=>x!==id);toast('Dihapus dari favorit')}else{S.dFav.push(id);toast('Disimpan ke favorit')}save();return renderDoaView()}
+  const f=e.target.closest('[data-dfav]');if(f){const id=f.dataset.dfav;if(isFav(id)){S.dFav=S.dFav.filter(x=>x!==id);toast('Dihapus dari favorit')}else{if(needLogin('fav'))return;S.dFav.push(id);toast('Disimpan ke favorit')}save();return renderDoaView()}
   const cn=e.target.closest('[data-dcnt]');if(cn){const d=dById(cn.dataset.dcnt);S.dCnt=S.dCnt||{};const c0=S.dCnt[d.id]||0;S.dCnt[d.id]=c0>=d.n?0:c0+1;if(S.dCnt[d.id]===d.n)buzz([50,40,50]);else buzz(12);save();return renderDoaView()}
   const cp=e.target.closest('[data-dcopy]');if(cp){const d=dById(cp.dataset.dcopy);const txt=`${d.t}\n\n${d.ar.replace(/<br>/g,'\n')}\n\n${d.lat?d.lat+'\n\n':''}${d.tr}\n\n(${d.src}) — Semenit Islam`;navigator.clipboard?.writeText(txt).then(()=>toast('Doa tersalin'),()=>toast('Tidak bisa menyalin'));return}
   const st=e.target.closest('[data-dstory2]');if(st)return dStory(dById(st.dataset.dstory2));
@@ -1718,7 +1721,7 @@ function renderTips(){
 function tCur(id){const p=TIPS.find(x=>x.id===id),c=document.querySelector(`[data-car="${id}"]`),i=c?Math.round(c.scrollLeft/c.clientWidth):0;const k=p.atsar!=null?0:i-1;return [p,Math.max(0,Math.min(p.s.length-1,k))]}
 document.addEventListener('click',e=>{
   const f=e.target.closest('[data-tf]');if(f){S.tF=f.dataset.tf;save();renderTips();return}
-  const sv=e.target.closest('[data-tsave]');if(sv){const id=sv.dataset.tsave;S.tSv=S.tSv||[];if(tSaved(id)){S.tSv=S.tSv.filter(x=>x!==id);toast('Dihapus dari simpanan')}else{S.tSv.push(id);toast('Tersimpan')}save();sv.classList.toggle('on',tSaved(id));sv.innerHTML=tSaved(id)?IBM:IBMO;return}
+  const sv=e.target.closest('[data-tsave]');if(sv){const id=sv.dataset.tsave;S.tSv=S.tSv||[];if(tSaved(id)){S.tSv=S.tSv.filter(x=>x!==id);toast('Dihapus dari simpanan')}else{if(needLogin('tips'))return;S.tSv.push(id);toast('Tersimpan')}save();sv.classList.toggle('on',tSaved(id));sv.innerHTML=tSaved(id)?IBM:IBMO;return}
   const st=e.target.closest('[data-tstory]');if(st){const [p,k]=tCur(st.dataset.tstory),x=p.s[k];return openStory({kind:p.c==='Atsar'?'Nasihat salaf':'Tips salaf',title:p.c==='Atsar'?p.title:x.h,ar:x.ar||'',tr:x.b.replace(/^“|”$/g,''),src:x.src,font:'naskh',stats:p.c==='Atsar'?[['Atsar','#'+(p.atsar+1)],['Kategori','Salaf']]:[['Tips',(k+1)+'/'+p.s.length],['Kategori',p.c]]})}
   const cp=e.target.closest('[data-tcopy]');if(cp){const p=TIPS.find(x=>x.id===cp.dataset.tcopy);const t=`${p.title}\n${p.hook}\n\n`+p.s.map((x,i)=>`${p.atsar==null?(i+1)+'. ':''}${x.h}\n${x.ar?x.ar+'\n':''}${x.b}\n(${x.src})`).join('\n\n')+'\n\nSemenit Islam';navigator.clipboard?.writeText(t).then(()=>toast('Teks tersalin'),()=>toast('Tidak bisa menyalin'));return}
 });
@@ -1853,9 +1856,9 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='aForm')return;e.p
 });
 document.addEventListener('click',async e=>{
   const am=e.target.closest('[data-amode]');if(am){AUTHMODE=am.dataset.amode;return renderAuth()}
-  if(e.target.closest('[data-guest]')){S.onb=1;save();return go('beranda')}
+  if(e.target.closest('[data-guest]')){S.onb=1;save();const b=S.authBack;S.authBack=null;return go(b&&b!=='auth'?b:'beranda')}
   if(e.target.closest('#aG')&&SB){const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:REDIR()}});if(error)authErr(idErr(error));return}
-  if(e.target.closest('[data-login]')){AUTHMODE='masuk';return go('auth')}
+  if(e.target.closest('[data-login]')){AUTHMODE='masuk';if(S.tab!=='auth')S.authBack=S.tab;return go('auth')}
   if(e.target.closest('[data-logout]')&&SB){openSheet({title:'Keluar dari akun?',html:`<div class="prose"><p>Data di perangkat ini tetap ada. Masuk lagi kapan saja untuk menyinkronkan.</p></div><div style="padding:4px 8px;display:grid;gap:10px"><button class="btn red" id="loOk">Keluar</button><button class="ghost" style="min-height:48px" id="loNo">Batal</button></div>`,mount:r=>r.onclick=async ev=>{if(ev.target.id==='loNo')closeSheet();if(ev.target.id==='loOk'){closeSheet();await SB.auth.signOut();toast('Anda sudah keluar')}}});return}
 });
 /* sinkron */
@@ -1877,13 +1880,22 @@ async function syncPush(){if(!SB||!USER)return;try{await SB.from('user_state').u
 function queueSync(){if(!SB||!USER||syncing)return;clearTimeout(syncT);syncT=setTimeout(syncPush,2500)}
 async function onAuth(ev,session){
   const was=USER&&USER.id;USER=session?session.user:null;
-  if(USER){if(!S.set.name||S.set.name==='Hamba Allah')S.set.name=uName(USER);S.onb=1;save();if(USER.id!==was)syncPull();if(S.tab==='auth')go('beranda')}
+  if(USER){if(!S.set.name||S.set.name==='Hamba Allah')S.set.name=uName(USER);S.onb=1;save();if(USER.id!==was)syncPull();if(S.tab==='auth'){const b=S.authBack;S.authBack=null;go(b&&b!=='auth'?b:'beranda')}}
   renderAva();if(S.tab==='profil')renderProfile();checkAdmin();
   if(ev==='PASSWORD_RECOVERY')openSheet({title:'Buat password baru',html:`<div style="padding:0 8px"><input class="shin" id="npw" type="password" minlength="8" autocomplete="new-password" placeholder="Password baru (min. 8 karakter)" autofocus aria-label="Password baru"><button class="btn" id="npOk">Simpan password</button></div>`,mount:r=>r.onclick=async x=>{if(x.target.id!=='npOk')return;const v=$('npw').value;if(v.length<8)return toast('Minimal 8 karakter');const {error}=await SB.auth.updateUser({password:v});if(error)return toast(idErr(error));closeSheet();toast('Password diperbarui')}});
 }
+const GATE={fav:['Simpan doa favorit','Masuk untuk menyimpan doa ke Favorit, supaya mudah dibuka lagi kapan saja.'],bm:['Simpan penanda ayat','Masuk untuk menandai ayat dan melanjutkan bacaan dari HP mana pun.'],tips:['Simpan tips salaf','Masuk untuk menyimpan postingan Tips Salaf yang ingin dibaca ulang.']};
+function needLogin(k){
+  if(USER||!SB)return false;const [t,d]=GATE[k]||['Masuk dulu','Fitur ini butuh akun.'];
+  openSheet({title:t,html:`<div class="gate"><p class="gd">${d}</p>
+   <ul class="gl"><li><span><b>Gratis</b>, cukup email atau akun Google</span></li><li>Favorit doa, penanda ayat, dan tips tersimpan</li><li>Progres dzikir dan tasbih ikut tersinkron</li><li>Pindah HP, data tetap aman</li></ul>
+   <button class="btn" data-login>Masuk atau daftar</button><button class="ghost" id="gtLater" style="width:100%;min-height:46px;margin-top:8px">Nanti saja</button></div>`,
+   mount:r=>r.addEventListener('click',e=>{if(e.target.id==='gtLater')closeSheet();if(e.target.closest('[data-login]'))closeSheet()})});
+  return true;
+}
 function acctCard(){
   if(USER)return `<div class="acct"><span class="adot"></span><div class="tx"><b>${esc(USER.email||'')}</b><small>Masuk · favorit dan progres tersinkron</small></div><button class="ghost" data-logout>Keluar</button></div>`;
-  return `<div class="acct guest"><div class="tx"><b>Mode tamu</b><small>Masuk agar favorit, penanda, dan progres tersimpan di semua perangkat.</small></div><button class="btn" data-login style="width:auto;padding:0 16px;min-height:42px">Masuk</button></div>`;
+  return `<div class="acct guest"><div class="tx"><b>Mode tamu</b><small>Semua fitur bisa dipakai. Masuk untuk menyimpan favorit doa, penanda ayat, dan tips, serta sinkron di semua perangkat.</small></div><button class="btn" data-login style="width:auto;padding:0 16px;min-height:42px">Masuk</button></div>`;
 }
 
 async function checkAdmin(){
