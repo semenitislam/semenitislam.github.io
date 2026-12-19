@@ -183,7 +183,7 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 .ghost{border:0;background:var(--soft);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;min-height:40px}
 </style>
 <section class="view" id="v-dzikir">
-  <h2>Dzikir</h2>
+  <div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Dzikir</h2></div>
   <div class="seg" role="tablist" id="dzSeg">
     <button data-m="pagi" class="on">Pagi</button><button data-m="petang">Petang</button><button data-m="sholat">Setelah sholat</button>
   </div>
@@ -226,7 +226,7 @@ details.card[open] summary::after{transform:rotate(180deg)}
 .tsel span{overflow:hidden;text-overflow:ellipsis}
 </style>
 <section class="view" id="v-tasbih">
-  <h2>Tasbih</h2>
+  <div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Tasbih</h2></div>
   <div class="tb">
     <div class="row" style="justify-content:center;width:100%;margin-top:8px;flex-wrap:nowrap">
       <button id="tbPhrase" class="tsel pick" aria-haspopup="dialog"></button>
@@ -246,7 +246,7 @@ details.card[open] summary::after{transform:rotate(180deg)}
 .kb .deg{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1}
 </style>
 <section class="view" id="v-kiblat">
-  <h2>Arah kiblat</h2>
+  <div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>Arah kiblat</h2></div>
   <div class="qperm" id="qPerm" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M15 9l-2 4-4 2 2-4z" fill="currentColor"/></svg><span>Izinkan sensor kompas untuk arah kiblat</span><button id="qPermBtn">Izinkan</button></div>
   <div class="kb card">
     <svg viewBox="0 0 300 300" role="img" aria-label="Kompas arah kiblat">
@@ -565,6 +565,13 @@ button,input,textarea,select{font-family:inherit}
 .dzt{display:flex;flex-direction:column;min-width:0;flex:1}.dzt b{font-size:16px;line-height:1.3}.dzt small{font-size:12.5px;color:var(--mute);font-weight:500;margin-top:2px;font-style:italic}
 .thm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}.thm button{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink)}
 .thm button svg{width:22px;height:22px;color:var(--mute)}.thm button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card))}.thm button.on svg{color:var(--acc)}
+.subh{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px;margin:calc(env(safe-area-inset-top) + 10px) 0 10px;min-height:44px}
+.subh::after{content:""}.subh>span:first-child{width:40px}
+.subh h2{margin:0;font-size:17px;font-weight:700;text-align:center;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subh .back{width:40px;height:40px}
+.qtop{display:grid!important;grid-template-columns:40px 1fr 40px;align-items:center;margin:calc(env(safe-area-inset-top) + 10px) 0 10px!important;min-height:44px}
+.qtop::before{content:""}.qtop h2{margin:0;font-size:17px;font-weight:700;text-align:center}.qtop .iconb{width:40px;height:40px;grid-column:3;grid-row:1}.qtop h2{grid-column:2;grid-row:1}
+.dnt{font-size:22px;font-weight:800;margin:4px 0 8px;letter-spacing:-.4px}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1181,7 +1188,7 @@ $('nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}">${sv('f',FILLED[k]
 function go(t){
   if(!VIEWS.includes(t))t="beranda";S.tab=t;save();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
-  $('band').hidden=t!=='beranda';$('bar').hidden=t==='beranda';document.body.classList.toggle('home',t==='beranda');setTheme();
+  $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
   const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji')?'beranda':t==='masjid'?'sholat':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
   document.body.classList.toggle('authon',t==='auth');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
@@ -1300,7 +1307,7 @@ function renderProfile(){
     const sess=Object.values(S.log).reduce((a,l)=>a+l.length,0);
     const onA=PN.filter(p=>p!=='Terbit'&&st.notif[p]!=='off').length;
     const onR=Object.values(st.rem).filter(r=>r.on).length;
-    h=`<div class="pcard"><div class="big">${esc(initials(st.name))}</div><div class="pinfo"><b>${esc(st.name)}</b><small>${USER?esc(USER.email||''):'Mode tamu'}</small>${USER?'<span class="psync">Tersinkron</span>':''}</div><button class="pedit" id="pfEdit" aria-label="Ubah nama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+    h=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Profil</h2></div><div class="pcard"><div class="big">${esc(initials(st.name))}</div><div class="pinfo"><b>${esc(st.name)}</b><small>${USER?esc(USER.email||''):'Mode tamu'}</small>${USER?'<span class="psync">Tersinkron</span>':''}</div><button class="pedit" id="pfEdit" aria-label="Ubah nama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
     ${USER?'':acctCard()}
     <div class="stats"><div><b>${streak()}</b><span>Hari beruntun</span></div><div><b>${sess}</b><span>Sesi dzikir</span></div><div><b>${S.tb.all.toLocaleString('id-ID')}</b><span>Total tasbih</span></div></div>
     <div class="gh">Tampilan</div><div class="thm">${[['light','Terang','<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'],['dark','Gelap','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],['system','Otomatis','<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/>']].map(([k,l,ic])=>`<button data-thm="${k}" class="${st.theme===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join('')}</div>
@@ -1913,7 +1920,7 @@ const DNOM=[25000,50000,100000,250000,500000];
 const rupiah=n=>'Rp'+n.toLocaleString('id-ID');
 function renderDonasi(){const _a=1;
   const sel=S.dNom||0;
-  $('nView').innerHTML=`<h2 style="margin:18px 0 4px">Dukung Semenit Islam</h2>
+  $('nView').innerHTML=`<div class="subh"><span></span><h2>Donasi</h2></div><p class="dnt">Dukung Semenit Islam</p>
   <div class="dnh"><div class="dnh-t"><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b><p>Semenit Islam gratis dan tanpa iklan. Donasi Anda dipakai agar aplikasi ini bisa dipasang di HP Android dan iPhone, lengkap dengan adzan, notifikasi, dan murottal 114 surat.</p><p style="margin-top:8px;font-weight:800;color:#ffd97a">100% donasi masuk untuk Semenit Islam.</p></div>
    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="10" width="52" height="96" rx="12" fill="#fff" opacity=".95"/><rect x="40" y="22" width="40" height="66" rx="5" fill="#1f4d3a"/><image href="icons/logo.png" x="42" y="37" width="36" height="36"/><circle cx="60" cy="97" r="4" fill="#1f4d3a"/><path d="M96 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd97a"/></svg></div>
   <div class="card dbank">
@@ -2374,7 +2381,7 @@ function renderSholat(){
     return `<div class="shr${ok?' done':''}"><span class="pic" data-p="${p}">${pic(p)}</span><button class="shn" data-pdet="${p}"><b>${p}</b><small>${hm(m)}${on?' · '+esc(modeName(S.set.notif[p])):' · notifikasi mati'}</small>${RAWATIB[p]?`<em class="rwc">Rawatib: ${RAWATIB[p]}</em>`:''}</button>
       <button class="shb${on?' on':''}" data-shbell="${p}" aria-label="${on?'Matikan':'Nyalakan'} notifikasi ${p}">${bell(on?S.set.notif[p]:'off')}</button>
       <button class="shc${ok?' on':''}" data-shck="${p}" ${can?'':'disabled'} aria-label="Tandai sholat ${p}">${ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':(can?'':'<small>'+(isFuture?'':'nanti')+'</small>')}</button></div>`}).join('');
-  $('sView').innerHTML=`<h2 style="margin:18px 0 6px">Sholat</h2>
+  $('sView').innerHTML=`<div class="subh"><span></span><h2>Sholat</h2></div>
    <div class="shw">
     <div class="shwh"><button data-shwk="-1" aria-label="Minggu sebelumnya">‹</button><span>${week[0].toLocaleDateString('id-ID',{day:'numeric',month:'short'})} – ${week[6].toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</span><button data-shwk="1" aria-label="Minggu berikutnya">›</button></div>
     <div class="shdays">${week.map(d=>{const k=dKey(d),s=k===sk,fu=d>now&&k!==tk;return `<button class="shd${s?' sel':''}${k===tk?' today':''}" data-shday="${k}" ${fu?'disabled':''}><small>${HARI[d.getDay()]}</small><span class="rg">${ring(fu?0:shCount(k),40,s)}<b>${d.getDate()}</b></span></button>`}).join('')}</div>
