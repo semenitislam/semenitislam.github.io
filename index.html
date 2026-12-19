@@ -1001,9 +1001,10 @@ const saved=store.get('state',null);if(saved)S=Object.assign(S,saved);
 const DEFSET={name:"Hamba Allah",method:"kemenag",asr:1,hj:0,adj:{Subuh:0,Dzuhur:0,Ashar:0,Maghrib:0,Isya:0},
  notif:{Subuh:"makkah",Terbit:"off",Dzuhur:"makkah",Ashar:"makkah",Maghrib:"makkah",Isya:"makkah"},preP:{Subuh:10,Terbit:0,Dzuhur:10,Ashar:10,Maghrib:10,Isya:10},sound:"makkah",
  rem:{pagi:{on:true,t:"05:30"},petang:{on:true,t:"16:30"},tidur:{on:false,t:"21:30"},kahfi:{on:true},senkam:{on:true}},
- theme:"system",arz:1,lat:true,tr:true,vib:true,lang:"id"};
+ theme:"system",arz:.8,lat:true,tr:true,vib:true,lang:"id"};
 S.set=Object.assign({},DEFSET,S.set||{});
 for(const k of ["adj","notif","rem","preP"])S.set[k]=Object.assign({},DEFSET[k],S.set[k]||{});
+if(!S.set.arzV2){S.set.arz=.8;S.set.arzV2=1}
 for(const k in S.set.notif)if(S.set.notif[k]==="adzan")S.set.notif[k]=S.set.sound||"makkah";
 S.qBm=S.qBm||[];S.qTab=S.qTab||"surat";S.qMode=S.qMode||"tr";S.psub=null;S.dzT=S.dzT||{};
 S.log=S.log||{};S.tb.all=S.tb.all||0;if(S.tb.day!==today()){S.tb.total=0;S.tb.day=today()}
