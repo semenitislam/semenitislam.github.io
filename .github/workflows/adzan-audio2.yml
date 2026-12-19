@@ -1,0 +1,46 @@
+name: Ambil audio adzan (Internet Archive)
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/adzan-audio2.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Download & convert
+        shell: bash
+        run: |
+          set -u
+          mkdir -p audio/adzan tmp
+          W="azaan-of-world-mosques_202608"
+          get(){ # key item file
+            url="https://archive.org/download/$2/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$3")"
+            if curl -fsSL --retry 3 -o "tmp/$1.src" "$url"; then
+              ffmpeg -hide_banner -loglevel error -y -i "tmp/$1.src" -ac 1 -ar 44100 -af "silenceremove=start_periods=1:start_threshold=-50dB,loudnorm=I=-16:TP=-1.5:LRA=11" -c:a libmp3lame -b:a 80k "audio/adzan/$1.mp3" && echo "OK $1" || echo "FAIL-CONVERT $1"
+            else echo "FAIL-DOWNLOAD $1 $url"; fi
+          }
+          get m1 "$W" "عصام بخاري1 (www.alqurantranslation.com).MP3"
+          get m2 "$W" "عبدالملك النعمان (www.alqurantranslation.com).MP3"
+          get k1 "$W" "عبدالملك الملا_مكة (www.alqurantranslation.com).mp3"
+          get k2 "$W" "Haram Makkah best 2.mp3"
+          get aq "$W" "Al-Aqsa.mp3"
+          get eg "$W" "Egypt.WAV"
+          get kf "28MayFajrAdhanMakkah" "28MayFajrAdhanMakkah.mp3"
+          get q1 "adhan.notifications" "Nasser_al_Qatami_Adhan.mp3"
+          get mf "adhan.notifications" "Mishary_Rashid_al_Afasy_Fajr_Adhan.mp3"
+          get qb "zied_hadj_hassen1" "الأذان العذب عبدالمجيد السريحي  مؤذن مسجد قباء.mp3"
+          # Bip panjang: 3 nada 880 Hz
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "sine=frequency=880:duration=0.6" -f lavfi -i "anullsrc=r=44100:cl=mono:d=0.35" -filter_complex "[0][1][0][1][0]concat=n=5:v=0:a=1,volume=0.6" -ac 1 -ar 44100 -c:a libmp3lame -b:a 64k audio/adzan/lbeep.mp3 && echo "OK lbeep"
+          for f in audio/adzan/*.mp3; do echo "$f $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")s $(du -k "$f" | cut -f1)KB"; done
+      - name: Commit
+        run: |
+          git config user.name "semenit-bot"
+          git config user.email "semenitislamofficial@gmail.com"
+          git add audio/adzan
+          git commit -m "Audio adzan dari Internet Archive (public domain / CC0)" || echo "no changes"
+          git push
