@@ -12,6 +12,7 @@ const ALLOW = new Set([
   "UCJHC3VbFsp7kJ2NxPGltwiw", // Khalid Basalamah
   "UCfnkRchtoRjlWv-Lizsz2OQ", // Farhan Abu Furaihan
   "UC37Mi7_IXcaD6IU9Ou1jmTg", // Kak Yogi Triandi
+  "UCJJ1iBTlStAWoBZIPH6fPYA", // Ammi Nur Baits
 ]);
 const TTL = 180_000;
 const cache = new Map<string, { t: number; v: unknown }>();
