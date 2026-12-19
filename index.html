@@ -113,7 +113,7 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 .bell{font-style:normal;display:grid;place-items:center;width:30px;height:26px;border-radius:9px;color:var(--mute);cursor:pointer}
 .bell svg{width:15px;height:15px}
 .pt div.now .bell{color:var(--acct)}
-.ptn{text-align:center;margin:8px 0 0;font-size:12px}
+.ptn{margin:0 4px 10px;font-size:12px}
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 6px;margin:22px 0 6px}
 .svc button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:500;letter-spacing:-.1px;color:light-dark(#3d4441,#d5dad7);position:relative;line-height:1.2;text-align:center}
 .svc .ic{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;position:relative;transition:transform .15s}
@@ -135,8 +135,8 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 </style>
 <section class="view on" id="v-beranda">
   <div class="card wal">
+    <div class="ptn" id="ptn"></div>
     <div class="pt" id="pt"></div>
-    <p class="small ptn" id="ptn"></p>
   </div>
   <div id="homeLast"></div>
   <div class="svc" id="svc"></div>
@@ -572,9 +572,9 @@ button,input,textarea,select{font-family:inherit}
 .htop .bname{margin:0;font-size:17px;gap:10px}.htop .bname .logo{width:34px;height:34px;border-radius:10px}
 .hact{display:flex;align-items:center;gap:10px}.hico{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.hico svg{width:20px;height:20px}
 .htop .ava{width:42px;height:42px;border-width:2px}
-.ptn{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
-.ptc{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--soft);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:5px 10px 5px 8px}.ptc svg{width:13px;height:13px;color:var(--acc)}
-.ptc::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-1px);margin-left:4px}
+.ptn{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mute);font-weight:600}.ptn>span{white-space:nowrap}
+.ptc{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--ink);font-weight:700;font-size:13px;padding:4px 0;min-width:0}.ptc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptc svg{width:13px;height:13px;color:var(--acc)}
+.ptc::after{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-1px);margin-left:4px}
 body.nonav nav{transform:translateY(130%);opacity:0;pointer-events:none}nav{transition:transform .25s ease,opacity .2s}
 body.nonav .app{padding-bottom:calc(30px + env(safe-area-inset-bottom))}body.nonav.qpon .app{padding-bottom:110px}
 body.nonav .qp{bottom:calc(16px + env(safe-area-inset-bottom))}
