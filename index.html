@@ -593,6 +593,12 @@ body:has(#v-dzikir.on) .dzfz{display:flex}.dzfz button{border:0;background:none;
 .dzbar em{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;color:var(--mute);background:var(--card);border-radius:999px;padding:2px 10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
 .dzpos:empty{display:none}.dzpos{margin:0}
 #dzList.dzsw>.dzfull,body.nonav #dzList.dzsw>.dzfull{height:auto!important;min-height:0;max-height:none;overflow:visible;display:block;width:auto;margin:0;flex:none}
+.dzbar{gap:10px!important;padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important}
+.dzbar>button[data-dzgo]{width:36px!important;height:36px!important;font-size:19px!important;background:var(--soft)!important;color:var(--ink)!important}
+.dzbar .dzcnt{flex-direction:row!important;gap:6px;min-width:0!important;height:38px!important;padding:0 16px;box-shadow:none!important}.dzbar .dzcnt b{font-size:16px!important}.dzbar .dzcnt b small{font-size:12px!important}.dzbar .dzcnt span{font-size:12px!important;margin:0!important;font-weight:600}
+.dzbar em{position:static!important;transform:none!important;box-shadow:none!important;background:none!important;padding:0!important;order:-1;margin-right:auto;min-width:44px}
+.dzbar::after{content:"";min-width:44px;margin-left:auto}
+.dzfull{padding-bottom:90px!important}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1139,7 +1145,7 @@ function renderDz(){
   $('dzBar').style.width=(tot?done/tot*100:0)+'%';
   if(tot&&done>=tot)$('dzList').insertAdjacentHTML('afterbegin',`<div class="donec"><div><b>Masya Allah, selesai!</b><small>Dzikir ${S.dzm==='sholat'?'setelah sholat':S.dzm} hari ini lengkap</small></div><button data-dzstory>Bagikan ke Story</button></div>`);
   $('dzInfo').textContent=`${items.filter(x=>(S.dz[key(x.id)]||0)>=x.n).length} dari ${items.length} bacaan selesai`;
-  if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><button data-dzgo="-1" ${DZI?'':'disabled'} aria-label="Sebelumnya">‹</button><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Ketuk untuk hitung'}</span></button><button data-dzgo="1" ${DZI<items.length-1?'':'disabled'} aria-label="Berikutnya">›</button><em>${DZI+1} / ${items.length}</em></div>`}else $('dzPos').innerHTML='';
+  if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><button data-dzgo="-1" ${DZI?'':'disabled'} aria-label="Sebelumnya">‹</button><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span></button><button data-dzgo="1" ${DZI<items.length-1?'':'disabled'} aria-label="Berikutnya">›</button><em>${DZI+1} / ${items.length}</em></div>`}else $('dzPos').innerHTML='';
 }
 let DZI=0;
 {let sx=0,sy=0,st=0;document.addEventListener('touchstart',e=>{if(!e.target.closest('#dzList.dzsw'))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
