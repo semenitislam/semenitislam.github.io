@@ -2019,7 +2019,7 @@ const H0=location.hash.slice(1);
 go(H0==='pasang'?'beranda':(H0||S.tab));
 if(H0==='pasang')setTimeout(()=>openInstall(),400);
 if(SB){SB.auth.onAuthStateChange((ev,ss)=>{setTimeout(()=>onAuth(ev,ss),0)});SB.auth.getSession().then(r=>onAuth('INIT',r.data&&r.data.session))}
-if(!S.onb&&!/[?&]code=/.test(location.search))go('auth');
+if(!S.onb){S.onb=1;save()}if(S.tab==='auth'&&H0!=='auth'&&!/[?&]code=/.test(location.search))go('beranda');
 if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href))navigator.serviceWorker.register('sw.js').catch(()=>{});
 setInterval(renderHome,1000);
 }
