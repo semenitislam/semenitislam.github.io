@@ -1,5 +1,5 @@
 /* Semenit Islam service worker: app shell offline + cache surat & audio yang sudah dibuka */
-const V='semenit-v26';
+const V='semenit-v27';
 const CORE=['./','index.html','config.js','manifest.json','vendor/supabase.min.js','icons/icon-192-v2.png','icons/icon-512-v2.png','icons/apple-touch-icon-v2.png',
  'fonts/amiri-quran-arabic-400-normal.woff2','fonts/noto-naskh-arabic-arabic-400-normal.woff2','fonts/noto-naskh-arabic-arabic-600-normal.woff2','fonts/manrope-latin-wght-normal.woff2','audio/bsm.mp3'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
