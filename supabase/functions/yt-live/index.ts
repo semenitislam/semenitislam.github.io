@@ -9,6 +9,9 @@ const ALLOW = new Set([
   "UCm44PmruoSbuNbZn7jFeXUw", // Firanda Andirja
   "UC3_QdDQnRVRDJzq56JTO_Zw", // Syafiq Riza Basalamah
   "UCpxXfrttfXNsUXCDvc3MQkQ", // HSI Abdullah Roy
+  "UCJHC3VbFsp7kJ2NxPGltwiw", // Khalid Basalamah
+  "UCfnkRchtoRjlWv-Lizsz2OQ", // Farhan Abu Furaihan
+  "UC37Mi7_IXcaD6IU9Ou1jmTg", // Kak Yogi Triandi
 ]);
 const TTL = 180_000;
 const cache = new Map<string, { t: number; v: unknown }>();
