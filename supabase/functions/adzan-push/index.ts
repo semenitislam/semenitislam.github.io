@@ -1,17 +1,23 @@
 // Semenit Islam · Edge Function "adzan-push"
 // Dipanggil setiap menit oleh pg_cron (public.push_tick) dengan daftar notifikasi yang jatuh tempo.
-// Secrets yang dibutuhkan: VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT, CRON_SECRET
-// Matikan "Verify JWT" untuk fungsi ini (keamanan memakai CRON_SECRET).
+// Matikan "Verify JWT" untuk fungsi ini. Tidak perlu secrets tambahan:
+// rahasia internal dicek lewat database, dan kunci VAPID dibuat otomatis saat pertama kali jalan.
 import webpush from "npm:web-push@3.6.7";
 
-const PUB = Deno.env.get("VAPID_PUBLIC_KEY")!;
-const PRIV = Deno.env.get("VAPID_PRIVATE_KEY")!;
-const SUBJ = Deno.env.get("VAPID_SUBJECT") ?? "mailto:semenitislamofficial@gmail.com";
-const SECRET = Deno.env.get("CRON_SECRET")!;
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
+const SUBJECT = "mailto:semenitislamofficial@gmail.com";
 
-webpush.setVapidDetails(SUBJ, PUB, PRIV);
+async function rpc(fn: string, args: Record<string, unknown>) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: SB_KEY },
+    body: JSON.stringify(args),
+  });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`${fn} ${r.status} ${text.slice(0, 200)}`);
+  return text ? JSON.parse(text) : null;
+}
 
 type Item = { endpoint: string; p256dh: string; auth: string; title: string; body: string; tag?: string; url?: string; silent?: boolean };
 
@@ -19,12 +25,23 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response("ok");
   let data: { secret?: string; items?: Item[] };
   try { data = await req.json(); } catch { return new Response("bad json", { status: 400 }); }
-  if (!SECRET || data.secret !== SECRET) return new Response("forbidden", { status: 403 });
+  const secret = data.secret ?? "";
+
+  let keys: { public: string; private: string } | null;
+  try { keys = await rpc("push_keys_get", { p_secret: secret }); }
+  catch { return new Response("forbidden", { status: 403 }); }
+
+  if (!keys) {
+    const k = webpush.generateVAPIDKeys();
+    await rpc("push_keys_set", { p_secret: secret, p_public: k.publicKey, p_private: k.privateKey });
+    keys = await rpc("push_keys_get", { p_secret: secret });
+    if (!keys) return new Response("keys error", { status: 500 });
+  }
+  webpush.setVapidDetails(SUBJECT, keys.public, keys.private);
 
   const items = (data.items ?? []).slice(0, 500);
   const dead: string[] = [];
   let ok = 0;
-
   await Promise.all(items.map(async (it) => {
     const payload = JSON.stringify({ title: it.title, body: it.body, tag: it.tag, url: it.url || "./", silent: !!it.silent });
     try {
@@ -36,13 +53,6 @@ Deno.serve(async (req) => {
       else console.error("push gagal", code, String(e).slice(0, 200));
     }
   }));
-
-  if (dead.length) {
-    await fetch(`${SB_URL}/rest/v1/rpc/push_drop`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: SB_KEY },
-      body: JSON.stringify({ p_secret: SECRET, p_endpoints: dead }),
-    }).catch(() => {});
-  }
+  if (dead.length) await rpc("push_drop", { p_secret: secret, p_endpoints: dead }).catch(() => {});
   return new Response(JSON.stringify({ sent: ok, dead: dead.length }), { headers: { "Content-Type": "application/json" } });
 });

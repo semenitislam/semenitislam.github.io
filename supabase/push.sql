@@ -1,7 +1,9 @@
 -- =====================================================================
 -- Semenit Islam · Notifikasi waktu sholat (Web Push)
 -- Jalankan SEKALI di Supabase > SQL Editor, SETELAH setup.sql.
--- Ganti GANTI_DENGAN_CRON_SECRET di bagian 4 dengan nilai CRON_SECRET.
+-- Lalu buat Edge Function "adzan-push" (kode di supabase/functions/adzan-push/index.ts)
+-- dengan "Verify JWT" dimatikan. Tidak ada kunci yang perlu disalin manual:
+-- kunci notifikasi dibuat otomatis oleh fungsi saat pertama kali berjalan.
 -- =====================================================================
 
 -- 1. Ekstensi
@@ -70,17 +72,51 @@ $$;
 grant execute on function public.push_sync(jsonb, jsonb, text) to anon, authenticated;
 grant execute on function public.push_unsub(text) to anon, authenticated;
 
--- 4. Rahasia untuk pengirim (GANTI nilainya dengan CRON_SECRET)
-select vault.create_secret('GANTI_DENGAN_CRON_SECRET', 'push_cron_secret', 'Semenit Islam push')
+-- 4. Rahasia internal (dibuat otomatis, tidak perlu disalin ke mana pun)
+create extension if not exists pgcrypto;
+select vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'push_cron_secret', 'Semenit Islam push')
 where not exists (select 1 from vault.secrets where name = 'push_cron_secret');
+
+create table if not exists public.push_keys (
+  id int primary key default 1 check (id = 1),
+  public_key  text not null,
+  private_key text not null,
+  created_at  timestamptz not null default now()
+);
+alter table public.push_keys enable row level security;
+revoke all on public.push_keys from anon, authenticated;
+
+create or replace function public.push_ok(p_secret text) returns boolean
+language sql stable security definer set search_path = public as $$
+  select p_secret is not null and p_secret = (select decrypted_secret from vault.decrypted_secrets where name = 'push_cron_secret');
+$$;
+revoke execute on function public.push_ok(text) from anon, authenticated, public;
+
+-- Kunci publik untuk aplikasi (aman dibagikan).
+create or replace function public.push_pubkey() returns text
+language sql stable security definer set search_path = public as $$ select public_key from push_keys where id = 1 $$;
+grant execute on function public.push_pubkey() to anon, authenticated;
+
+-- Dipakai Edge Function: ambil / simpan pasangan kunci VAPID (hanya dengan rahasia internal).
+create or replace function public.push_keys_get(p_secret text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+  if not push_ok(p_secret) then raise exception 'tidak diizinkan'; end if;
+  return (select jsonb_build_object('public', public_key, 'private', private_key) from push_keys where id = 1);
+end $$;
+create or replace function public.push_keys_set(p_secret text, p_public text, p_private text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not push_ok(p_secret) then raise exception 'tidak diizinkan'; end if;
+  insert into push_keys(id, public_key, private_key) values (1, p_public, p_private) on conflict (id) do nothing;
+end $$;
+grant execute on function public.push_keys_get(text), public.push_keys_set(text, text, text) to anon, authenticated;
 
 -- Hapus langganan yang sudah tidak aktif (dipanggil Edge Function).
 create or replace function public.push_drop(p_secret text, p_endpoints text[])
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if p_secret is distinct from (select decrypted_secret from vault.decrypted_secrets where name = 'push_cron_secret') then
-    raise exception 'tidak diizinkan';
-  end if;
+  if not push_ok(p_secret) then raise exception 'tidak diizinkan'; end if;
   delete from push_subs where endpoint = any(p_endpoints);
 end $$;
 grant execute on function public.push_drop(text, text[]) to anon, authenticated;
@@ -105,11 +141,11 @@ begin
 
   delete from push_queue where at < now() - interval '2 days';
 
-  if rows is not null then
+  if rows is not null or not exists (select 1 from push_keys) then
     perform net.http_post(
       url     := 'https://hjgzmczjjpmfpfxfmjfw.supabase.co/functions/v1/adzan-push',
       headers := jsonb_build_object('Content-Type', 'application/json'),
-      body    := jsonb_build_object('secret', (select decrypted_secret from vault.decrypted_secrets where name = 'push_cron_secret'), 'items', rows),
+      body    := jsonb_build_object('secret', (select decrypted_secret from vault.decrypted_secrets where name = 'push_cron_secret'), 'items', coalesce(rows, '[]'::jsonb)),
       timeout_milliseconds := 20000
     );
   end if;

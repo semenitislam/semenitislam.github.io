@@ -6,7 +6,5 @@ window.SEMENIT_CONFIG = {
   supabaseUrl: "https://hjgzmczjjpmfpfxfmjfw.supabase.co",
   supabaseAnonKey: "sb_publishable_TVlzRfQhXUPs_RmBsfvXkg_YNutBV_G",
   /* ubah ke true setelah provider Google diaktifkan di Supabase */
-  googleEnabled: true,
-  /* kunci publik notifikasi (Web Push). Kunci privatnya hanya di Supabase secrets. */
-  vapidPublicKey: "BMJwkdxVZ675as5ODQAOxifbD2KWcdbFGQaFFOY8vEfMXSFCfKPjsMsfNLmiOxs8qwdBdhy9BDVaNLdXUL9XcJo"
+  googleEnabled: true
 };
