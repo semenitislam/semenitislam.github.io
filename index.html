@@ -566,7 +566,7 @@ button,input,textarea,select{font-family:inherit}
 .subh h2{margin:0;font-size:17px;font-weight:700;text-align:center;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .subh .back{width:40px;height:40px}
 .qtop{display:grid!important;grid-template-columns:40px 1fr 40px;align-items:center;margin:calc(env(safe-area-inset-top) + 10px) 0 10px!important;min-height:44px}
-.qtop::before{content:""}.qtop h2{margin:0;font-size:17px;font-weight:700;text-align:center}.qtop .iconb{width:40px;height:40px;grid-column:3;grid-row:1}.qtop h2{grid-column:2;grid-row:1}
+.qtop>.back{grid-column:1;grid-row:1}.qtop h2{margin:0;font-size:17px;font-weight:700;text-align:center}.qtop .iconb{width:40px;height:40px;grid-column:3;grid-row:1}.qtop h2{grid-column:2;grid-row:1}
 .dnt{font-size:22px;font-weight:800;margin:4px 0 8px;letter-spacing:-.4px}
 .htop{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
 .htop .bname{margin:0;font-size:17px;gap:10px}.htop .bname .logo{width:34px;height:34px;border-radius:10px}
@@ -1241,7 +1241,7 @@ function go(t){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
   const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji')?'beranda':t==='masjid'?'sholat':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
-  document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&!TABS.some(x=>x[0]===t));if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
+  document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&t!=='beranda'&&t!=='donasi');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
   window.scrollTo(0,0);
@@ -1500,7 +1500,7 @@ const ISTORY='<svg viewBox="0 0 24 24">'+SIC.story+'</svg>';
 function renderQList(){
   if(!$('qRead').hidden)return;
   const L=S.qLast;
-  $('qList').innerHTML=`<div class="qtop"><h2>Al-Qur'an</h2><button class="iconb" data-qrset aria-label="Pengaturan baca">${IAA}</button></div>
+  $('qList').innerHTML=`<div class="qtop"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Al-Qur'an</h2><button class="iconb" data-qrset aria-label="Pengaturan baca">${IAA}</button></div>
    ${L?`<button class="lastc" data-qopen="${L.s}" data-qa="${L.a}"><span><small>Terakhir dibaca</small><b>${esc(SURAH[L.s-1][0])}</b><em>Ayat ${L.a} · Juz ${juzOf(L.s,L.a)}</em></span><span class="an">${SURAH[L.s-1][2]}</span></button>`:`<button class="lastc" data-qopen="1"><span><small>Mulai membaca</small><b>Al-Fatihah</b><em>Ketuk ayat untuk menandai terakhir dibaca</em></span><span class="an">الفاتحة</span></button>`}
    <div class="qseg" role="tablist">${[['surat','Surat'],['juz','Juz'],['bm','Penanda']].map(([k,l])=>`<button data-qtab="${k}" class="${S.qTab===k?'on':''}" role="tab" aria-selected="${S.qTab===k}">${l}${k==='bm'&&S.qBm.length?' ('+S.qBm.length+')':''}</button>`).join('')}</div>
    ${S.qTab==='surat'?`<input id="qQ" class="search" type="search" placeholder="Cari surat: Yasin, Al-Kahfi, 36…" aria-label="Cari surat" style="margin:10px 0 4px">`:''}
@@ -1696,7 +1696,7 @@ function renderDoaView(){
   const v=S.dv||{v:'main'},R=$('dView');let h='';
   if(v.v==='main'){
     const L=S.dLast&&dById(S.dLast);
-    h=`<div class="qtop"><h2>Doa &amp; Dzikir</h2><button class="iconb" data-drset aria-label="Pengaturan tampilan">${IAA}</button></div>
+    h=`<div class="qtop"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Doa &amp; Dzikir</h2><button class="iconb" data-drset aria-label="Pengaturan tampilan">${IAA}</button></div>
     <input id="doaQ" class="search" type="search" placeholder="Cari doa: tidur, hujan, safar…" aria-label="Cari doa dan dzikir" style="margin:6px 0 4px">
     <div id="dRes"></div>
     <div id="dHome">
@@ -2435,7 +2435,7 @@ function renderSholat(){
     return `<div class="shr${ok?' done':''}"><span class="pic" data-p="${p}">${pic(p)}</span><button class="shn" data-pdet="${p}"><b>${p}</b><small>${hm(m)}${on?' · '+esc(modeName(S.set.notif[p])):' · notifikasi mati'}</small>${RAWATIB[p]?`<em class="rwc">Rawatib: ${RAWATIB[p]}</em>`:''}</button>
       <button class="shb${on?' on':''}" data-shbell="${p}" aria-label="${on?'Matikan':'Nyalakan'} notifikasi ${p}">${bell(on?S.set.notif[p]:'off')}</button>
       <button class="shc${ok?' on':''}" data-shck="${p}" ${can?'':'disabled'} aria-label="Tandai sholat ${p}">${ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':(can?'':'<small>'+(isFuture?'':'nanti')+'</small>')}</button></div>`}).join('');
-  $('sView').innerHTML=`<div class="subh"><span></span><h2>Sholat</h2></div>
+  $('sView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Sholat</h2></div>
    <div class="shw">
     <div class="shwh"><button data-shwk="-1" aria-label="Minggu sebelumnya">‹</button><span>${week[0].toLocaleDateString('id-ID',{day:'numeric',month:'short'})} – ${week[6].toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</span><button data-shwk="1" aria-label="Minggu berikutnya">›</button></div>
     <div class="shdays">${week.map(d=>{const k=dKey(d),s=k===sk,fu=d>now&&k!==tk;return `<button class="shd${s?' sel':''}${k===tk?' today':''}" data-shday="${k}" ${fu?'disabled':''}><small>${HARI[d.getDay()]}</small><span class="rg">${ring(fu?0:shCount(k),40,s)}<b>${d.getDate()}</b></span></button>`}).join('')}</div>
