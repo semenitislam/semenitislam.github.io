@@ -2346,12 +2346,16 @@ function loadLeaflet(){return window.L?Promise.resolve():new Promise((ok,no)=>{
 function mjDist(a,b,c,d){const R=6371000,x=rad(c-a),y=rad(d-b),h=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 const mjFmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
 async function mjFetch(lat,lng,r){
-  const q=`[out:json][timeout:25];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:${r},${lat},${lng}););out center 80;`;
-  for(const u of['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter']){
-    try{const res=await fetch(u,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(!res.ok)continue;
-      const j=await res.json();return j.elements.map(e=>{const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon,t=e.tags||{};
-        const nm=t.name||t['name:id']||'',kind=/mushol|musal|langgar|surau/i.test(nm+' '+(t.building||''))?'Musholla':'Masjid';
-        return {id:e.type+e.id,lat:la,lng:lo,name:nm||kind+' tanpa nama',kind,addr:[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' '),d:mjDist(lat,lng,la,lo)}}).filter(x=>x.lat).sort((a,b)=>a.d-b.d)}catch(e){}}
+  const ck='mj:'+lat.toFixed(3)+','+lng.toFixed(3)+','+r;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c)return c}catch(e){}
+  const q=`[out:json][timeout:20];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:${r},${lat},${lng}););out center 80;`;
+  const urls=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+  for(const u of urls){
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);
+    try{const res=await fetch(u+'?data='+encodeURIComponent(q),{signal:ac.signal});clearTimeout(to);if(!res.ok)continue;const t=await res.text();if(t.trim()[0]!=='{')continue;
+      const j=JSON.parse(t);const L=j.elements.map(e=>{const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon,g=e.tags||{};
+        const nm=g.name||g['name:id']||'',kind=/mushol|musal|langgar|surau/i.test(nm+' '+(g.building||''))?'Musholla':'Masjid';
+        return {id:e.type+e.id,lat:la,lng:lo,name:nm||kind+' tanpa nama',kind,addr:[g['addr:street'],g['addr:housenumber']].filter(Boolean).join(' '),d:mjDist(lat,lng,la,lo)}}).filter(x=>x.lat).sort((a,b)=>a.d-b.d);
+      try{sessionStorage.setItem(ck,JSON.stringify(L))}catch(e){}return L}catch(e){clearTimeout(to)}}
   throw new Error('net');
 }
 function mjRoute(x){return `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lng}&travelmode=walking`}
@@ -2365,7 +2369,7 @@ function renderMasjid(){
 }
 function mjListHtml(){
   if(MJ.loading)return `<div class="mjem">Mencari masjid di sekitar Anda…</div>`;
-  if(MJ.err)return `<div class="mjem">${esc(MJ.err)}</div>`;
+  if(MJ.err)return `<div class="mjem">${esc(MJ.err)}<a class="mjgo" style="display:inline-block;margin-top:12px" href="https://www.google.com/maps/search/masjid/@${MJ.me[0]},${MJ.me[1]},16z" target="_blank" rel="noopener">Cari di Google Maps</a></div>`;
   if(!MJ.list.length)return `<div class="mjem">Belum ada masjid tercatat dalam radius ${MJ.r/1000} km. Coba perbesar radius.</div>`;
   return `<div class="mjl">${MJ.list.slice(0,40).map((x,i)=>`<div class="mjr" data-mji="${i}"><span class="mjn">${i+1}</span><button class="tx" data-mjfocus="${i}"><b>${esc(x.name)}</b><small>${mjFmt(x.d)} · ${x.kind}${x.addr?' · '+esc(x.addr):''}</small></button><a class="mjgo" href="${mjRoute(x)}" target="_blank" rel="noopener">Rute</a></div>`).join('')}</div>`;
 }
@@ -2382,7 +2386,7 @@ async function mjStart(){
     L.circleMarker(MJ.me,{radius:8,color:'#fff',weight:3,fillColor:'#1c7ed6',fillOpacity:1}).addTo(MJ.map).bindTooltip(pos?'Lokasi Anda':'Pusat kota');
     MJ.layer=L.layerGroup().addTo(MJ.map);
   }
-  try{MJ.list=await mjFetch(MJ.me[0],MJ.me[1],MJ.r)}catch(e){MJ.list=[];MJ.err='Gagal mengambil data masjid. Periksa koneksi lalu ketuk Perbarui lokasi.'}
+  try{MJ.list=await mjFetch(MJ.me[0],MJ.me[1],MJ.r)}catch(e){MJ.list=[];MJ.err='Server peta sedang sibuk. Coba ketuk Perbarui lokasi sebentar lagi, atau cari langsung di Google Maps.'}
   MJ.loading=false;if(!$('mjList'))return;$('mjList').innerHTML=mjListHtml();
   if(MJ.map&&MJ.layer){MJ.layer.clearLayers();const ic=L.divIcon({className:'mjpin',html:'<span></span>',iconSize:[26,26],iconAnchor:[13,26]});
     MJ.list.slice(0,40).forEach((x,i)=>{x.mk=L.marker([x.lat,x.lng],{icon:ic}).addTo(MJ.layer).bindPopup(`<b>${esc(x.name)}</b><br>${mjFmt(x.d)}<br><a href="${mjRoute(x)}" target="_blank" rel="noopener">Rute ke sini</a>`)});
