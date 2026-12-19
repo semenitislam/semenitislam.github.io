@@ -530,6 +530,10 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .hult{margin:8px 0 0;font-size:14px;line-height:1.55;font-style:italic;color:var(--acct)}
 .adzall .sw,.adzr .sw{width:42px;height:26px}.adzall .sw i::after,.adzr .sw i::after{width:20px;height:20px}.adzall .sw input:checked+i::after,.adzr .sw input:checked+i::after{transform:translateX(16px)}
 .shc{width:26px!important;height:26px!important}.shc svg{width:15px!important;height:15px!important}
+.rwc{display:block;margin-top:2px;font-style:normal;font-size:12px;font-weight:700;color:var(--acct)}
+.rwb{margin-top:12px}.rwi{width:44px;height:44px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;display:grid;place-items:center;flex:none}
+.rwt .src{display:inline-block;margin:6px 0}.rwt ul{padding-left:20px;display:grid;gap:6px}
+.rwtt{width:100%;border-collapse:collapse;margin:12px 0 4px;font-size:14px;text-align:center}.rwtt th{font-size:12px;color:var(--mute);font-weight:700;padding:6px}.rwtt td{padding:9px 6px;border-top:1px solid var(--line)}.rwtt td:first-child{text-align:left;font-weight:700}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -2264,6 +2268,21 @@ document.addEventListener('change',e=>{const c=e.target.closest('[data-ptog]');i
   adzRefresh();toast(k==='all'?(c.checked?'Semua waktu sholat aktif':'Semua notifikasi sholat dimatikan'):(k+(c.checked?' aktif':' dimatikan')))});
 document.addEventListener('click',e=>{const d=e.target.closest('[data-pdet]');if(!d)return;const p=d.dataset.pdet;
   if(!adzOn(p)){adzSet(p,true);adzRefresh();}openPrayer(p,true)});
+const RAWATIB={Subuh:'2 sebelum',Dzuhur:'4 sebelum, 2 sesudah',Ashar:'',Maghrib:'2 sesudah',Isya:'2 sesudah'};
+function openRawatib(){openSheet({title:'Sholat sunnah rawatib',html:`<div class="prose rwt">
+ <p>Rawatib adalah sholat sunnah yang mengiringi sholat wajib. Yang paling ditekankan (muakkadah) berjumlah <b>12 rakaat</b> sehari.</p>
+ <div class="huar"><div class="ar">مَنْ صَلَّى اثْنَتَيْ عَشْرَةَ رَكْعَةً فِي يَوْمٍ وَلَيْلَةٍ بُنِيَ لَهُ بِهِنَّ بَيْتٌ فِي الْجَنَّةِ</div><p class="hult lat">Man shalla tsnatai ‘asyrata rak‘atan fi yaumin wa lailatin buniya lahu bihinna baitun fil jannah.</p><p class="tr">“Siapa yang sholat dua belas rakaat dalam sehari semalam, akan dibangunkan untuknya sebuah rumah di surga.”</p></div>
+ <span class="src">HR. Muslim 728, dari Ummu Habibah</span>
+ <table class="rwtt"><tr><th>Waktu</th><th>Sebelum</th><th>Sesudah</th></tr><tr><td>Subuh</td><td>2</td><td>–</td></tr><tr><td>Dzuhur</td><td>4</td><td>2</td></tr><tr><td>Ashar</td><td>–</td><td>–</td></tr><tr><td>Maghrib</td><td>–</td><td>2</td></tr><tr><td>Isya</td><td>–</td><td>2</td></tr></table>
+ <span class="src">Rinciannya: HR. At-Tirmidzi 415, dishahihkan Al-Albani</span>
+ <p><b>Dua rakaat sebelum Subuh</b> paling utama. Nabi ﷺ bersabda: “Dua rakaat fajar lebih baik daripada dunia dan seisinya.” Beliau tidak pernah meninggalkannya, termasuk saat safar. <span class="src">HR. Muslim 725; HR. Al-Bukhari 1169</span></p>
+ <p><b>Sunnah tambahan (ghairu muakkadah):</b></p>
+ <ul><li>4 rakaat sebelum Ashar: “Semoga Allah merahmati orang yang sholat empat rakaat sebelum Ashar.” <span class="src">HR. Abu Dawud 1271, dihasankan Al-Albani</span></li>
+ <li>2 rakaat sebelum Maghrib: “Sholatlah sebelum Maghrib,” lalu beliau menambahkan, “bagi yang mau.” <span class="src">HR. Al-Bukhari 1183</span></li></ul>
+ <p><b>Adab ringkas:</b></p>
+ <ul><li>Lebih utama dikerjakan di rumah. <span class="src">HR. Al-Bukhari 731, Muslim 781</span></li>
+ <li>Saat safar, rawatib ditinggalkan kecuali dua rakaat sebelum Subuh (dan witir).</li>
+ <li>Qabliyah Subuh dikerjakan ringan, membaca Al-Kafirun dan Al-Ikhlas. <span class="src">HR. Muslim 726</span></li></ul></div>`})}
 /* ===== Halaman Sholat: check-in harian, progres mingguan, notifikasi per waktu ===== */
 const dKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
@@ -2284,7 +2303,7 @@ function renderSholat(){
   const fmt=sel.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
   const rows=T.filter(([p])=>p!=='Terbit').map(([p,m])=>{
     const ok=!!o[p],can=!isFuture&&(!isToday||m<=mins),on=adzOn(p);
-    return `<div class="shr${ok?' done':''}"><span class="pic" data-p="${p}">${pic(p)}</span><button class="shn" data-pdet="${p}"><b>${p}</b><small>${hm(m)}${on?' · '+esc(modeName(S.set.notif[p])):' · notifikasi mati'}</small></button>
+    return `<div class="shr${ok?' done':''}"><span class="pic" data-p="${p}">${pic(p)}</span><button class="shn" data-pdet="${p}"><b>${p}</b><small>${hm(m)}${on?' · '+esc(modeName(S.set.notif[p])):' · notifikasi mati'}</small>${RAWATIB[p]?`<em class="rwc">Rawatib: ${RAWATIB[p]}</em>`:''}</button>
       <button class="shb${on?' on':''}" data-shbell="${p}" aria-label="${on?'Matikan':'Nyalakan'} notifikasi ${p}">${bell(on?S.set.notif[p]:'off')}</button>
       <button class="shc${ok?' on':''}" data-shck="${p}" ${can?'':'disabled'} aria-label="Tandai sholat ${p}">${ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':(can?'':'<small>'+(isFuture?'':'nanti')+'</small>')}</button></div>`}).join('');
   $('sView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Sholat</h2></div>
@@ -2295,12 +2314,14 @@ function renderSholat(){
    </div>
    <div class="shdt"><b>${fmt}</b><span>${esc(city)} · ${done===5?'Alhamdulillah, lengkap':done+' dari 5 sholat'}</span></div>
    <div class="shl">${rows}</div>
+   <button class="favbar rwb" data-rawatib><span class="rwi">12</span><span class="tx" style="flex:1;text-align:left"><b>Sholat sunnah rawatib</b><br><small style="color:var(--mute)">12 rakaat sehari, dibangunkan rumah di surga</small></span>${CHEV}</button>
    <p class="small" style="margin:10px 4px 0">Ketuk lingkaran untuk menandai sholat yang sudah dikerjakan. Ketuk ikon lonceng untuk menyalakan atau mematikan notifikasi waktu itu.</p>
    <div class="gh" style="margin-top:18px">Notifikasi</div>
    <div id="adzBox">${adzRows()}</div>
    <div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24">${BELL.beep}</svg><span>Notifikasi di web app memakai bunyi bawaan HP. Suara adzan penuh tersedia di aplikasi App Store dan Play Store.</span></div>`;
 }
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-rawatib]'))return openRawatib();
   const c=e.target.closest('[data-shck]');if(c&&!c.disabled){const k=dKey(SHD),p=c.dataset.shck;S.sh=S.sh||{};const o=Object.assign({},S.sh[k]);
     if(o[p])delete o[p];else{o[p]=1;buzz(25)}S.sh[k]=o;save();renderSholat();if(shCount(k)===5&&o[p])toast('Alhamdulillah, 5 waktu lengkap hari ini');return}
   const b=e.target.closest('[data-shbell]');if(b){const p=b.dataset.shbell,on=!adzOn(p);adzSet(p,on);save();renderSholat();renderHome();toast(p+(on?': notifikasi aktif':': notifikasi dimatikan'));return}
