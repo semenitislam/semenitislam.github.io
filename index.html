@@ -484,6 +484,32 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .qperm{display:flex;align-items:center;gap:10px;background:#fff4e6;color:#7a4a00;border-radius:14px;padding:8px 8px 8px 12px;margin:0 0 12px;font-size:13.5px;font-weight:600}
 .qperm[hidden]{display:none}.qperm svg{width:20px;height:20px;flex:none}.qperm span{flex:1;line-height:1.35}
 .qperm button{flex:none;border:0;border-radius:999px;background:#7a4a00;color:#fff;font-weight:800;font-size:13px;padding:8px 14px;min-height:36px}
+.adzst{display:flex;align-items:center;gap:10px;background:#fff4e6;color:#7a4a00;border-radius:14px;padding:9px 9px 9px 12px;font-size:13.5px;font-weight:600;margin:0 0 12px}
+.adzst span{flex:1;line-height:1.35}.adzst button{flex:none;border:0;border-radius:999px;background:#7a4a00;color:#fff;font-weight:800;font-size:13px;padding:8px 14px;min-height:36px}
+.adzst.ok{background:#e6fcf2;color:#0b7f55}.adzst.ok i{width:9px;height:9px;border-radius:50%;background:#12b886;box-shadow:0 0 0 4px rgba(18,184,134,.18);flex:none;margin:0 4px}
+.adzall{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.adzall .tx,.adzr .tx{flex:1;display:flex;flex-direction:column;text-align:left}.adzall b{font-size:16px}.adzall small,.adzr small{color:var(--mute);font-size:12.5px;line-height:1.35}
+.adzl{background:var(--card);box-shadow:var(--sh);border-radius:18px;overflow:hidden}
+.adzr{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-bottom:1px solid var(--line)}.adzr:last-child{border-bottom:0}
+.adzr.foc{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.adzi{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;padding:2px;min-height:48px;color:var(--ink)}
+.adzi .pic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--acc);color:#fff;flex:none}.adzi .pic svg{width:21px;height:21px}
+.adzr.off .pic{background:var(--soft);color:var(--mute)}.adzr.off b{color:var(--mute)}
+.adzi b{font-size:15.5px}.adzi b em{font-style:normal;font-weight:600;color:var(--mute);margin-left:4px;font-variant-numeric:tabular-nums}
+.adzm{font-size:12px;font-weight:700;color:var(--acct);background:var(--soft);border-radius:999px;padding:5px 10px;flex:none}
+.huhero{background:linear-gradient(150deg,#1f4d3a,#0d2a1f);color:#fff;border-radius:22px;padding:18px;margin:6px 0 12px}.huhero b{font-size:17px;color:#e0af52}.huhero p{margin:6px 0 0;font-size:13.5px;line-height:1.55;opacity:.9}
+.hufad{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:0 -20px 6px;padding:2px 20px 8px;scrollbar-width:none}.hufad::-webkit-scrollbar{display:none}
+.hufc{flex:none;width:200px;scroll-snap-align:start;border:0;border-radius:18px;padding:14px;text-align:left;background:#fff6e0;color:#5a3d00;display:flex;flex-direction:column;gap:4px}.hufc small{font-size:11px;font-weight:800;opacity:.7}.hufc b{font-size:14.5px;line-height:1.3}.hufc span{font-size:11.5px;opacity:.75;margin-top:auto}
+.hunote{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:10px 0 6px}
+.hus{display:flex;gap:12px;margin-top:12px}.husn{flex:none;width:30px;display:flex;flex-direction:column;align-items:center}.husn span{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.husn:after{content:"";flex:1;width:2px;background:var(--line);margin-top:6px}.hus:last-of-type .husn:after{display:none}
+.husb{flex:1;min-width:0;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px 16px}.husb>b{font-size:16px;display:block}.husb>p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--ink2,var(--ink))}
+.hud{display:inline-block;font-size:11.5px;font-weight:800;color:#8a5a00;background:#fff3d1;border-radius:999px;padding:3px 10px;margin-bottom:6px}
+.huar{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:10px}.huar .ar{font-size:calc(24px*var(--arz,1));line-height:2;text-align:right;margin:0}.huar .tr{margin:6px 0 0;font-size:13.5px;line-height:1.55;color:var(--mute)}
+.husb .src{display:block;margin-top:10px}
+.huact{display:flex;gap:8px;margin-top:10px}.huact button{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--soft);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink)}.huact svg{width:16px;height:16px}
+.hug{display:grid;gap:8px;margin:10px 0}.huj{background:var(--card);box-shadow:var(--sh);border-radius:16px;padding:12px 14px}.huj b{font-size:15px}.huj p{margin:4px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.hul{margin-top:12px;padding:16px 18px}.hul b{font-size:16px}.hul ol,.hul ul{margin:8px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.5}.hul .src{display:block;margin-top:10px}.hul.warn{background:#fff5f5}.hul.warn b{color:#c92a2a}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -608,6 +634,7 @@ body.authon .app{padding-bottom:30px}
 <section class="view" id="v-donasi">
   <div id="nView"></div>
 </section>
+<section class="view" id="v-haji"><div id="hView"></div></section>
 <section class="view" id="v-tips">
   <div id="tView"></div>
 </section>
@@ -971,7 +998,7 @@ const SVC=[
  {l:"Dzikir Petang",bg:"#e6ebff",go:"dzikir",m:"petang",ic:'<path d="M26 5a15 15 0 1 0 9 25A12 12 0 0 1 26 5z" fill="#4c6ef5"/><path d="M30 9l1.3 2.7 3 .4-2.2 2 .6 3-2.7-1.5-2.7 1.5.6-3-2.2-2 3-.4z" fill="#ffc81e"/>'},
  {l:"Tips Salaf",bd:"Baru",bg:"#fff0d6",go:"tips",ic:'<rect x="7" y="4" width="26" height="32" rx="6" fill="#f08c00"/><rect x="11" y="9" width="18" height="12" rx="3" fill="#fff" opacity=".9"/><path d="M12 26h16M12 31h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="9" r="6" fill="#0e9f6e"/><path d="M28.6 9l1.6 1.6 3-3.2" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
  {l:"Doa & Dzikir",bd:String(DOA.length+DOA_NEW.length),bg:"#ffe7e0",go:"doa",ic:'<path d="M4 9c6-2 11-1 16 2v24c-5-3-10-4-16-2z" fill="#ff6b4a"/><path d="M36 9c-6-2-11-1-16 2v24c5-3 10-4 16-2z" fill="#ff9478"/><path d="M8 15c3-.6 6-.2 9 1M8 20c3-.6 6-.2 9 1" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/>'},
- {l:"Tasbih",bg:"#efe6ff",go:"tasbih",ic:'<g fill="#8b5cf6"><circle cx="20" cy="6" r="4"/><circle cx="9.5" cy="10.5" r="4"/><circle cx="30.5" cy="10.5" r="4"/><circle cx="6" cy="21" r="4"/><circle cx="34" cy="21" r="4"/><circle cx="10.5" cy="30.5" r="4"/><circle cx="29.5" cy="30.5" r="4"/></g><path d="M20 30v8" stroke="#6d3fe0" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="30" r="4.4" fill="#6d3fe0"/>'},
+ {l:"Haji & Umrah",bd:"Baru",bg:"#e8f3ee",go:"haji",ic:'<path d="M6 34V17l14-9 14 9v17z" fill="#1f4d3a"/><path d="M6 17l14-9 14 9" fill="none" stroke="#e0af52" stroke-width="2.5" stroke-linejoin="round"/><rect x="15" y="21" width="10" height="13" rx="5" fill="#e0af52"/><path d="M4 34h32" stroke="#1f4d3a" stroke-width="3" stroke-linecap="round"/>'},
  {l:"Arah Kiblat",bg:"#e9edf0",go:"kiblat",ic:'<path d="M6 14l14-6 14 6v16l-14 7-14-7z" fill="#1f2523"/><path d="M6 14l14 6 14-6" fill="none" stroke="#3a423e" stroke-width="1.5"/><path d="M20 20v17" stroke="#3a423e" stroke-width="1.5"/><path d="M6 18.5l14 6 14-6v3.5l-14 6-14-6z" fill="#f2c230"/>'},
  {l:"Al-Qur'an",bd:"114",bg:"#ddf4f6",go:"quran",ic:'<path d="M20 9C15 5.5 9 5 3 6.5v25C9 30 15 30.5 20 34z" fill="#14a3b8"/><path d="M20 9c5-3.5 11-4 17-2.5v25C31 30 25 30.5 20 34z" fill="#3bc4d6"/><path d="M20 9v25" stroke="#0c7f90" stroke-width="1.6"/><path d="M8 13c3-.6 6-.3 8.5.8M8 18c3-.6 6-.3 8.5.8M8 23c3-.6 6-.3 8.5.8" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>'},
  {l:"Lainnya",more:1,go:"more",ic:'<g fill="#3f4643"><circle cx="13" cy="13" r="5.5"/><circle cx="27" cy="13" r="5.5"/><circle cx="13" cy="27" r="5.5"/><circle cx="27" cy="27" r="5.5"/></g>'}
@@ -1056,7 +1083,7 @@ function renderQ(){
 /* ---------- Nav ---------- */
 const ICONS={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',tasbih:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M12 18v4"/>',kiblat:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
 const TABS=[["beranda","Beranda"],["quran","Al-Qur'an"],["donasi","Donasi"],["doa","Doa"],["profil","Profil"]];
-const VIEWS=["beranda","quran","dzikir","doa","tasbih","kiblat","profil","tips","donasi","auth"];
+const VIEWS=["beranda","quran","dzikir","doa","tasbih","kiblat","profil","tips","donasi","auth","haji"];
 const FILLED={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z" fill="currentColor"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M8.5 8.5h7" stroke="light-dark(#fff,#181c1a)" stroke-width="2"/>',tasbih:'<g fill="currentColor" stroke="none"><circle cx="12" cy="4.6" r="2.6"/><circle cx="5.6" cy="8.8" r="2.6"/><circle cx="18.4" cy="8.8" r="2.6"/><circle cx="7" cy="16" r="2.6"/><circle cx="17" cy="16" r="2.6"/><rect x="10.6" y="17.5" width="2.8" height="5" rx="1.2"/></g>',quran:'<path d="M12 6.5C9.5 4.8 6.5 4.3 3 5v14c3.5-.7 6.5-.2 9 1.5z" fill="currentColor"/><path d="M12 6.5c2.5-1.7 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.2-9 1.5z" fill="currentColor" opacity=".75"/>',
 donasi:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor"/>',
 profil:'<circle cx="12" cy="7.5" r="4.5" fill="currentColor"/><path d="M3.5 21a8.5 8 0 0 1 17 0z" fill="currentColor"/>',
@@ -1067,8 +1094,8 @@ function go(t){
   if(!VIEWS.includes(t))t="beranda";S.tab=t;save();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=t==='beranda';document.body.classList.toggle('home',t==='beranda');setTheme();
-  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir')?'beranda':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
-  document.body.classList.toggle('authon',t==='auth');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
+  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji')?'beranda':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
+  document.body.classList.toggle('authon',t==='auth');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
   window.scrollTo(0,0);
@@ -1131,7 +1158,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#hNext')){hOff++;return renderHadits()}
   const sv=e.target.closest('[data-svc]');if(sv){const x=SVC[+sv.dataset.svc];
     if(x.go==='hadits')return $('hadits').scrollIntoView({behavior:'smooth',block:'center'});
-    if(x.go==='more'){const M=[["quran","Al-Qur'an","114 surat, latin, murottal","quran","#14a3b8"],["doa","Doa & Dzikir",DALL.length+" bacaan dengan sumber hadits","book","#ff6b4a"],["dzikir","Dzikir pagi & petang","Penghitung per bacaan","sun","#f59f00"],["tips","Tips Salaf","Faedah ala carousel Instagram","star","#f08c00"],["tasbih","Tasbih","Penghitung dzikir","heart","#8b5cf6"],["kiblat","Arah kiblat","Sudut dan jarak ke Ka'bah","pin","#343a40"],["donasi","Dukung Semenit Islam","Bantu rilis di App Store dan Play Store","heart","#e03131"],["city","Ganti kota","Untuk jadwal sholat dan kiblat","pin","#0e9f6e"]];
+    if(x.go==='more'){const M=[["quran","Al-Qur'an","114 surat, latin, murottal","quran","#14a3b8"],["doa","Doa & Dzikir",DALL.length+" bacaan dengan sumber hadits","book","#ff6b4a"],["dzikir","Dzikir pagi & petang","Penghitung per bacaan","sun","#f59f00"],["tips","Tips Salaf","Faedah ala carousel Instagram","star","#f08c00"],["tasbih","Tasbih","Penghitung dzikir","heart","#8b5cf6"],["haji","Haji & Umrah","Tuntunan manasik sesuai sunnah","fast","#1f4d3a"],["kiblat","Arah kiblat","Sudut dan jarak ke Ka'bah","pin","#343a40"],["donasi","Dukung Semenit Islam","Bantu rilis di App Store dan Play Store","heart","#e03131"],["city","Ganti kota","Untuk jadwal sholat dan kiblat","pin","#0e9f6e"]];
       return openSheet({title:'Semua menu',plain:true,nav:true,value:null,items:M.map(([v,l,s,ic,c])=>({v,label:l,sub:s,ico:`<svg viewBox="0 0 24 24">${SIC[ic]}</svg>`,col:c})),onPick:v=>v==='city'?setTimeout(openCity,350):go(v)})}
     if(x.m){S.dzm=x.m;save()}return go(x.go)}
   const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
@@ -1209,9 +1236,9 @@ function renderProfile(){
     h=`<div class="subh"><button class="back" data-pback aria-label="Kembali">${BACK}</button><h2>${SUBS[sub]}</h2></div>`;
     if(sub==='adzan'){
       const tm=Object.fromEntries(prayer(cityNow(),...CITIES[S.city].slice(1)));
-      h+=`<p class="small" style="margin:6px 4px 14px">Pilih suara adzan dan pengingat untuk setiap waktu. Bisa juga diatur langsung dengan mengetuk waktu sholat di Beranda.</p>
+      h+=`<p class="small" style="margin:6px 4px 14px">Nyalakan atau matikan notifikasi per waktu sholat. Ketuk nama waktu untuk memilih suara dan pengingat.</p>
       ${pushCard()}<div style="height:14px"></div>
-      <div class="grp">${PN.map(p=>`<button class="it" data-prayer="${p}"><span class="ic" style="background:${st.notif[p]==='off'?'#adb5bd':isAdzan(st.notif[p])?'#0e9f6e':'#fd7e14'}">${bell(st.notif[p])}</span><span class="tx">${p} <span style="color:var(--mute);font-weight:500">${hm(tm[p])}</span><small>${st.preP[p]?'Pengingat '+st.preP[p]+' menit sebelumnya':'Tanpa pengingat awal'}</small></span><span class="vl">${modeName(st.notif[p])}</span>${CHEV}</button>`).join('')}</div>
+      <div id="adzBoxP">${adzRows(null,true)}</div>
       <div class="gh">Atur semua sekaligus</div><div class="grp">${row('allsound','bell','#e64980','Samakan suara semua waktu','','Kecuali Terbit')}</div>
       <div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24">${BELL.beep}</svg><span>Notifikasi di web app memakai bunyi notifikasi bawaan HP. Suara adzan Makkah, Madinah, dan lainnya akan berbunyi penuh di aplikasi App Store dan Play Store.</span></div>`;
     }
@@ -1246,7 +1273,7 @@ function renderProfile(){
 }
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
 const upd=()=>{save();if(S.tab==='profil')renderProfile();renderHome()};
-function openPrayer(p){
+function openPrayer(p,back){
   const st=S.set,t=Object.fromEntries(prayer(cityNow(),...CITIES[S.city].slice(1)));
   const opt=([v,l,s],ad)=>`<button class="sh-o${st.notif[p]===v?' sel':''}" data-pm="${v}"><span>${l}<small>${s}</small></span>${ad?`<span class="pl" data-play="${v}" role="button" aria-label="Putar contoh ${l}">${PLAY}</span>`:''}<span class="ck">${st.notif[p]===v?CK:''}</span></button>`;
   const build=()=>`<p class="small" style="margin:0 10px 4px">${p} hari ini pukul <b>${hm(t[p])}</b> · ${esc(CITIES[S.city][0])}</p>
@@ -1258,7 +1285,7 @@ function openPrayer(p){
     const pl=e.target.closest('[data-play]');if(pl){e.stopPropagation();return toast('Contoh '+modeName(pl.dataset.play)+' bisa diputar di aplikasi')}
     const m=e.target.closest('[data-pm]');if(m){st.notif[p]=m.dataset.pm;r.innerHTML=build();upd();return}
     const pr=e.target.closest('[data-pre]');if(pr){st.preP[p]=+pr.dataset.pre;r.innerHTML=build();upd();return}
-    if(e.target.id==='prOk'){closeSheet();toast(p+': '+modeName(st.notif[p]))}}});
+    if(e.target.id==='prOk'){closeSheet();toast(p+': '+modeName(st.notif[p]));if(back&&!$('adzBoxP'))setTimeout(()=>openAdzan(p),360)}}});
 }
 function openSet(id,el){
   const st=S.set;
@@ -1289,11 +1316,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#pfEdit'))return editName();
   const ps=e.target.closest('[data-psub]');if(ps){S.psub=ps.dataset.psub;renderProfile();return scrollTo(0,0)}
   if(e.target.closest('[data-pback]')){S.psub=null;renderProfile();return scrollTo(0,0)}
-  const b=e.target.closest('[data-bell]');if(b)return openPrayer(b.dataset.bell);
+  const b=e.target.closest('[data-bell]');if(b)return openAdzan(b.dataset.bell);
   const pr=e.target.closest('[data-prayer]');if(pr)return openPrayer(pr.dataset.prayer);
   const it=e.target.closest('[data-set]');if(it)return openSet(it.dataset.set,it);
 });
-document.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-bell]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPrayer(b.dataset.bell)}});
+document.addEventListener('keydown',e=>{const b=e.target.closest?.('[data-bell]');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openAdzan(b.dataset.bell)}});
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.tog){const k=t.dataset.tog;if(S.set.rem[k])S.set.rem[k].on=t.checked;else S.set[k]=t.checked;const tm=$('tm-'+k);if(tm)tm.disabled=!t.checked;applyPrefs();save();if(S.set.rem[k]&&t.checked)toast('Pengingat '+t.getAttribute('aria-label').toLowerCase()+' aktif')}
@@ -2086,6 +2113,136 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-install]'))return openInstall();
   if(e.target.closest('[data-instx]')){S.instHide=1;save();renderInstallCard();toast('Tutorial tetap ada di Profil › Pasang di HP')}
 });
+/* ===== Haji & Umrah: tuntunan sesuai sunnah ===== */
+const HU={
+ intro:{
+  t:"Tuntunan Haji & Umrah",
+  d:"Disusun ringkas mengikuti tata cara Nabi ﷺ sebagaimana diriwayatkan para sahabat, terutama hadits panjang Jabir bin Abdillah tentang haji Nabi (HR. Muslim 1218). Beliau bersabda: “Ambillah dariku manasik kalian.” (HR. Muslim 1297)"
+ },
+ fadhilah:[
+  {t:"Umrah ke umrah menghapus dosa",ar:"الْعُمْرَةُ إِلَى الْعُمْرَةِ كَفَّارَةٌ لِمَا بَيْنَهُمَا، وَالْحَجُّ الْمَبْرُورُ لَيْسَ لَهُ جَزَاءٌ إِلَّا الْجَنَّةُ",tr:"Umrah ke umrah berikutnya menghapus dosa di antara keduanya, dan haji mabrur tidak ada balasannya selain surga.",src:"HR. Al-Bukhari 1773, Muslim 1349"},
+  {t:"Kembali seperti bayi baru lahir",ar:"مَنْ حَجَّ لِلَّهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ",tr:"Siapa berhaji karena Allah, tidak berkata kotor dan tidak berbuat fasik, ia pulang seperti hari ibunya melahirkannya.",src:"HR. Al-Bukhari 1521, Muslim 1350"},
+  {t:"Umrah di bulan Ramadhan",ar:"عُمْرَةٌ فِي رَمَضَانَ تَعْدِلُ حَجَّةً",tr:"Umrah di bulan Ramadhan menyamai (pahala) haji.",src:"HR. Al-Bukhari 1782, Muslim 1256"}
+ ],
+ umrah:[
+  {t:"Ihram di miqat",d:"Sebelum melewati miqat: mandi, memakai wewangian di badan (bukan di kain ihram), lalu laki-laki memakai dua helai kain putih (izar dan rida') tanpa pakaian berjahit yang membentuk tubuh. Wanita memakai pakaian syar'i biasa, tanpa cadar (niqab) dan sarung tangan. Miqat penduduk Indonesia yang terbang langsung ke Jeddah adalah saat pesawat sejajar Yalamlam atau Qarnul Manazil; ihram dilakukan di pesawat sebelum melewatinya.",src:"HR. Al-Bukhari 1524, Muslim 1181 (penetapan miqat); HR. Al-Bukhari 1838 (larangan niqab dan sarung tangan bagi wanita ihram)"},
+  {t:"Niat dengan talbiyah",d:"Niat tempatnya di hati. Yang dilafalkan hanyalah talbiyah ihram: “Labbaika ‘umratan”. Jika khawatir terhalang (sakit dan semisalnya), boleh menambahkan syarat. Setelah itu perbanyak talbiyah dengan suara keras bagi laki-laki, sampai mulai thawaf.",ar:"لَبَّيْكَ عُمْرَةً",tr:"Aku penuhi panggilan-Mu untuk umrah.",src:"HR. Muslim 1251 (lafal ihram); syarat: HR. Al-Bukhari 5089, Muslim 1207",extra:{ar:"اللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي",tr:"Ya Allah, tempat tahallulku adalah di mana Engkau menahanku."}},
+  {t:"Talbiyah",d:"Diucapkan terus-menerus sejak ihram hingga mulai thawaf umrah. Laki-laki mengeraskan suara, wanita melirihkan.",ar:"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",tr:"Aku penuhi panggilan-Mu ya Allah, aku penuhi panggilan-Mu. Aku penuhi panggilan-Mu, tiada sekutu bagi-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu, tiada sekutu bagi-Mu.",src:"HR. Al-Bukhari 1549, Muslim 1184"},
+  {t:"Thawaf 7 putaran",d:"Masuk Masjidil Haram dengan kaki kanan dan doa masuk masjid. Laki-laki membuka bahu kanan (idhthiba'). Mulai dari Hajar Aswad: menciumnya, atau mengusap lalu mencium tangan, atau cukup berisyarat dari jauh sambil bertakbir bila ramai. Ka'bah di sebelah kiri, berjalan 7 putaran. Laki-laki berlari kecil (raml) di 3 putaran pertama. Usap Rukun Yamani bila mudah, tanpa menciumnya. Tidak ada doa khusus per putaran; berdzikir dan berdoa bebas.",ar:"اللَّهُ أَكْبَرُ",tr:"Allah Maha Besar. (Diucapkan setiap kali melewati Hajar Aswad)",src:"HR. Al-Bukhari 1613 (takbir saat sejajar Hajar Aswad); HR. Muslim 1218 (raml); HR. Al-Bukhari 1597, Muslim 1270 (Umar mencium Hajar Aswad)"},
+  {t:"Doa antara Rukun Yamani dan Hajar Aswad",ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",tr:"Wahai Rabb kami, berikanlah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.",src:"HR. Abu Dawud 1892, dihasankan Al-Albani"},
+  {t:"Shalat 2 rakaat di belakang Maqam Ibrahim",d:"Setelah thawaf, tutup kembali bahu kanan. Shalat dua rakaat di belakang Maqam Ibrahim bila memungkinkan, atau di mana saja di dalam masjid. Disunnahkan membaca Al-Kafirun di rakaat pertama dan Al-Ikhlas di rakaat kedua. Lalu minum air zamzam.",ar:"وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى",tr:"Dan jadikanlah sebagian Maqam Ibrahim tempat shalat. (QS. Al-Baqarah: 125)",src:"HR. Muslim 1218"},
+  {t:"Sa'i 7 kali Shafa–Marwah",d:"Naik ke bukit Shafa, membaca ayat di bawah lalu menghadap Ka'bah, bertakbir, bertahlil, dan berdoa tiga kali. Berjalan ke Marwah; laki-laki berlari kecil di antara dua tanda hijau. Di Marwah lakukan seperti di Shafa. Shafa ke Marwah dihitung satu kali, berakhir di Marwah pada hitungan ketujuh.",ar:"إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ، أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",tr:"Sesungguhnya Shafa dan Marwah termasuk syiar Allah. Aku memulai dengan apa yang Allah mulai.",src:"HR. Muslim 1218",extra:{ar:"اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",tr:"Allah Maha Besar (3x). Tiada ilah yang berhak disembah selain Allah semata, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha Kuasa atas segala sesuatu. Tiada ilah selain Allah semata, Dia menepati janji-Nya, menolong hamba-Nya, dan mengalahkan pasukan sekutu sendirian. (Diulang 3 kali, berdoa di antaranya)"}},
+  {t:"Tahallul: mencukur atau memendekkan",d:"Laki-laki mencukur gundul (lebih utama) atau memendekkan rambut secara merata. Wanita cukup memotong ujung rambut seukuran ruas jari. Dengan ini umrah selesai dan semua larangan ihram gugur.",src:"HR. Al-Bukhari 1727, Muslim 1301 (Nabi mendoakan yang mencukur tiga kali); HR. Abu Dawud 1984 (wanita tidak mencukur)"}
+ ],
+ haji:[
+  {d8:"8 Dzulhijjah",t:"Hari Tarwiyah: ihram dan ke Mina",d:"Bagi yang berhaji tamattu', ihram haji dari tempat tinggalnya di Makkah pada pagi hari dengan talbiyah “Labbaika hajjan”. Berangkat ke Mina, shalat Zhuhur, Ashar, Maghrib, Isya, dan Subuh di sana dengan qashar tanpa jamak.",ar:"لَبَّيْكَ حَجًّا",tr:"Aku penuhi panggilan-Mu untuk haji.",src:"HR. Muslim 1218"},
+  {d8:"9 Dzulhijjah",t:"Wukuf di Arafah",d:"Setelah matahari terbit berangkat ke Arafah. Setelah tergelincir matahari, shalat Zhuhur dan Ashar jamak taqdim dan qashar. Lalu memperbanyak doa, dzikir, dan talbiyah menghadap kiblat hingga matahari terbenam. Wukuf adalah rukun haji terbesar.",ar:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",tr:"Sebaik-baik doa adalah doa hari Arafah, dan sebaik-baik ucapan yang aku dan para nabi sebelumku ucapkan: tiada ilah selain Allah semata, tiada sekutu bagi-Nya, milik-Nya kerajaan dan pujian, dan Dia Maha Kuasa atas segala sesuatu.",src:"HR. At-Tirmidzi 3585, dihasankan Al-Albani; “Haji adalah Arafah”: HR. At-Tirmidzi 889, Abu Dawud 1949"},
+  {d8:"Malam 10 Dzulhijjah",t:"Mabit di Muzdalifah",d:"Setelah matahari terbenam bertolak dengan tenang ke Muzdalifah. Shalat Maghrib dan Isya dijamak, Isya diqashar. Bermalam hingga shalat Subuh, lalu berdzikir di Masy'aril Haram hingga langit menguning. Orang lemah, wanita, dan anak-anak diberi keringanan berangkat setelah tengah malam.",src:"HR. Muslim 1218; keringanan: HR. Al-Bukhari 1676, Muslim 1295"},
+  {d8:"10 Dzulhijjah",t:"Hari Nahr: jumrah Aqabah, kurban, cukur, thawaf",d:"Berangkat ke Mina sebelum matahari terbit. Lempar jumrah Aqabah 7 kerikil kecil sambil bertakbir setiap lemparan, talbiyah dihentikan. Lalu menyembelih hadyu (bagi tamattu' dan qiran), mencukur atau memendekkan rambut, kemudian thawaf ifadhah dan sa'i haji. Urutan ini sunnah; mendahulukan sebagian atas yang lain tidak mengapa.",ar:"اللَّهُ أَكْبَرُ",tr:"Allah Maha Besar. (Setiap melempar satu kerikil)",src:"HR. Muslim 1218; “Lakukan, tidak mengapa”: HR. Al-Bukhari 1736, Muslim 1306"},
+  {d8:"11–13 Dzulhijjah",t:"Hari Tasyriq: mabit di Mina dan lempar 3 jumrah",d:"Bermalam di Mina. Setiap hari setelah tergelincir matahari, lempar jumrah Ula, Wustha, lalu Aqabah, masing-masing 7 kerikil dengan takbir. Setelah jumrah Ula dan Wustha, menghadap kiblat dan berdoa panjang. Boleh pulang pada tanggal 12 (nafar awal) sebelum matahari terbenam, atau menetap hingga 13 (lebih utama).",src:"HR. Al-Bukhari 1751 (Ibnu Umar berdoa setelah jumrah pertama dan kedua); QS. Al-Baqarah: 203"},
+  {d8:"Sebelum pulang",t:"Thawaf wada'",d:"Thawaf perpisahan 7 putaran tanpa sa'i, menjadi amalan terakhir di Makkah. Wanita haid dan nifas tidak wajib thawaf wada'.",src:"HR. Al-Bukhari 1755, Muslim 1328"}
+ ],
+ jenis:[
+  {t:"Tamattu'",d:"Umrah dulu di bulan-bulan haji, tahallul, lalu ihram haji pada 8 Dzulhijjah. Wajib menyembelih hadyu. Paling dianjurkan bagi yang tidak membawa hewan hadyu, dan paling umum bagi jamaah Indonesia."},
+  {t:"Qiran",d:"Ihram umrah dan haji sekaligus (“Labbaika ‘umratan wa hajjan”), tetap ihram hingga hari Nahr. Wajib hadyu. Inilah haji Nabi ﷺ karena beliau membawa hewan hadyu."},
+  {t:"Ifrad",d:"Ihram untuk haji saja (“Labbaika hajjan”), tanpa umrah dan tanpa kewajiban hadyu."}
+ ],
+ larangan:[
+  "Mencukur atau mencabut rambut, memotong kuku",
+  "Memakai wewangian setelah berihram, di badan maupun pakaian",
+  "Laki-laki: memakai pakaian berjahit yang membentuk tubuh (kemeja, celana, gamis, peci) dan menutup kepala",
+  "Wanita: memakai niqab (cadar) dan sarung tangan; menutup wajah dari laki-laki asing tetap boleh dengan menjulurkan kain",
+  "Berburu hewan darat",
+  "Akad nikah, menikahkan, atau melamar",
+  "Berhubungan suami istri dan pendahuluannya; jima' sebelum tahallul awal membatalkan haji",
+  "Berkata kotor, berbuat fasik, dan berbantah-bantahan"
+ ],
+ laranganSrc:"QS. Al-Baqarah: 196–197, Al-Maidah: 95; HR. Al-Bukhari 1542, Muslim 1177 (pakaian); HR. Al-Bukhari 1838 (niqab dan sarung tangan); HR. Muslim 1409 (nikah)",
+ bidah:[
+  "Melafalkan niat dengan bacaan khusus selain talbiyah, misalnya “Nawaitul ‘umrata…”",
+  "Membaca doa khusus untuk tiap putaran thawaf atau sa'i dari buku saku; tidak ada tuntunannya, berdoalah dengan bebas",
+  "Mengusap-usap dinding Ka'bah, Maqam Ibrahim, atau tiang masjid untuk mencari berkah",
+  "Berdesakan hingga menyakiti orang lain demi mencium Hajar Aswad; cukup berisyarat dari jauh",
+  "Mendaki Jabal Rahmah dan meyakini keutamaan khusus padanya; seluruh Arafah adalah tempat wukuf",
+  "Mewajibkan shalat 40 waktu (arba'in) di Masjid Nabawi sebagai bagian haji; haditsnya lemah",
+  "Berdoa di kubur Nabi ﷺ dengan menghadap kubur, atau meminta kepada selain Allah"
+ ],
+ madinah:[
+  {t:"Ziarah Masjid Nabawi",d:"Ziarah ke Madinah bukan bagian dari manasik haji, tetapi dianjurkan. Niatkan perjalanan untuk masjidnya, lalu setelah di sana berziarah ke kubur Nabi ﷺ, Abu Bakar, dan Umar dengan mengucapkan salam secara sopan.",ar:"لَا تُشَدُّ الرِّحَالُ إِلَّا إِلَى ثَلَاثَةِ مَسَاجِدَ: الْمَسْجِدِ الْحَرَامِ، وَمَسْجِدِي هَذَا، وَالْمَسْجِدِ الْأَقْصَى",tr:"Tidak boleh bersengaja melakukan perjalanan (ibadah) kecuali ke tiga masjid: Masjidil Haram, masjidku ini, dan Masjidil Aqsha.",src:"HR. Al-Bukhari 1189, Muslim 1397"},
+  {t:"Keutamaan shalat di Masjid Nabawi",ar:"صَلَاةٌ فِي مَسْجِدِي هَذَا خَيْرٌ مِنْ أَلْفِ صَلَاةٍ فِيمَا سِوَاهُ إِلَّا الْمَسْجِدَ الْحَرَامَ",tr:"Shalat di masjidku ini lebih baik daripada seribu shalat di masjid lain, kecuali Masjidil Haram.",src:"HR. Al-Bukhari 1190, Muslim 1394"},
+  {t:"Shalat di Masjid Quba",ar:"مَنْ تَطَهَّرَ فِي بَيْتِهِ ثُمَّ أَتَى مَسْجِدَ قُبَاءٍ فَصَلَّى فِيهِ صَلَاةً كَانَ لَهُ كَأَجْرِ عُمْرَةٍ",tr:"Siapa bersuci di rumahnya lalu datang ke Masjid Quba dan shalat di dalamnya, ia mendapat pahala seperti umrah.",src:"HR. Ibnu Majah 1412, dishahihkan Al-Albani"}
+ ],
+ tips:[
+  "Pelajari manasik sebelum berangkat, dari buku ulama sunnah seperti “Manasik Haji dan Umrah” Syaikh Al-Albani atau “At-Tahqiq wal Idhah” Syaikh Ibnu Baz.",
+  "Wanita haid tetap melakukan semua amalan kecuali thawaf, hingga suci. (HR. Al-Bukhari 305, Muslim 1211)",
+  "Perbanyak minum zamzam dan berdoa ketika meminumnya. (HR. Ibnu Majah 3062, dishahihkan Al-Albani)",
+  "Jaga lisan dan kesabaran. Haji mabrur ditandai dengan memberi makan dan bertutur kata yang baik."
+ ]
+};
+const HUTABS=[['umrah','Umrah'],['haji','Haji'],['larangan','Larangan'],['madinah','Madinah']];
+function huStep(x,i,num){return `<div class="hus"><div class="husn">${num?`<span>${i+1}</span>`:''}</div><div class="husb">
+  ${x.d8?`<small class="hud">${esc(x.d8)}</small>`:''}<b>${esc(x.t)}</b>${x.d?`<p>${esc(x.d)}</p>`:''}
+  ${x.ar?`<div class="huar"><div class="ar">${x.ar}</div><p class="tr">${esc(x.tr)}</p></div>`:''}
+  ${x.extra?`<div class="huar"><div class="ar">${x.extra.ar}</div><p class="tr">${esc(x.extra.tr)}</p></div>`:''}
+  ${x.src?`<span class="src">${esc(x.src)}</span>`:''}
+  ${x.ar?`<div class="huact"><button data-hucopy="${i}">${ICOPY}Salin</button><button data-hustory="${i}">${ISTORY}Story</button></div>`:''}</div></div>`}
+let HUCUR=[];
+function renderHaji(){
+  const t=S.huT||'umrah';let body='';
+  if(t==='umrah'){HUCUR=HU.umrah;body=`<div class="hunote">Urutan umrah: ihram → thawaf → sa'i → tahallul. Rukunnya ihram, thawaf, dan sa'i.</div>${HU.umrah.map((x,i)=>huStep(x,i,1)).join('')}`}
+  if(t==='haji'){HUCUR=HU.haji;body=`<div class="hug">${HU.jenis.map(j=>`<div class="huj"><b>${esc(j.t)}</b><p>${esc(j.d)}</p></div>`).join('')}</div>
+    <div class="hunote">Rukun haji: ihram, wukuf di Arafah, thawaf ifadhah, dan sa'i. Tata cara thawaf, sa'i, dan tahallul sama seperti di tab Umrah.</div>${HU.haji.map((x,i)=>huStep(x,i,1)).join('')}`}
+  if(t==='larangan'){HUCUR=[];body=`<div class="card hul"><b>Larangan selama ihram</b><ol>${HU.larangan.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><span class="src">${esc(HU.laranganSrc)}</span></div>
+    <div class="card hul warn"><b>Hindari amalan tanpa tuntunan</b><ul>${HU.bidah.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="card hul"><b>Nasihat sebelum berangkat</b><ul>${HU.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
+  if(t==='madinah'){HUCUR=HU.madinah;body=HU.madinah.map((x,i)=>huStep(x,i,0)).join('')}
+  $('hView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Haji & Umrah</h2></div>
+   <div class="huhero"><b>Ambillah manasik kalian dariku</b><p>${esc(HU.intro.d)}</p></div>
+   <div class="hufad">${HU.fadhilah.map((f,i)=>`<button class="hufc" data-hufad="${i}"><small>Keutamaan</small><b>${esc(f.t)}</b><span>${esc(f.src)}</span></button>`).join('')}</div>
+   <div class="chips">${HUTABS.map(([k,l])=>`<button data-hut="${k}" class="${k===t?'on':''}">${l}</button>`).join('')}</div>${body}
+   <button class="favbar" data-hudoa style="margin-top:16px"><span class="ic" style="background:#0e9f6e;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff"><svg width="22" height="22" viewBox="0 0 24 24">${SIC.book}</svg></span><span class="tx" style="flex:1;text-align:left"><b>Doa haji & umrah</b><br><small style="color:var(--mute)">Buka di menu Doa, bisa disimpan ke favorit</small></span>${CHEV}</button>
+   <p class="small" style="margin:16px 4px 0">Rujukan: hadits Jabir tentang haji Nabi ﷺ (Shahih Muslim 1218), Hajjatun Nabi karya Syaikh Al-Albani, dan Manasik Haji Syaikh Ibnu Baz. Konten perlu ditinjau ustadz sebelum rilis.</p>`;
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-hut]');if(t){S.huT=t.dataset.hut;save();renderHaji();return}
+  const f=e.target.closest('[data-hufad]');if(f){const x=HU.fadhilah[+f.dataset.hufad];return openSheet({title:x.t,html:`<div class="atv" style="padding:0 10px"><div class="ar">${x.ar}</div><p class="tr">“${esc(x.tr)}”</p><div class="foot"><b>Sumber</b><ol><li>${esc(x.src)}</li></ol></div><div class="dact"><button data-hufs="${f.dataset.hufad}">${ISTORY}Bagikan ke Story</button></div></div>`})}
+  const fs=e.target.closest('[data-hufs]');if(fs){const x=HU.fadhilah[+fs.dataset.hufs];closeSheet();return setTimeout(()=>openStory({kind:'Haji & Umrah',title:x.t,ar:x.ar,tr:x.tr,src:x.src,font:'naskh',stats:[['Tema','Keutamaan'],['Sumber',x.src.split(' ')[1]||'Hadits']]}),340)}
+  const c=e.target.closest('[data-hucopy]');if(c){const x=HUCUR[+c.dataset.hucopy];const txt=`${x.t}\n\n${x.ar}\n\n${x.tr}\n\n${x.src}\n\nSemenit Islam · ${location.origin}`;navigator.clipboard?.writeText(txt).then(()=>toast('Tersalin'),()=>toast('Gagal menyalin'));return}
+  const st=e.target.closest('[data-hustory]');if(st){const x=HUCUR[+st.dataset.hustory];return openStory({kind:'Haji & Umrah',title:x.t,ar:x.ar,tr:x.tr,src:(x.src||'').split(';')[0],font:'naskh',stats:[['Manasik',S.huT==='haji'?'Haji':S.huT==='madinah'?'Madinah':'Umrah'],['Langkah',String(+st.dataset.hustory+1)]]})}
+  if(e.target.closest('[data-hudoa]')){S.dv={v:'cat',k:'haji'};save();return go('doa')}
+});
+/* ===== Pengaturan adzan yang jelas: on/off semua + per waktu ===== */
+const FARD=['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
+function adzOn(p){return S.set.notif[p]&&S.set.notif[p]!=='off'}
+function adzSet(p,on){const st=S.set;st.lastN=st.lastN||{};
+  if(on){st.notif[p]=st.lastN[p]&&st.lastN[p]!=='off'?st.lastN[p]:(p==='Terbit'?'beep':(st.sound||'makkah'))}
+  else{if(adzOn(p))st.lastN[p]=st.notif[p];st.notif[p]='off'}}
+function adzPushBar(){
+  if(typeof pushSupported!=='function')return'';const perm=pushPerm();
+  if(S.pushOn&&perm==='granted')return `<div class="adzst ok"><i></i><span>Notifikasi aktif di HP ini</span></div>`;
+  if(IS_IOS&&!isStandalone())return `<div class="adzst"><span>Agar notifikasi muncul di iPhone, pasang dulu di layar utama.</span><button data-install>Caranya</button></div>`;
+  if(!pushSupported())return `<div class="adzst"><span>Browser ini belum mendukung notifikasi.</span></div>`;
+  if(perm==='denied')return `<div class="adzst"><span>Notifikasi diblokir di pengaturan HP. Izinkan dulu untuk Semenit Islam.</span></div>`;
+  return `<div class="adzst"><span>Notifikasi belum aktif di HP ini.</span><button id="pushOn">Aktifkan</button></div>`;
+}
+function adzRows(focus,noBar){
+  const st=S.set,t=Object.fromEntries(prayer(cityNow(),...CITIES[S.city].slice(1)));
+  const all=FARD.every(adzOn),any=FARD.some(adzOn);
+  const sw=(k,on,lbl)=>`<label class="sw"><input type="checkbox" data-ptog="${k}" ${on?'checked':''} aria-label="${lbl}"><i></i></label>`;
+  const row=p=>{const on=adzOn(p),m=st.notif[p];const sub=on?`${modeName(m)}${p!=='Terbit'&&+st.preP[p]?` · ingatkan ${st.preP[p]} mnt sebelumnya`:''}`:'Nonaktif';
+    return `<div class="adzr${p===focus?' foc':''}${on?'':' off'}"><button class="adzi" data-pdet="${p}"><span class="pic">${pic(p==='Terbit'?'Subuh':p)}</span><span class="tx"><b>${p} <em>${hm(t[p])}</em></b><small>${esc(sub)}</small></span>${on?'<span class="adzm">Atur</span>':''}</button>${sw(p,on,'Notifikasi '+p)}</div>`};
+  return `${noBar?'':adzPushBar()}
+   <div class="adzall"><span class="tx"><b>Semua waktu sholat</b><small>${all?'Kelima waktu aktif':any?FARD.filter(adzOn).length+' dari 5 waktu aktif':'Semua nonaktif'}</small></span>${sw('all',any,'Semua waktu sholat')}</div>
+   <div class="adzl">${FARD.slice(0,1).map(row).join('')}${row('Terbit')}${FARD.slice(1).map(row).join('')}</div>
+   <p class="small" style="margin:10px 4px 0">Ketuk nama waktu untuk memilih suara adzan dan pengingat sebelum waktu.</p>`;
+}
+function openAdzan(focus){openSheet({title:'Notifikasi adzan',html:`<div id="adzBox" style="padding:0 8px 6px">${adzRows(focus)}</div>`})}
+function adzRefresh(){const b=$('adzBox');if(b)b.innerHTML=adzRows();upd()}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ptog]');if(!c)return;const k=c.dataset.ptog;
+  if(k==='all')FARD.forEach(p=>adzSet(p,c.checked));else adzSet(k,c.checked);
+  adzRefresh();toast(k==='all'?(c.checked?'Semua waktu sholat aktif':'Semua notifikasi sholat dimatikan'):(k+(c.checked?' aktif':' dimatikan')))});
+document.addEventListener('click',e=>{const d=e.target.closest('[data-pdet]');if(!d)return;const p=d.dataset.pdet;
+  if(!adzOn(p)){adzSet(p,true);adzRefresh();}openPrayer(p,true)});
 /* ===== Notifikasi waktu sholat (Web Push via Supabase) ===== */
 let VAPID='';async function getVapid(){if(!VAPID&&SB){try{const {data}=await SB.rpc('push_pubkey');VAPID=data||''}catch(e){}}return VAPID}
 const pushSupported=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!SB;
@@ -2143,7 +2300,7 @@ function pushCard(){
   return `<div class="pushc"><b>Aktifkan notifikasi waktu sholat</b><p>Dapat pengingat saat masuk waktu sholat, ${'10 menit sebelumnya'}, dan pengingat dzikir, walau aplikasi sedang ditutup.</p><button class="btn" id="pushOn">Aktifkan notifikasi</button></div>`;
 }
 document.addEventListener('click',async e=>{
-  if(e.target.closest('#pushOn')){const b=e.target.closest('#pushOn');b.disabled=true;b.textContent='Menyiapkan…';const ok=await pushSync(true);toast(ok?'Notifikasi aktif, insya Allah':'Notifikasi belum diizinkan');renderProfile();return}
+  if(e.target.closest('#pushOn')){const b=e.target.closest('#pushOn');b.disabled=true;b.textContent='Menyiapkan…';const ok=await pushSync(true);toast(ok?'Notifikasi aktif, insya Allah':'Notifikasi belum diizinkan');renderProfile();{const bx=$('adzBox');if(bx)bx.innerHTML=adzRows()}return}
   if(e.target.closest('#pushOff')){await pushOff();toast('Notifikasi dimatikan');renderProfile();return}
   if(e.target.closest('#pushTest')){const b=e.target.closest('#pushTest');b.disabled=true;b.textContent='Terkirim dalam ±1 menit';
     const ok=await pushSync(false,{at:new Date(Date.now()+6000).toISOString(),title:'Tes notifikasi Semenit Islam',body:'Alhamdulillah, notifikasi waktu sholat sudah berjalan di HP ini.',tag:'tes',url:'./#profil',silent:false});
