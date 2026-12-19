@@ -249,7 +249,9 @@ details.card[open] summary::after{transform:rotate(180deg)}
   <h2>Arah kiblat</h2>
   <div class="kb card">
     <svg viewBox="0 0 300 300" role="img" aria-label="Kompas arah kiblat">
-      <circle cx="150" cy="150" r="138" fill="var(--soft)"/>
+      <polygon points="150,2 141,16 159,16" fill="var(--ink)" id="qPtr"/>
+      <g id="rose" style="transition:transform .15s linear;transform-origin:150px 150px">
+      <circle cx="150" cy="150" r="138" fill="var(--soft)" id="qRing"/>
       <circle cx="150" cy="150" r="104" fill="var(--card)"/>
       <g stroke="var(--mute)" stroke-width="2" opacity=".35" id="ticks"></g>
       <g font-size="15" font-weight="800" fill="var(--mute)" text-anchor="middle" font-family="Manrope">
@@ -260,11 +262,14 @@ details.card[open] summary::after{transform:rotate(180deg)}
         <rect x="137" y="46" width="26" height="26" rx="5" fill="var(--ink)"/>
         <rect x="137" y="52" width="26" height="3" fill="#e2b44c"/>
       </g>
+      </g>
       <circle cx="150" cy="150" r="8" fill="var(--acc)"/><circle cx="150" cy="150" r="3" fill="#fff"/>
     </svg>
     <div class="deg" id="qDeg"></div>
     <div class="small" id="qInfo"></div>
-    <p class="small" style="margin-top:12px">Sudut dihitung dari arah utara sejati, searah jarum jam. Gunakan kompas ponsel dan hadapkan ke sudut ini.</p>
+    <div class="qstat" id="qStat"></div>
+    <div class="qbtns"><button class="btn" id="qCompass">Aktifkan kompas</button><button class="ghost" id="qGps">Pakai lokasi saya</button></div>
+    <p class="small" style="margin-top:12px">Letakkan HP mendatar, jauh dari benda logam dan magnet. Putar badan sampai ikon Ka'bah tepat di bawah segitiga atas. Sudut dihitung dari utara sejati.</p>
   </div>
 </section>
 
@@ -473,6 +478,8 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .rd-h,.rd-top{transition:background .2s,box-shadow .2s}
 .vstrip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin:10px -20px 4px;padding:4px 20px 10px;scrollbar-width:none}.vstrip::-webkit-scrollbar{display:none}
 .vstrip .vcard{flex:none;width:136px;scroll-snap-align:start;aspect-ratio:9/14}.vstrip .vcard b{font-size:13.5px}
+.qstat{min-height:24px;margin-top:10px;font-size:15px;text-align:center}
+.qbtns{display:flex;gap:10px;margin-top:14px}.qbtns .btn{flex:1.2}.qbtns .ghost{flex:1;min-height:50px}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1015,12 +1022,29 @@ function renderTb(){
 function buzz(ms){if(!S.set.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---------- Kiblat ---------- */
+let QB=0,QH=null,QON=false,QBUZ=false;
+function qApply(){const r=$('rose');if(!r)return;if(QH==null){r.style.transform='';$('qStat').textContent=QON?'Menunggu sensor kompas…':'';return}
+  r.style.transform=`rotate(${(-QH).toFixed(1)}deg)`;let d=((QB-QH)%360+540)%360-180;const ok=Math.abs(d)<=4;
+  $('qRing').setAttribute('fill',ok?'#d3f9e5':'var(--soft)');$('qPtr').setAttribute('fill',ok?'var(--acc)':'var(--ink)');
+  $('qStat').innerHTML=ok?'<b style="color:var(--acct)">Sudah menghadap kiblat</b>':`Putar ${d>0?'ke kanan':'ke kiri'} <b>${Math.abs(Math.round(d))}°</b>`;
+  if(ok&&!QBUZ){QBUZ=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}if(!ok)QBUZ=false}
+function qOri(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;else return;
+  const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;QH=((h+so)%360+360)%360;if(S.tab==='kiblat')qApply()}
+async function kbStart(){
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'&&IS_IOS){toast('Izin sensor kompas ditolak. Buka Pengaturan › Safari › Gerakan & Orientasi.');return}}}catch(e){if(IS_IOS){toast('Sensor kompas tidak tersedia');return}}
+  if(!QON){if('ondeviceorientationabsolute' in window)addEventListener('deviceorientationabsolute',qOri);else addEventListener('deviceorientation',qOri);QON=true}
+  $('qCompass').textContent='Kompas aktif';qApply();setTimeout(()=>{if(QH==null)$('qStat').textContent='Sensor kompas tidak terdeteksi di perangkat ini. Pakai sudut di atas dengan aplikasi kompas.'},3500)}
+document.addEventListener('click',e=>{
+  if(e.target.closest('#qCompass'))return kbStart();
+  if(e.target.closest('#qGps')){if(!navigator.geolocation)return toast('Lokasi tidak tersedia');const b=e.target.closest('#qGps');b.textContent='Mencari lokasi…';
+    navigator.geolocation.getCurrentPosition(p=>{S.qLoc=[p.coords.latitude,p.coords.longitude];store.set('state',S);b.textContent='Lokasi saya dipakai';renderQ()},()=>{b.textContent='Pakai lokasi saya';toast('Izin lokasi ditolak')},{enableHighAccuracy:true,timeout:10000})}
+});
 function renderQ(){
-  const [nm,lat,lng]=CITIES[S.city];const k=[21.4225,39.8262];
+  let [nm,lat,lng]=CITIES[S.city];if(S.qLoc){[lat,lng]=S.qLoc;nm='lokasi Anda'}const k=[21.4225,39.8262];
   const p1=rad(lat),p2=rad(k[0]),dl=rad(k[1]-lng);
   const b=(deg(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl)))+360)%360;
   const a=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;const km=Math.round(6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));
-  $('needle').setAttribute('transform',`rotate(${b.toFixed(2)} 150 150)`);
+  $('needle').setAttribute('transform',`rotate(${b.toFixed(2)} 150 150)`);QB=b;qApply();
   $('qDeg').textContent=b.toFixed(1)+'°';
   $('qInfo').textContent=`Dari ${nm} · jarak ke Ka'bah ±${km.toLocaleString('id-ID')} km`;
 }
@@ -1089,7 +1113,7 @@ const renderCity=()=>{document.querySelectorAll('.cityBtn').forEach(b=>b.innerHT
 renderCity();
 const openCity=()=>openSheet({title:'Pilih kota',search:true,value:S.city,
   items:CITIES.map((c,i)=>({v:i,label:c[0],group:{7:'WIB · Waktu Indonesia Barat',8:'WITA · Waktu Indonesia Tengah',9:'WIT · Waktu Indonesia Timur'}[c[3]]})).sort((a,b)=>CITIES[a.v][3]-CITIES[b.v][3]||a.label.localeCompare(b.label)),
-  onPick:v=>{S.city=v;save();renderCity();renderHome();renderQ()}});
+  onPick:v=>{S.city=v;S.qLoc=null;save();renderCity();renderHome();renderQ()}});
 $('tbPhrase').addEventListener('click',()=>openSheet({title:'Pilih bacaan',value:S.tb.p,
   items:TASBIH.map((t,i)=>{const [l,s]=t[1].split(' — ');return {v:i,label:l,sub:s,ar:t[0]}}),
   onPick:v=>{S.tb.p=v;S.tb.n=0;renderTb();save()}}));
