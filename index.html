@@ -2316,13 +2316,11 @@ function renderSholat(){
    <div class="shdt"><b>${fmt}</b><span>${esc(city)} · ${done===5?'Alhamdulillah, lengkap':done+' dari 5 sholat'}</span></div>
    <div class="shl">${rows}</div>
    <button class="favbar rwb" data-rawatib><span class="rwi">12</span><span class="tx" style="flex:1;text-align:left"><b>Sholat sunnah rawatib</b><br><small style="color:var(--mute)">12 rakaat sehari, dibangunkan rumah di surga</small></span>${CHEV}</button>
-   <p class="small" style="margin:10px 4px 0">Ketuk lingkaran untuk menandai sholat yang sudah dikerjakan. Ketuk ikon lonceng untuk menyalakan atau mematikan notifikasi waktu itu.</p>
-   <div class="gh" style="margin-top:18px">Notifikasi</div>
-   <div id="adzBox">${adzRows()}</div>
-   <div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24">${BELL.beep}</svg><span>Notifikasi di web app memakai bunyi bawaan HP. Suara adzan penuh tersedia di aplikasi App Store dan Play Store.</span></div>`;
+   <button class="favbar" data-adzset style="margin-top:10px"><span class="rwi" style="background:var(--soft);color:var(--acct)"><svg width="22" height="22" viewBox="0 0 24 24">${BELL.adzan}</svg></span><span class="tx" style="flex:1;text-align:left"><b>Pengaturan notifikasi</b><br><small style="color:var(--mute)">${FARD.filter(adzOn).length} dari 5 waktu aktif · ${S.pushOn&&pushPerm()==='granted'?'aktif di HP ini':'belum aktif di HP ini'}</small></span>${CHEV}</button>`;
 }
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-rawatib]'))return openRawatib();
+  if(e.target.closest('[data-adzset]'))return openAdzan();
   const c=e.target.closest('[data-shck]');if(c&&!c.disabled){const k=dKey(SHD),p=c.dataset.shck;S.sh=S.sh||{};const o=Object.assign({},S.sh[k]);
     if(o[p])delete o[p];else{o[p]=1;buzz(25)}S.sh[k]=o;save();renderSholat();if(shCount(k)===5&&o[p])toast('Alhamdulillah, 5 waktu lengkap hari ini');return}
   const b=e.target.closest('[data-shbell]');if(b){const p=b.dataset.shbell,on=!adzOn(p);adzSet(p,on);save();renderSholat();renderHome();toast(p+(on?': notifikasi aktif':': notifikasi dimatikan'));return}
