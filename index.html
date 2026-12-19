@@ -411,7 +411,7 @@ body.qpon .app{padding-bottom:180px}
 .sla{font-family:"Noto Naskh Arabic","Amiri Quran",serif;direction:rtl;text-align:right;font-size:clamp(20px,5.6vw,26px);line-height:1.9;background:rgba(255,255,255,.1);border-radius:16px;padding:10px 14px}
 .sls{font-size:12px;font-weight:700;margin-top:4px}
 .slb{position:absolute;left:26px;bottom:20px;font-size:12px;font-weight:700;opacity:.8;display:flex;align-items:center;gap:6px}
-.slb i{width:16px;height:16px;border-radius:50%;background:#13b57c}
+.slb i{width:18px;height:18px;border-radius:5px;background:#1f4d3a url(icons/logo.png) center/cover}
 .dots{display:flex;justify-content:center;gap:5px;padding:10px 0 0}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .2s,transform .2s}
 .dots i.on{background:var(--acc);transform:scale(1.25)}
@@ -1700,7 +1700,7 @@ function tSlide(p,k){
 }
 function tPost(p){
   const keys=p.atsar!=null?[0]:['cover',...p.s.map((_,i)=>i),'end'];
-  return `<article class="post" data-tp="${p.id}"><div class="ph"><span class="pav"><img src="icons/logo.png" alt=""></span><span class="tx"><b>semenit.islam</b><small>${esc(p.c)}</small></span>${keys.length>1?`<span class="pcnt" data-tcnt>1/${keys.length}</span>`:''}</div>
+  return `<article class="post" data-tp="${p.id}"><div class="ph"><span class="pav"><img src="icons/logo.png" alt=""></span><span class="tx"><b>semenitislam</b><small>${esc(p.c)}</small></span>${keys.length>1?`<span class="pcnt" data-tcnt>1/${keys.length}</span>`:''}</div>
    <div class="car" data-car="${p.id}">${keys.map(k=>tSlide(p,k)).join('')}</div>
    ${keys.length>1?`<div class="dots">${keys.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
    <div class="pa"><button data-tsave="${p.id}" class="${tSaved(p.id)?'on':''}" aria-label="Simpan">${tSaved(p.id)?IBM:IBMO}</button><button data-tstory="${p.id}" aria-label="Bagikan slide ini ke story">${ISTORY}</button><button data-tcopy="${p.id}" aria-label="Salin teks">${ICOPY}</button></div>
@@ -1731,7 +1731,7 @@ function renderDonasi(){const _a=1;
   const sel=S.dNom||0;
   $('nView').innerHTML=`<h2 style="margin:18px 0 4px">Dukung Semenit Islam</h2>
   <div class="dnh"><div class="dnh-t"><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b><p>Semenit Islam gratis dan tanpa iklan. Donasi Anda dipakai agar aplikasi ini bisa dipasang di HP Android dan iPhone, lengkap dengan adzan, notifikasi, dan murottal 114 surat.</p></div>
-   <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="10" width="52" height="96" rx="12" fill="#fff" opacity=".95"/><rect x="40" y="22" width="40" height="66" rx="5" fill="#13b57c"/><path d="M66 38a12 12 0 1 0 0 22 10 10 0 1 1 0-22z" fill="#fff"/><circle cx="60" cy="97" r="4" fill="#13b57c"/><path d="M96 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd97a"/></svg></div>
+   <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="10" width="52" height="96" rx="12" fill="#fff" opacity=".95"/><rect x="40" y="22" width="40" height="66" rx="5" fill="#1f4d3a"/><image href="icons/logo.png" x="42" y="37" width="36" height="36"/><circle cx="60" cy="97" r="4" fill="#1f4d3a"/><path d="M96 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd97a"/></svg></div>
   <div class="card dbank">
    <div class="row" style="flex-wrap:nowrap"><span class="bkl">jago</span><div style="flex:1"><small>${esc(DON.bank)}</small><b>${esc(DON.name)}</b></div></div>
    <div class="dno"><span>${DON.no.replace(/(\d{4})(?=\d)/g,'$1 ')}</span><button class="btn" data-dcp="no" style="width:auto;min-height:44px;padding:0 18px">${ICOPY.replace('<svg','<svg width="16" height="16" style="vertical-align:-3px;margin-right:6px"')}Salin</button></div>
