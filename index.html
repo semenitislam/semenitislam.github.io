@@ -575,6 +575,10 @@ button,input,textarea,select{font-family:inherit}
 .ptn{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .ptc{display:inline-flex;align-items:center;gap:4px;border:0;background:var(--soft);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:999px;padding:5px 10px 5px 8px}.ptc svg{width:13px;height:13px;color:var(--acc)}
 .ptc::after{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-1px);margin-left:4px}
+body.nonav nav{transform:translateY(130%);opacity:0;pointer-events:none}nav{transition:transform .25s ease,opacity .2s}
+body.nonav .app{padding-bottom:calc(30px + env(safe-area-inset-bottom))}body.nonav.qpon .app{padding-bottom:110px}
+body.nonav .qp{bottom:calc(16px + env(safe-area-inset-bottom))}
+body.nonav #dzList.dzsw>.dz{height:calc(100dvh - 300px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1193,7 +1197,7 @@ function go(t){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
   const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji')?'beranda':t==='masjid'?'sholat':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
-  document.body.classList.toggle('authon',t==='auth');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
+  document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&!TABS.some(x=>x[0]===t));if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
   window.scrollTo(0,0);
