@@ -7,7 +7,7 @@
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
 <meta name="theme-color" content="#0e9f6e">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="icon" href="icons/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Semenit Islam">
 <meta property="og:title" content="Semenit Islam">
 <meta property="og:description" content="Al-Qur'an, dzikir, dan doa sesuai sunnah. Cukup semenit sehari.">
-<meta property="og:image" content="icons/og.png">
+<meta property="og:image" content="https://semenitislam.github.io/icons/og.png">
 <meta name="claude:search" content="Prototipe aplikasi muslim Semenit Islam berbasis sunnah: Al-Qur'an 114 surat dengan terjemahan, jadwal sholat per kota, dzikir pagi dan petang dengan penghitung, dzikir setelah sholat, doa harian lengkap dengan teks Arab, latin, terjemah dan sumber hadits, hadits harian, tasbih digital, dan arah kiblat. Ada menu Tips Salaf berupa postingan carousel, halaman profil dan pengaturan adzan, notifikasi, metode perhitungan, tema, dan ukuran teks Arab. Tampilan bergaya super-app: pita hijau di atas dengan kolom cari, kartu jadwal sholat yang menumpuk, ikon menu berwarna dalam kotak membulat, banner kuning hadits, dan navigasi bawah berbentuk pil mengambang.">
 <style>
 @font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -48,7 +48,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.4px}
 .ava{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#0b7f55;color:#fff;font-weight:800;font-size:15px;display:grid;place-items:center;box-shadow:var(--sh);padding:0}
 .bar .ava{width:40px;height:40px;border:0}
-.logo{width:32px;height:32px;flex:none}
+.logo{width:32px;height:32px;flex:none;border-radius:9px;display:block}
 .brand span{color:var(--acc)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
 .sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:30;background:#0e9f6e;pointer-events:none}body.home .sbar,body.authon .sbar{display:none}
@@ -64,7 +64,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sbox{flex:1;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;background:#fff;color:#8a918d;padding:0 16px;min-height:46px;font-size:15px;font-weight:500;text-align:left;box-shadow:0 2px 0 rgba(0,0,0,.06)}
 .sbox svg{width:20px;height:20px;color:#1b211e;flex:none}
 .bname{position:relative;z-index:1;display:flex;align-items:center;gap:8px;font-weight:800;font-size:15px;margin-bottom:14px;opacity:.95}
-.bname .logo{width:26px;height:26px}
+.bname .logo{width:26px;height:26px;border-radius:7px}
 .hero-next{position:relative;z-index:1;margin-top:22px}
 .hero-next .lbl{font-size:13px;font-weight:600;opacity:.92;text-shadow:0 1px 8px rgba(0,0,0,.18)}
 .hero-next .nm,.dates{text-shadow:0 1px 12px rgba(0,0,0,.18)}
@@ -77,7 +77,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <div class="sbar" aria-hidden="true"></div>
 <header class="top">
   <div class="band" id="band"><div class="sky" id="sky" aria-hidden="true"></div>
-    <div class="bname"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M24 10a10.5 10.5 0 1 0 0 20 8.5 8.5 0 1 1 0-20z" fill="#0e9f6e"/><circle cx="27" cy="16" r="2" fill="#0e9f6e"/></svg>Semenit Islam</div>
+    <div class="bname"><img class="logo" src="icons/logo.png" alt="" width="36" height="36">Semenit Islam</div>
     <div class="brow">
       <button class="sbox" id="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Cari doa…</button>
       <button class="city cityBtn" aria-haspopup="dialog"></button>
@@ -86,7 +86,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
     <div id="hero"></div>
   </div>
   <div class="bar" id="bar" hidden>
-    <div class="brand"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0e9f6e"/><path d="M24 10a10.5 10.5 0 1 0 0 20 8.5 8.5 0 1 1 0-20z" fill="#fff"/><circle cx="27" cy="16" r="2" fill="#fff"/></svg><div>Semenit <span>Islam</span></div></div>
+    <div class="brand"><img class="logo" src="icons/logo.png" alt="" width="36" height="36"><div>Semenit <span>Islam</span></div></div>
     <div style="display:flex;gap:8px;align-items:center"><button class="city cityBtn" aria-haspopup="dialog"></button><button class="ava avaBtn" aria-label="Profil"></button></div>
   </div>
 </header>
@@ -396,7 +396,7 @@ body.qpon .app{padding-bottom:180px}
 .seeall{order:3;flex:none;border:0;background:none;color:var(--acct);font-weight:700;font-size:14px;min-height:36px}
 .post{background:var(--card);border-radius:24px;box-shadow:var(--sh);overflow:hidden;margin:14px 0}
 .ph{display:flex;align-items:center;gap:10px;padding:12px 14px}
-.pav{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#13b57c,#0b7f55);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 4px #f59f00}
+.pav img{width:100%;height:100%;border-radius:50%;display:block}.pav{width:34px;height:34px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#13b57c,#0b7f55);display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 4px #f59f00}
 .pav svg{width:22px;height:22px}
 .ph .tx{flex:1}.ph b{font-size:14px;display:block}.ph small{font-size:12px;color:var(--mute)}
 .pcnt{font-size:12px;font-weight:700;background:var(--soft);border-radius:999px;padding:4px 10px}
@@ -470,7 +470,7 @@ body.authon .top,body.authon nav,body.authon .qp{display:none!important}
 body.authon .app{padding-bottom:30px}
 .auth{max-width:440px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 0 10px}
 .ahero{text-align:center;padding:34px 10px 18px}
-.alogo{width:72px;height:72px;border-radius:22px;box-shadow:0 14px 34px rgba(8,119,79,.3);background:#0e9f6e;padding:0}
+.alogo{width:72px;height:72px;border-radius:22px;box-shadow:0 14px 34px rgba(31,77,58,.3);background:#1f4d3a;display:block;padding:0}
 .ahero h1{font-size:30px;letter-spacing:-1px;margin:14px 0 6px}.ahero p{margin:0 auto;max-width:300px;color:var(--mute);font-size:15px}
 .acard{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:18px}
 .ah{font-size:22px;margin:0 0 6px}
@@ -1377,6 +1377,7 @@ function storyBg(c,W,H,tpl){
   c.fillStyle='#ffffff';c.fillRect(0,0,W,H);c.fillStyle='#e9f7f0';c.beginPath();c.arc(W*.95,H*.08,300,0,7);c.fill();c.beginPath();c.arc(W*.02,H*.97,340,0,7);c.fill();
   return {ink:'#0f1613',sub:'#5d6762',panel:'#f3f6f4',acc:'#0e9f6e'};
 }
+const STLOGO={};function stLogo(u){return STLOGO[u]||(STLOGO[u]=new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u}))}
 async function storyDraw(d,tpl){
   const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   const AF=d.font==='quran'?'"Amiri Quran","Noto Naskh Arabic",serif':'"Noto Naskh Arabic","Amiri Quran",serif',UF='Manrope,system-ui,sans-serif';
@@ -1385,8 +1386,7 @@ async function storyDraw(d,tpl){
   try{await Promise.all([document.fonts.load('60px "Amiri Quran"',d.ar),document.fonts.load('60px "Noto Naskh Arabic"',d.ar),document.fonts.load('800 60px Manrope'),document.fonts.load('600 40px Manrope')])}catch(e){}
   const C=storyBg(c,W,H,tpl);
   /* header */
-  c.fillStyle=tpl==='putih'?'#0e9f6e':'#fff';rr(c,80,110,76,76,22);c.fill();
-  c.fillStyle=tpl==='putih'?'#fff':'#0e9f6e';c.beginPath();c.arc(124,148,26,0,7);c.fill();c.fillStyle=tpl==='putih'?'#0e9f6e':'#fff';c.beginPath();c.arc(135,141,22,0,7);c.fill();
+  {const lg=await stLogo(tpl==='malam'||tpl==='langit'?'icons/logo-malam.png':'icons/logo.png');c.save();rr(c,80,110,76,76,22);c.clip();if(lg)c.drawImage(lg,80,110,76,76);else{c.fillStyle='#1f4d3a';c.fillRect(80,110,76,76)}c.restore()}
   c.fillStyle=C.ink;c.font=`800 40px ${UF}`;c.textBaseline='middle';c.textAlign='left';c.fillText('Semenit Islam',176,150);
   c.font=`600 30px ${UF}`;c.fillStyle=C.sub;c.textAlign='right';const now=new Date();c.fillText(now.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}),W-80,150);
   /* kind chip + title */
@@ -1700,7 +1700,7 @@ function tSlide(p,k){
 }
 function tPost(p){
   const keys=p.atsar!=null?[0]:['cover',...p.s.map((_,i)=>i),'end'];
-  return `<article class="post" data-tp="${p.id}"><div class="ph"><span class="pav"><svg viewBox="0 0 40 40"><path d="M24 10a10.5 10.5 0 1 0 0 20 8.5 8.5 0 1 1 0-20z" fill="#fff"/></svg></span><span class="tx"><b>semenit.islam</b><small>${esc(p.c)}</small></span>${keys.length>1?`<span class="pcnt" data-tcnt>1/${keys.length}</span>`:''}</div>
+  return `<article class="post" data-tp="${p.id}"><div class="ph"><span class="pav"><img src="icons/logo.png" alt=""></span><span class="tx"><b>semenit.islam</b><small>${esc(p.c)}</small></span>${keys.length>1?`<span class="pcnt" data-tcnt>1/${keys.length}</span>`:''}</div>
    <div class="car" data-car="${p.id}">${keys.map(k=>tSlide(p,k)).join('')}</div>
    ${keys.length>1?`<div class="dots">${keys.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>`:''}
    <div class="pa"><button data-tsave="${p.id}" class="${tSaved(p.id)?'on':''}" aria-label="Simpan">${tSaved(p.id)?IBM:IBMO}</button><button data-tstory="${p.id}" aria-label="Bagikan slide ini ke story">${ISTORY}</button><button data-tcopy="${p.id}" aria-label="Salin teks">${ICOPY}</button></div>
@@ -1810,7 +1810,7 @@ const IGOOG='<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107
 function renderAuth(){
   const m=AUTHMODE,off=!SB;
   $('aView').innerHTML=`<div class="auth">
-   <div class="ahero"><svg class="alogo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#fff"/><path d="M24 10a10.5 10.5 0 1 0 0 20 8.5 8.5 0 1 1 0-20z" fill="#0e9f6e"/><circle cx="27" cy="16" r="2" fill="#0e9f6e"/></svg>
+   <div class="ahero"><img class="alogo" src="icons/logo.png" alt="">
     <h1>Semenit Islam</h1><p>Al-Qur'an, dzikir, dan doa sesuai sunnah. Cukup semenit sehari, insya Allah.</p></div>
    <div class="acard">
     ${off?`<div class="note" style="margin-bottom:14px"><span>Server akun belum tersambung. Untuk sementara, gunakan mode tamu.</span></div>`:''}
