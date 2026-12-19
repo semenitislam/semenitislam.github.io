@@ -136,6 +136,11 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 .adzo .pl{flex:none}.adzo .ack{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
 .adzo.sel .ack{background:var(--acc)}
 .adznote{font-size:12.5px;color:var(--mute);margin:2px 6px 10px;line-height:1.45}
+.lvvl{display:flex;flex-direction:column;gap:4px;padding:0 6px}
+.lvv{display:flex;gap:12px;align-items:flex-start;border:0;background:none;text-align:left;padding:8px 4px;border-radius:14px;color:var(--ink);font:inherit;cursor:pointer}.lvv:active{background:var(--soft)}
+.lvv img{flex:none;width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--soft)}
+.lvv span{min-width:0}.lvv b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35}.lvv small{display:block;color:var(--mute);font-size:12px;margin-top:4px}
+.lvyt{display:flex;align-items:center;justify-content:center;margin:10px 10px 4px;min-height:46px;text-decoration:none}
 .lvhs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
 .lvh{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;height:118px;border:0;border-radius:20px;padding:12px 14px;color:#fff;text-align:left;overflow:hidden;cursor:pointer}
 .lvh svg.bgm{position:absolute;right:-8px;bottom:-6px;width:84px;height:84px;opacity:.16}
@@ -2593,7 +2598,7 @@ const ini=n=>n.replace(/^Ustadz /,'').split(/\s+/).slice(0,2).map(w=>w[0]).join(
 function lvCards(sel){return HRM.map(h=>`<button class="lvh${sel===h.k?' on':''}" data-lv="${h.k}" style="background:${h.g}"><span class="lvb">LIVE</span><svg class="bgm" viewBox="0 0 64 44">${h.ic}</svg><b>${h.n}</b><small>${h.s}</small></button>`).join('')}
 function renderLiveHome(){const el=$('lvHome');if(el)el.innerHTML=lvCards('')}
 function lvSrc(v){return `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
-function lvCur(){const s=S.lvSel||'makkah';const h=HRM.find(x=>x.k===s);if(h)return {v:lvVid(h),t:h.n+' · '+h.s,sub:'Siaran langsung 24 jam',ch:h.id};
+function lvCur(){const s=S.lvSel||'makkah';if(s==='vid'&&S.lvVid)return S.lvVid;const h=HRM.find(x=>x.k===s);if(h)return {v:lvVid(h),t:h.n+' · '+h.s,sub:'Siaran langsung 24 jam',ch:h.id};
   const k=KAJ.find(x=>x[1]===s),c=k&&LV.m[k[1]];if(c&&c.video)return {v:c.video,t:c.title||k[0],sub:k[0],ch:k[1]};const d=HRM[0];return {v:lvVid(d),t:d.n+' · '+d.s,sub:'Siaran langsung 24 jam',ch:d.id}}
 function lvPlayer(){const c=lvCur(),box=$('lvP');if(!box)return;const f=box.querySelector('iframe');
   if(!f||f.dataset.v!==c.v)box.innerHTML=`<iframe data-v="${c.v}" src="${lvSrc(c.v)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(c.t)}"></iframe>`;
@@ -2601,7 +2606,7 @@ function lvPlayer(){const c=lvCur(),box=$('lvP');if(!box)return;const f=box.quer
 function lvWhen(ms){const d=new Date(ms);return d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
 function lvList(){const el=$('lvList');if(!el)return;const ready=LV.at>0;
   const rows=KAJ.map(([n,id,h])=>{const c=LV.m[id]||{};const st=c.live?'Sedang live · '+(c.title||''):c.upcoming&&c.start?'Terjadwal '+lvWhen(c.start)+(c.title?' · '+c.title:''):ready?'Tidak sedang live':'Memeriksa status…';
-    return {live:!!c.live,up:!!c.upcoming,h:`<div class="lvk${c.live?' on':''}"><span class="av">${ini(n)}</span><span class="tx"><b>${esc(n)}</b><small>${esc(st)}</small></span>${c.live?`<button class="go" data-lvk="${id}">Tonton</button>`:`<a class="go" href="https://www.youtube.com/${h}/streams" target="_blank" rel="noopener">Channel</a>`}</div>`}});
+    return {live:!!c.live,up:!!c.upcoming,h:`<div class="lvk${c.live?' on':''}"><span class="av">${ini(n)}</span><span class="tx"><b>${esc(n)}</b><small>${esc(st)}</small></span>${c.live?`<button class="go" data-lvk="${id}">Tonton</button>`:`<button class="go" data-lvc="${id}">Kajian</button>`}</div>`}});
   rows.sort((a,b)=>(b.live-a.live)||(b.up-a.up));el.innerHTML=rows.map(r=>r.h).join('')}
 function renderLive(){const sel=S.lvSel||'makkah';
   $('lvView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Live</h2></div>
@@ -2609,7 +2614,7 @@ function renderLive(){const sel=S.lvSel||'makkah';
    <div class="lvhs" id="lvHrm">${lvCards(HRM.some(h=>h.k===sel)?sel:'')}</div>
    <div class="ttl"><b>Kajian salaf live</b></div>
    <div class="card" style="padding:4px 14px" id="lvList"></div>
-   <p class="small" style="margin:12px 4px 0">Status live diperbarui tiap beberapa menit. Video diputar dari YouTube milik masing-masing channel. Ketuk <b>Channel</b> untuk melihat jadwal dan rekaman kajian.</p>`;
+   <p class="small" style="margin:12px 4px 0">Status live diperbarui tiap beberapa menit. Video diputar dari YouTube milik masing-masing channel. Ketuk <b>Kajian</b> untuk memutar rekaman kajian terbaru langsung di aplikasi.</p>`;
   lvPlayer();lvList();lvFetch().then(()=>{if(S.tab==='live'){lvPlayer();lvList()}})}
 document.addEventListener('click',e=>{
   const h=e.target.closest('[data-lv]');if(h){S.lvSel=h.dataset.lv;save();if(S.tab==='live'){document.querySelectorAll('#lvHrm .lvh').forEach(b=>b.classList.toggle('on',b===h));lvPlayer();window.scrollTo({top:0,behavior:'smooth'})}else go('live');return}
@@ -2617,6 +2622,17 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-golive]'))return go('live');
 });
 renderLiveHome();
+const LVFD={};
+function lvAgo(iso){const d=(Date.now()-new Date(iso))/864e5;return d<1?'Hari ini':d<2?'Kemarin':d<7?Math.floor(d)+' hari lalu':d<30?Math.floor(d/7)+' minggu lalu':new Date(iso).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+function lvChan(id){const k=KAJ.find(x=>x[1]===id);if(!k)return;const [n,,h]=k;
+  const body=v=>!v?'<p class="small" style="padding:18px 10px;text-align:center">Memuat kajian terbaru…</p>':!v.length?`<p class="small" style="padding:18px 10px;text-align:center">Belum bisa memuat daftar video.</p>`:
+    `<div class="lvvl">${v.map((x,i)=>`<button class="lvv" data-lvv="${i}"><img src="https://i.ytimg.com/vi/${x.video}/mqdefault.jpg" alt="" loading="lazy"><span><b>${esc(x.title)}</b><small>${lvAgo(x.at)}</small></span></button>`).join('')}</div>`;
+  const foot=`<a class="ghost lvyt" href="https://www.youtube.com/${h}/streams" target="_blank" rel="noopener">Jadwal & semua rekaman di YouTube</a>`;
+  openSheet({title:n,html:`<div id="lvcBox">${body(LVFD[id])}</div>${foot}`,mount:r=>{
+    r.onclick=e=>{const b=e.target.closest('[data-lvv]');if(!b)return;const x=LVFD[id][+b.dataset.lvv];S.lvSel='vid';S.lvVid={v:x.video,t:x.title,sub:n+' · '+lvAgo(x.at),ch:id};save();closeSheet();
+      document.querySelectorAll('#lvHrm .lvh').forEach(b=>b.classList.remove('on'));lvPlayer();window.scrollTo({top:0,behavior:'smooth'})};
+    if(!LVFD[id])fetch(LVF+'?feed='+id).then(r=>r.json()).then(j=>{LVFD[id]=j.videos||[]}).catch(()=>{LVFD[id]=[]}).finally(()=>{const bx=$('lvcBox');if(bx)bx.innerHTML=body(LVFD[id])})}})}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-lvc]');if(c)lvChan(c.dataset.lvc)});
 /* ===== Menu Lainnya: grid ala Gojek ===== */
 const MIC={
  tasbih:{bg:"#efe6ff",ic:'<g fill="#8b5cf6"><circle cx="20" cy="6" r="4"/><circle cx="9.5" cy="10.5" r="4"/><circle cx="30.5" cy="10.5" r="4"/><circle cx="6" cy="21" r="4"/><circle cx="34" cy="21" r="4"/><circle cx="10.5" cy="30.5" r="4"/><circle cx="29.5" cy="30.5" r="4"/></g><path d="M20 30v8" stroke="#6d3fe0" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="30" r="4.4" fill="#6d3fe0"/>'},
