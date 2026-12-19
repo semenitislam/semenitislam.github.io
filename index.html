@@ -1730,7 +1730,7 @@ const rupiah=n=>'Rp'+n.toLocaleString('id-ID');
 function renderDonasi(){const _a=1;
   const sel=S.dNom||0;
   $('nView').innerHTML=`<h2 style="margin:18px 0 4px">Dukung Semenit Islam</h2>
-  <div class="dnh"><div class="dnh-t"><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b><p>Semenit Islam gratis dan tanpa iklan. Donasi Anda dipakai agar aplikasi ini bisa dipasang di HP Android dan iPhone, lengkap dengan adzan, notifikasi, dan murottal 114 surat.</p></div>
+  <div class="dnh"><div class="dnh-t"><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b><p>Semenit Islam gratis dan tanpa iklan. Donasi Anda dipakai agar aplikasi ini bisa dipasang di HP Android dan iPhone, lengkap dengan adzan, notifikasi, dan murottal 114 surat.</p><p style="margin-top:8px;font-weight:800;color:#ffd97a">100% donasi masuk untuk Semenit Islam.</p></div>
    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="10" width="52" height="96" rx="12" fill="#fff" opacity=".95"/><rect x="40" y="22" width="40" height="66" rx="5" fill="#1f4d3a"/><image href="icons/logo.png" x="42" y="37" width="36" height="36"/><circle cx="60" cy="97" r="4" fill="#1f4d3a"/><path d="M96 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd97a"/></svg></div>
   <div class="card dbank">
    <div class="row" style="flex-wrap:nowrap"><span class="bkl">jago</span><div style="flex:1"><small>${esc(DON.bank)}</small><b>${esc(DON.name)}</b></div></div>
@@ -1933,6 +1933,7 @@ Bisa dipasang di HP lewat menu "Tambahkan ke Layar Utama".`;
 
 *Ikut mendukung?*
 Semenit Islam sedang mengumpulkan dana agar bisa hadir di App Store dan Play Store (akun developer Apple dan Google, server, dan audio murottal lengkap).
+*100% donasi masuk untuk Semenit Islam*, dipakai seluruhnya untuk pengembangan dan rilis aplikasi.
 Donasi: ${DON.bank} ${DON.no} a.n. ${DON.name}
 Detail dan konfirmasi: ${APP_URL}#donasi`;
   const end=`
