@@ -129,6 +129,24 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 .ban p{margin:0;font-size:15px;font-weight:600;position:relative}
 .ban .s2{font-size:12px;font-weight:700;opacity:.7;margin-top:6px;position:relative}
 .ban button{position:relative;margin-top:12px;border:0;border-radius:999px;background:#0b7f55;color:#fff;font-weight:700;font-size:14px;padding:10px 18px;min-height:42px;display:inline-flex;gap:8px;align-items:center}
+.lvhs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 4px}
+.lvh{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:2px;height:118px;border:0;border-radius:20px;padding:12px 14px;color:#fff;text-align:left;overflow:hidden;cursor:pointer}
+.lvh svg.bgm{position:absolute;right:-8px;bottom:-6px;width:84px;height:84px;opacity:.16}
+.lvh b{font-size:17px;letter-spacing:-.3px;position:relative}.lvh small{font-size:12px;opacity:.8;position:relative}
+.lvh.on{box-shadow:0 0 0 3px var(--acc)}
+.lvb{position:absolute;top:10px;left:12px;display:inline-flex;align-items:center;gap:5px;background:#e5322d;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.4px;border-radius:6px;padding:3px 7px}
+.lvb::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:lvp 1.4s ease-in-out infinite}
+@keyframes lvp{50%{opacity:.25}}
+.lvp{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9}.lvp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lvnow{display:flex;align-items:center;gap:10px;margin:10px 2px 4px}.lvnow span{flex:1;min-width:0}.lvnow b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lvnow small{color:var(--mute);font-size:12.5px}
+.lvnow a{flex:none;font-size:13px;font-weight:700;color:var(--acct);text-decoration:none;padding:8px 0}
+.lvk{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line)}.lvk:last-child{border:0}
+.lvk .av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink);font-weight:800;font-size:14px;position:relative}
+.lvk.on .av{box-shadow:0 0 0 2px var(--card),0 0 0 4px #e5322d}
+.lvk span.tx{flex:1;min-width:0}.lvk b{display:block;font-size:15px}.lvk small{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lvk.on small{color:#d6332e;font-weight:600}
+.lvk .go{flex:none;border:0;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:700;font-size:13px;padding:8px 14px;text-decoration:none}
+.lvk.on .go{background:#e5322d;color:#fff}
 .ttl{display:flex;align-items:center;gap:12px;margin:22px 0 4px}
 .ttl b{font-size:20px;letter-spacing:-.5px;flex:none}
 .ttl::after{content:"";flex:1;border-top:2px dashed var(--line)}
@@ -144,6 +162,9 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
   <div id="instCard"></div>
 
   <div class="ban" id="hadits"></div>
+  <div class="ttl"><b>Live</b><button class="seeall" data-golive>Kajian live</button></div>
+  <p class="small" style="margin:0">Siaran langsung dari Masjidil Haram dan Masjid Nabawi.</p>
+  <div class="lvhs" id="lvHome"></div>
   <div class="ttl"><b>Video kisah</b><button class="seeall" data-seevid>Lihat semua</button></div>
   <p class="small" style="margin:0">Animasi kisah nabi dari @semenitislam.</p>
   <div class="vstrip" id="vstrip"></div>
@@ -737,6 +758,7 @@ body.authon .app{padding-bottom:30px}
 <section class="view" id="v-donasi">
   <div id="nView"></div>
 </section>
+<section class="view" id="v-live"><div id="lvView"></div></section>
 <section class="view" id="v-masjid"><div id="mView"></div></section>
 <section class="view" id="v-sholat"><div id="sView"></div></section>
 <section class="view" id="v-haji"><div id="hView"></div></section>
@@ -1229,7 +1251,7 @@ function renderQ(){
 /* ---------- Nav ---------- */
 const ICONS={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',tasbih:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M12 18v4"/>',kiblat:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
 const TABS=[["beranda","Beranda"],["quran","Al-Qur'an"],["donasi","Donasi"],["sholat","Sholat"],["doa","Doa"]];
-const VIEWS=["beranda","quran","dzikir","doa","tasbih","kiblat","profil","tips","donasi","auth","haji","sholat","masjid"];
+const VIEWS=["beranda","quran","dzikir","doa","tasbih","kiblat","profil","tips","donasi","auth","haji","sholat","masjid","live"];
 const FILLED={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z" fill="currentColor"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M8.5 8.5h7" stroke="light-dark(#fff,#181c1a)" stroke-width="2"/>',tasbih:'<g fill="currentColor" stroke="none"><circle cx="12" cy="4.6" r="2.6"/><circle cx="5.6" cy="8.8" r="2.6"/><circle cx="18.4" cy="8.8" r="2.6"/><circle cx="7" cy="16" r="2.6"/><circle cx="17" cy="16" r="2.6"/><rect x="10.6" y="17.5" width="2.8" height="5" rx="1.2"/></g>',quran:'<path d="M12 6.5C9.5 4.8 6.5 4.3 3 5v14c3.5-.7 6.5-.2 9 1.5z" fill="currentColor"/><path d="M12 6.5c2.5-1.7 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.2-9 1.5z" fill="currentColor" opacity=".75"/>',
 sholat:'<path d="M12 2.5c.9 1.6 3 2.6 3 4.8V9H9V7.3c0-2.2 2.1-3.2 3-4.8z" fill="currentColor"/><path d="M5.5 21V12.5a2.2 2.2 0 0 1 4.4 0V21zM14.1 21v-8.5a2.2 2.2 0 0 1 4.4 0V21z" fill="currentColor"/><path d="M8 10.5h8V21H8z" fill="currentColor"/><path d="M3 21h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 donasi:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor"/>',
@@ -1241,8 +1263,8 @@ function go(t){
   if(!VIEWS.includes(t))t="beranda";S.tab=t;save();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
-  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji')?'beranda':t==='masjid'?'sholat':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
-  document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&t!=='beranda');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
+  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji'||t==='live')?'beranda':t==='masjid'?'sholat':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
+  document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&t!=='beranda');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='live')renderLive();else{const f=document.querySelector('#lvP iframe');if(f)f.remove()}if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
   window.scrollTo(0,0);
@@ -2544,10 +2566,49 @@ document.addEventListener('click',e=>{
   const f=e.target.closest('[data-mjfocus]');if(f&&MJ.map){const x=MJ.list[+f.dataset.mjfocus];MJ.map.setView([x.lat,x.lng],17);x.mk&&x.mk.openPopup();$('mjMap').scrollIntoView({behavior:'smooth',block:'center'});return}
   if(e.target.closest('[data-gomasjid]'))return go('masjid');
 });
+/* ===== Live: Makkah, Madinah, kajian salaf (status dari Edge Function yt-live) ===== */
+const LVF=(CFG.supabaseUrl||'https://hjgzmczjjpmfpfxfmjfw.supabase.co')+'/functions/v1/yt-live';
+const HRM=[
+ {k:'makkah',n:'Makkah',s:'Masjidil Haram',id:'UCos52azQNBgW63_9uDJoPDA',v:'IsJTAdC3-Jw',g:'linear-gradient(160deg,#4a3616,#140d04)',ic:'<path d="M12 40V18l20-10 20 10v22z" fill="#fff"/><path d="M12 24l20-9 20 9" stroke="#e0af52" stroke-width="3" fill="none"/>'},
+ {k:'madinah',n:'Madinah',s:'Masjid Nabawi',id:'UCROKYPep-UuODNwyipe6JMw',v:'lsOqkXH9reI',g:'linear-gradient(160deg,#17543c,#06221a)',ic:'<path d="M18 40c0-10 6-16 14-17 8 1 14 7 14 17z" fill="#fff"/><path d="M31 9h2v14h-2zM8 16h4v24H8zM52 16h4v24h-4z" fill="#fff"/>'}];
+const KAJ=[['Rodja TV','UCP-tWGFUAmVWFz4XyHDz07A','@rodjatv'],['Yufid TV','UCX-4mrOc5r691SzDhHtkOgw','@yufid'],['Ahsan TV','UC6c15GN6fw8ASTBKjODgtcw','@ahsantvindonesia'],['Ustadz Firanda Andirja','UCm44PmruoSbuNbZn7jFeXUw','@firandaandirjaofficial'],['Ustadz Syafiq Riza Basalamah','UC3_QdDQnRVRDJzq56JTO_Zw','@SyafiqRizaBasalamahOfficial'],['HSI Abdullah Roy','UCpxXfrttfXNsUXCDvc3MQkQ','@HSIAbdullahRoy']];
+const LV={at:0,m:{},busy:null};
+function lvFetch(){if(Date.now()-LV.at<120000)return Promise.resolve();if(LV.busy)return LV.busy;
+  LV.busy=fetch(LVF).then(r=>r.json()).then(j=>{LV.at=Date.now();(j.ch||[]).forEach(c=>LV.m[c.id]=c)}).catch(()=>{}).finally(()=>LV.busy=null);return LV.busy}
+const lvVid=h=>(LV.m[h.id]&&LV.m[h.id].live&&LV.m[h.id].video)||h.v;
+const ini=n=>n.replace(/^Ustadz /,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+function lvCards(sel){return HRM.map(h=>`<button class="lvh${sel===h.k?' on':''}" data-lv="${h.k}" style="background:${h.g}"><span class="lvb">LIVE</span><svg class="bgm" viewBox="0 0 64 44">${h.ic}</svg><b>${h.n}</b><small>${h.s}</small></button>`).join('')}
+function renderLiveHome(){const el=$('lvHome');if(el)el.innerHTML=lvCards('')}
+function lvSrc(v){return `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&rel=0&modestbranding=1`}
+function lvCur(){const s=S.lvSel||'makkah';const h=HRM.find(x=>x.k===s);if(h)return {v:lvVid(h),t:h.n+' · '+h.s,sub:'Siaran langsung 24 jam',ch:h.id};
+  const k=KAJ.find(x=>x[1]===s),c=k&&LV.m[k[1]];if(c&&c.video)return {v:c.video,t:c.title||k[0],sub:k[0],ch:k[1]};const d=HRM[0];return {v:lvVid(d),t:d.n+' · '+d.s,sub:'Siaran langsung 24 jam',ch:d.id}}
+function lvPlayer(){const c=lvCur(),box=$('lvP');if(!box)return;const f=box.querySelector('iframe');
+  if(!f||f.dataset.v!==c.v)box.innerHTML=`<iframe data-v="${c.v}" src="${lvSrc(c.v)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="${esc(c.t)}"></iframe>`;
+  $('lvNow').innerHTML=`<span><b>${esc(c.t)}</b><small>${esc(c.sub)}</small></span><a href="https://www.youtube.com/watch?v=${c.v}" target="_blank" rel="noopener">Buka di YouTube</a>`}
+function lvWhen(ms){const d=new Date(ms);return d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
+function lvList(){const el=$('lvList');if(!el)return;const ready=LV.at>0;
+  const rows=KAJ.map(([n,id,h])=>{const c=LV.m[id]||{};const st=c.live?'Sedang live · '+(c.title||''):c.upcoming&&c.start?'Terjadwal '+lvWhen(c.start)+(c.title?' · '+c.title:''):ready?'Tidak sedang live':'Memeriksa status…';
+    return {live:!!c.live,up:!!c.upcoming,h:`<div class="lvk${c.live?' on':''}"><span class="av">${ini(n)}</span><span class="tx"><b>${esc(n)}</b><small>${esc(st)}</small></span>${c.live?`<button class="go" data-lvk="${id}">Tonton</button>`:`<a class="go" href="https://www.youtube.com/${h}/streams" target="_blank" rel="noopener">Channel</a>`}</div>`}});
+  rows.sort((a,b)=>(b.live-a.live)||(b.up-a.up));el.innerHTML=rows.map(r=>r.h).join('')}
+function renderLive(){const sel=S.lvSel||'makkah';
+  $('lvView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Live</h2></div>
+   <div class="lvp" id="lvP"></div><div class="lvnow" id="lvNow"></div>
+   <div class="lvhs" id="lvHrm">${lvCards(HRM.some(h=>h.k===sel)?sel:'')}</div>
+   <div class="ttl"><b>Kajian salaf live</b></div>
+   <div class="card" style="padding:4px 14px" id="lvList"></div>
+   <p class="small" style="margin:12px 4px 0">Status live diperbarui tiap beberapa menit. Video diputar dari YouTube milik masing-masing channel. Ketuk <b>Channel</b> untuk melihat jadwal dan rekaman kajian.</p>`;
+  lvPlayer();lvList();lvFetch().then(()=>{if(S.tab==='live'){lvPlayer();lvList()}})}
+document.addEventListener('click',e=>{
+  const h=e.target.closest('[data-lv]');if(h){S.lvSel=h.dataset.lv;save();if(S.tab==='live'){document.querySelectorAll('#lvHrm .lvh').forEach(b=>b.classList.toggle('on',b===h));lvPlayer();window.scrollTo({top:0,behavior:'smooth'})}else go('live');return}
+  const k=e.target.closest('[data-lvk]');if(k){S.lvSel=k.dataset.lvk;save();document.querySelectorAll('#lvHrm .lvh').forEach(b=>b.classList.remove('on'));lvPlayer();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('[data-golive]'))return go('live');
+});
+renderLiveHome();
 /* ===== Menu Lainnya: grid ala Gojek ===== */
 const MIC={
  tasbih:{bg:"#efe6ff",ic:'<g fill="#8b5cf6"><circle cx="20" cy="6" r="4"/><circle cx="9.5" cy="10.5" r="4"/><circle cx="30.5" cy="10.5" r="4"/><circle cx="6" cy="21" r="4"/><circle cx="34" cy="21" r="4"/><circle cx="10.5" cy="30.5" r="4"/><circle cx="29.5" cy="30.5" r="4"/></g><path d="M20 30v8" stroke="#6d3fe0" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="30" r="4.4" fill="#6d3fe0"/>'},
  sholat:{bg:"#e3f6ee",ic:'<path d="M20 4c1.6 2.8 5.5 4.6 5.5 8.6V15h-11v-2.4c0-4 3.9-5.8 5.5-8.6z" fill="#0e9f6e"/><path d="M7 36V21a3.5 3.5 0 0 1 7 0v15zM26 36V21a3.5 3.5 0 0 1 7 0v15z" fill="#0b7f55"/><path d="M13 17h14v19H13z" fill="#0e9f6e"/><path d="M17.5 36v-7a2.5 2.5 0 0 1 5 0v7z" fill="#e3f6ee"/>'},
+ live:{bg:"#ffe8e6",ic:''},
  video:{bg:"#e9ecf8",ic:'<rect x="6" y="5" width="28" height="30" rx="7" fill="#1d2f6b"/><path d="M17 14.5v11l9-5.5z" fill="#fff"/>'},
  masjid:{bg:"#e7f5ff",ic:'<path d="M20 4a11 11 0 0 0-11 11c0 8 11 21 11 21s11-13 11-21A11 11 0 0 0 20 4z" fill="#1c7ed6"/><circle cx="20" cy="15" r="4.5" fill="#fff"/>'},
  city:{bg:"#e6fcf5",ic:'<path d="M6 35V15l9-5v25zM17 35V6l12 6v23z" fill="#0ca678"/><path d="M4 35h32" stroke="#087f5b" stroke-width="3" stroke-linecap="round"/><g fill="#e6fcf5"><rect x="20.5" y="15" width="3" height="3"/><rect x="20.5" y="21" width="3" height="3"/><rect x="9.5" y="20" width="3" height="3"/></g>'},
@@ -2563,7 +2624,7 @@ function openMore(){
   const G=(title,tiles)=>`<div class="mgh">${title}</div><div class="svc mgr">${tiles.join('')}</div>`;
   openSheet({title:'Semua layanan',html:`<div class="mgrid">
    ${G('Ibadah harian',[T('Sholat','sholat'),T('Dzikir Pagi','dzpagi','Dzikir Pagi'),T('Dzikir Petang','dzpetang','Dzikir Petang'),T('Tasbih','tasbih'),T("Al-Qur'an",'quran',"Al-Qur'an"),T('Doa & Dzikir','doa','Doa & Dzikir')])}
-   ${G('Ilmu & panduan',[T('Tips Salaf','tips','Tips Salaf'),T('Video Kisah','video'),T('Haji & Umrah','haji','Haji & Umrah')])}
+   ${G('Ilmu & panduan',[T('Tips Salaf','tips','Tips Salaf'),T('Live','live'),T('Video Kisah','video'),T('Haji & Umrah','haji','Haji & Umrah')])}
    ${G('Lokasi',[T('Arah Kiblat','kiblat','Arah Kiblat'),T('Masjid Terdekat','masjid'),T('Ganti Kota','city')])}
    ${G('Lainnya',[T('Donasi','donasi'),T('Pengaturan','profil'),T('Bagikan','share')].concat(isStandalone()?[]:[T('Pasang di HP','install')]))}
   </div>`,mount:r=>r.onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const k=b.dataset.more;closeSheet();
