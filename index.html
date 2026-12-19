@@ -1163,7 +1163,6 @@ function tapDz(id){if(Date.now()-DZSW<400)return;
   const c=(S.dz[k]||0);if(c>=x.n)return;S.dz[k]=c+1;S.dzT=S.dzT||{};const tk=today()+':'+S.dzm,T=S.dzT[tk]||(S.dzT[tk]={a:Date.now()});T.b=Date.now();
   if(S.dz[k]>=x.n){buzz(40);if(dzItems().every(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n)){const L=S.log[today()]||[];if(!L.includes(S.dzm)){L.push(S.dzm);S.log[today()]=L;toast('Masya Allah, dzikir '+(S.dzm==='sholat'?'setelah sholat':S.dzm)+' selesai')}}}
   save();renderDz();
-  if(S.dzView!=='list'&&S.dz[k]>=x.n){const it=dzItems(),i=it.findIndex(t=>t.id===id);if(i>=0&&i<it.length-1)setTimeout(()=>dzGo(i+1,true),450)}
 }
 
 /* ---------- Render: doa ---------- */
