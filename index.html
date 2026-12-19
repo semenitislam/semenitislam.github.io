@@ -183,8 +183,8 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
   <div class="seg" role="tablist" id="dzSeg" hidden>
     <button data-m="pagi" class="on">Pagi</button><button data-m="petang">Petang</button><button data-m="sholat">Setelah sholat</button>
   </div>
-  <div class="row dzrow"><span class="small" id="dzInfo"></span><button class="dzaa" data-dzaa aria-label="Atur ukuran teks">Aa</button><div class="dzv" id="dzView"><button data-dzv="list" aria-label="Tampilan daftar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button data-dzv="swipe" aria-label="Tampilan geser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M2.5 9v6M21.5 9v6"/></svg></button></div><button class="ghost" id="dzReset">Ulang semua</button></div>
-  <div class="prog" style="margin-top:8px"><i id="dzBar"></i></div>
+  <div class="dztb"><div class="dzv" id="dzView"><button data-dzv="list" aria-label="Tampilan daftar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button data-dzv="swipe" aria-label="Tampilan geser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M2.5 9v6M21.5 9v6"/></svg></button></div><span class="small" id="dzInfo"></span><button class="dztbb" data-dzaa aria-label="Atur ukuran teks"><b>Aa</b></button><button class="dztbb" id="dzReset" aria-label="Ulang semua bacaan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Ulang semua</span></button></div>
+  <div class="prog" id="dzProg" style="margin-top:10px"><i id="dzBar"></i></div>
   <p class="small" id="dzHint">Ketuk kartu setiap kali selesai membaca.</p><div class="dzpos" id="dzPos"></div><div class="dzfz"><button data-dzfz="1" aria-label="Perbesar teks">A+</button><button data-dzfz="-1" aria-label="Perkecil teks">A−</button></div>
   <div id="dzList"></div>
 </section>
@@ -601,6 +601,16 @@ body:has(#v-dzikir.on) .dzfz{display:flex}.dzfz button{border:0;background:none;
 .dzfull{padding-bottom:90px!important}
 .dzbar::after{display:none!important}.dzbar .dzrb{margin-left:auto;min-width:44px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0}.dzbar .dzrb svg{width:17px;height:17px}
 #dzSeg[hidden]{display:none}
+.dztb{display:flex;align-items:center;gap:8px;margin:2px 0 4px}.dztb .dzv{margin:0}.dztb #dzInfo{flex:1;min-width:0;text-align:right;margin-right:2px}
+.dztb .dzv+#dzInfo[style*="none"]+.dztbb{margin-left:auto}
+.dztbb{flex:none;height:36px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:0 12px;font-size:13px;font-weight:700}.dztbb b{font-size:14px;font-weight:800}.dztbb svg{width:16px;height:16px}
+.dzv button{height:30px}
+.dzbar{flex-wrap:wrap;row-gap:6px!important;padding-top:0!important}
+.dzbp{flex:0 0 calc(100% + 28px);margin:0 -14px;height:3px;background:var(--line)}.dzbp i{display:block;height:100%;background:var(--acc);border-radius:0 3px 3px 0;transition:width .3s}
+.dzbl{flex:0 0 100%;display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--mute);padding:4px 2px 0}
+.dzbar .dzrb{margin-left:0!important}
+.dzsp{width:40px;flex:none}.dzbar .dzrb{width:40px;min-width:40px!important;height:36px;justify-content:center}.dzbar .dzrb svg{width:19px!important;height:19px!important}
+.dztb #dzInfo{white-space:nowrap;font-weight:600}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1135,7 +1145,7 @@ function renderDz(){
   const items=dzItems(),key=id=>S.dzm+':'+id;
   let tot=0,done=0;
   const SW=S.dzView!=='list';document.querySelectorAll('#dzView button').forEach(b=>b.classList.toggle('on',b.dataset.dzv===(SW?'swipe':'list')));$('dzList').classList.toggle('dzsw',SW);
-  $('dzHint').textContent=SW?'':'Ketuk kartu setiap kali selesai membaca.';$('dzHint').hidden=SW;$('dzInfo').style.visibility=SW?'hidden':'';
+  $('dzHint').textContent=SW?'':'Ketuk kartu setiap kali selesai membaca.';$('dzHint').hidden=SW;$('dzInfo').style.display=SW?'none':'';$('dzProg').style.display=SW?'none':'';
   items.forEach(x=>{const c=S.dz[key(x.id)]||0;tot+=x.n;done+=Math.min(c,x.n)});if(SW)DZI=Math.max(0,Math.min(DZI,items.length-1));
   $('dzList').innerHTML=(SW?[items[DZI]]:items).map(x=>{const c=S.dz[key(x.id)]||0;const fin=c>=x.n;
     return `<div class="${SW?'dzfull':'card'} dz ${fin&&!SW?'done':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(pick(x.h||x.t,S.dzm))}, ${c} dari ${x.n}">
@@ -1147,8 +1157,8 @@ function renderDz(){
     <span class="src">${esc(x.src)}</span></div>`}).join('');
   $('dzBar').style.width=(tot?done/tot*100:0)+'%';
   if(tot&&done>=tot)$('dzList').insertAdjacentHTML('afterbegin',`<div class="donec"><div><b>Masya Allah, selesai!</b><small>Dzikir ${S.dzm==='sholat'?'setelah sholat':S.dzm} hari ini lengkap</small></div><button data-dzstory>Bagikan ke Story</button></div>`);
-  $('dzInfo').textContent=`${items.filter(x=>(S.dz[key(x.id)]||0)>=x.n).length} dari ${items.length} bacaan selesai`;
-  if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><button data-dzgo="-1" ${DZI?'':'disabled'} aria-label="Sebelumnya">‹</button><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span></button><button data-dzgo="1" ${DZI<items.length-1?'':'disabled'} aria-label="Berikutnya">›</button><em>${DZI+1} / ${items.length}</em><button class="dzrb" data-dzr="${x.id}" ${c?'':'style="visibility:hidden"'} aria-label="Ulangi bacaan ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ulangi</button></div>`}else $('dzPos').innerHTML='';
+  $('dzInfo').textContent=`${items.filter(x=>(S.dz[key(x.id)]||0)>=x.n).length}/${items.length} selesai`;
+  if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><div class="dzbp"><i style="width:${tot?done/tot*100:0}%"></i></div><div class="dzbl"><span>Bacaan ${DZI+1} dari ${items.length}</span><span id="dzSel">${items.filter(i=>(S.dz[key(i.id)]||0)>=i.n).length} selesai</span></div><span class="dzsp"></span><button data-dzgo="-1" ${DZI?'':'disabled'} aria-label="Sebelumnya">‹</button><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span></button><button data-dzgo="1" ${DZI<items.length-1?'':'disabled'} aria-label="Berikutnya">›</button><button class="dzrb" data-dzr="${x.id}" ${c?'':'style="visibility:hidden"'} aria-label="Ulangi bacaan ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>`}else $('dzPos').innerHTML='';
 }
 let DZI=0;
 {let sx=0,sy=0,st=0;document.addEventListener('touchstart',e=>{if(!e.target.closest('#dzList.dzsw'))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
@@ -1168,8 +1178,8 @@ function tapDz(id){if(Date.now()-DZSW<400)return;
   if(S.dzView!=='list'){const it=dzItems(),allDone=it.every(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n);
     if(!allDone){const c=Math.min(S.dz[k],x.n),fin=c>=x.n,b=document.querySelector('.dzbar .dzcnt');
       if(b){b.classList.toggle('fin',fin);b.innerHTML=`<b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span>`}
-      let tot=0,dn=0;it.forEach(i=>{tot+=i.n;dn+=Math.min(S.dz[S.dzm+':'+i.id]||0,i.n)});$('dzBar').style.width=(tot?dn/tot*100:0)+'%';
-      $('dzInfo').textContent=`${it.filter(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n).length} dari ${it.length} bacaan selesai`;
+      let tot=0,dn=0;it.forEach(i=>{tot+=i.n;dn+=Math.min(S.dz[S.dzm+':'+i.id]||0,i.n)});$('dzBar').style.width=(tot?dn/tot*100:0)+'%';{const bp=document.querySelector('.dzbp i');if(bp)bp.style.width=(tot?dn/tot*100:0)+'%';const sl=$('dzSel');if(sl)sl.textContent=it.filter(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n).length+' selesai'}
+      $('dzInfo').textContent=`${it.filter(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n).length}/${it.length} selesai`;
       const rb=document.querySelector('.dzbar .dzrb');if(rb)rb.style.visibility='';return}}
   renderDz();
 }
