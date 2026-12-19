@@ -1137,7 +1137,7 @@ function renderDz(){
   items.forEach(x=>{const c=S.dz[key(x.id)]||0;tot+=x.n;done+=Math.min(c,x.n)});if(SW)DZI=Math.max(0,Math.min(DZI,items.length-1));
   $('dzList').innerHTML=(SW?[items[DZI]]:items).map(x=>{const c=S.dz[key(x.id)]||0;const fin=c>=x.n;
     return `<div class="${SW?'dzfull':'card'} dz ${fin&&!SW?'done':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(pick(x.h||x.t,S.dzm))}, ${c} dari ${x.n}">
-    <div class="dz-h"><span class="dzt"><b>${esc(pick(x.h||x.t,S.dzm))}</b><small>${S.dzm==='sholat'?esc(pick(x.t,S.dzm)):(x.cnt||'Dibaca '+x.n+'x')}</small></span>${c?`<button class="dzr" data-dzr="${x.id}" aria-label="Ulangi bacaan ini dari awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ulangi</button>`:''}<span class="cnt">${fin?'Selesai':c+' / '+x.n}</span></div>
+    <div class="dz-h"><span class="dzt"><b>${esc(pick(x.h||x.t,S.dzm))}</b><small>${S.dzm==='sholat'?esc(pick(x.t,S.dzm)):(x.cnt||'Dibaca '+x.n+'x')}</small></span>${c?`<button class="dzr" data-dzr="${x.id}" aria-label="Ulangi bacaan ini dari awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ulangi</button>`:''}${SW?'':`<span class="cnt">${fin?'Selesai':c+' / '+x.n}</span>`}</div>
     <div class="ar">${pick(x.ar,S.dzm)}</div>
     ${x.lat?`<p class="lat">${esc(pick(x.lat,S.dzm))}</p>`:''}
     <p class="tr"><b>Artinya:</b> “${esc(pick(x.tr,S.dzm))}”</p>
@@ -1157,12 +1157,19 @@ function dzToc(){const it=dzItems(),key=id=>S.dzm+':'+id;const nm=S.dzm==='shola
    mount:r=>r.onclick=e=>{const b=e.target.closest('[data-dzj]');if(!b)return;const i=+b.dataset.dzj;closeSheet();
      if(S.dzView==='list'){const el=document.querySelectorAll('#dzList .dz')[i];el&&el.scrollIntoView({behavior:'smooth',block:'start'})}else setTimeout(()=>dzGo(i,false),250)}})}
 function dzPos(){}
-function dzGo(i,dir){const n=dzItems().length;const ni=Math.max(0,Math.min(n-1,i));if(ni===DZI&&dir!==0)return;const d=ni>DZI?1:-1;DZI=ni;renderDz();const L=$('dzList');if(S.dzView!=='list'){L.classList.remove('sl1','sl-1');void L.offsetWidth;L.classList.add(d>0?'sl1':'sl-1');window.scrollTo({top:0})}}
+function dzGo(i,dir){const n=dzItems().length;const ni=Math.max(0,Math.min(n-1,i));if(ni===DZI&&dir!==0)return;const d=ni>DZI?1:-1;DZI=ni;renderDz();const L=$('dzList');if(S.dzView!=='list'){L.classList.remove('sl1','sl-1');void L.offsetWidth;L.classList.add(d>0?'sl1':'sl-1');window.scrollTo({top:0});setTimeout(()=>L.classList.remove('sl1','sl-1'),320)}}
 function tapDz(id){if(Date.now()-DZSW<400)return;
   const x=dzItems().find(i=>i.id===id);if(!x)return;const k=S.dzm+':'+id;
   const c=(S.dz[k]||0);if(c>=x.n)return;S.dz[k]=c+1;S.dzT=S.dzT||{};const tk=today()+':'+S.dzm,T=S.dzT[tk]||(S.dzT[tk]={a:Date.now()});T.b=Date.now();
   if(S.dz[k]>=x.n){buzz(40);if(dzItems().every(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n)){const L=S.log[today()]||[];if(!L.includes(S.dzm)){L.push(S.dzm);S.log[today()]=L;toast('Masya Allah, dzikir '+(S.dzm==='sholat'?'setelah sholat':S.dzm)+' selesai')}}}
-  save();renderDz();
+  save();
+  if(S.dzView!=='list'){const it=dzItems(),allDone=it.every(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n);
+    if(!allDone){const c=Math.min(S.dz[k],x.n),fin=c>=x.n,b=document.querySelector('.dzbar .dzcnt');
+      if(b){b.classList.toggle('fin',fin);b.innerHTML=`<b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span>`}
+      let tot=0,dn=0;it.forEach(i=>{tot+=i.n;dn+=Math.min(S.dz[S.dzm+':'+i.id]||0,i.n)});$('dzBar').style.width=(tot?dn/tot*100:0)+'%';
+      $('dzInfo').textContent=`${it.filter(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n).length} dari ${it.length} bacaan selesai`;
+      const h=document.querySelector('.dzfull .dz-h');if(h&&!h.querySelector('.dzr'))h.insertAdjacentHTML('beforeend',`<button class="dzr" data-dzr="${x.id}" aria-label="Ulangi bacaan ini dari awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ulangi</button>`);return}}
+  renderDz();
 }
 
 /* ---------- Render: doa ---------- */
