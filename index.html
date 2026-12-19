@@ -176,8 +176,8 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 .dz-h b{font-size:16px;letter-spacing:-.2px;flex:1}
 .cnt{flex:none;min-width:56px;text-align:center;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:700;padding:6px 12px;font-size:13px;font-variant-numeric:tabular-nums}
 .dz.done .cnt{background:var(--acc);color:#fff}
-.lat{color:var(--acct);font-size:15px;font-weight:500;margin:4px 0}
-.tr{font-size:15px;margin:8px 0 0;color:light-dark(#3c4541,#c3ccc7)}
+.lat{color:var(--acct);font-size:calc(15px*var(--trz,1));font-weight:500;margin:4px 0}
+.tr{font-size:calc(15px*var(--trz,1));margin:8px 0 0;color:light-dark(#3c4541,#c3ccc7)}
 .fad{font-size:14px;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft)}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .ghost{border:0;background:var(--soft);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;min-height:40px}
@@ -187,9 +187,9 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
   <div class="seg" role="tablist" id="dzSeg">
     <button data-m="pagi" class="on">Pagi</button><button data-m="petang">Petang</button><button data-m="sholat">Setelah sholat</button>
   </div>
-  <div class="row"><span class="small" id="dzInfo"></span><button class="ghost" id="dzReset">Ulang semua</button></div>
+  <div class="row dzrow"><span class="small" id="dzInfo"></span><button class="dzaa" data-dzaa aria-label="Atur ukuran teks">Aa</button><div class="dzv" id="dzView"><button data-dzv="list" aria-label="Tampilan daftar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button data-dzv="swipe" aria-label="Tampilan geser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2.5"/><path d="M2.5 9v6M21.5 9v6"/></svg></button></div><button class="ghost" id="dzReset">Ulang semua</button></div>
   <div class="prog" style="margin-top:8px"><i id="dzBar"></i></div>
-  <p class="small">Ketuk kartu setiap kali selesai membaca. Penghitung berkurang sampai selesai.</p>
+  <p class="small" id="dzHint">Ketuk kartu setiap kali selesai membaca.</p><div class="dzpos" id="dzPos"></div>
   <div id="dzList"></div>
 </section>
 
@@ -552,6 +552,16 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .svc .ic.i3d img{position:relative;width:40px;height:40px;transform:translate(2px,2px);filter:drop-shadow(0 4px 5px rgba(0,0,0,.14));pointer-events:none}
 .svc .ic.i3d .bd{z-index:2}
 button,input,textarea,select{font-family:inherit}
+.dzv{display:flex;gap:2px;background:var(--soft);border-radius:12px;padding:3px;margin-left:auto;margin-right:8px}.dzv button{border:0;background:none;width:34px;height:30px;border-radius:9px;color:var(--mute);display:grid;place-items:center}.dzv button svg{width:18px;height:18px}.dzv button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#dzList.dzsw{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;margin:0 -20px;padding:4px 0 10px;scrollbar-width:none;overscroll-behavior-x:contain}#dzList.dzsw::-webkit-scrollbar{display:none}
+#dzList.dzsw>.donec{flex:none;width:calc(100% - 40px);margin:0 20px 12px;scroll-snap-align:center}
+#dzList.dzsw>.dz{flex:none;width:calc(100% - 40px);margin:0 20px;scroll-snap-align:center;scroll-snap-stop:always;max-height:calc(100dvh - 330px);overflow-y:auto;display:flex;flex-direction:column}
+#dzList.dzsw>.dz.done{opacity:1}
+.dzc{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;position:sticky;bottom:-16px;background:linear-gradient(transparent,var(--card) 30%);padding-bottom:4px}.dzc b{font-size:34px;font-weight:800;line-height:1;color:var(--acct)}.dzc b small{font-size:16px;color:var(--mute);font-weight:700}.dzc span{font-size:12.5px;color:var(--mute)}.dzc.fin b{color:var(--acc)}
+.dzpos{display:flex;align-items:center;justify-content:center;gap:16px;margin:6px 0 8px;font-weight:700;font-size:14px}.dzpos:empty{display:none}.dzpos button{border:0;background:var(--soft);width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:var(--ink)}
+.dzrow{flex-wrap:nowrap;gap:6px}.dzrow #dzInfo{flex:1;min-width:0}.dzrow .dzv{margin:0}.dzrow #dzReset{flex:none;padding:0 12px;min-height:36px;font-size:13px}
+.dzaa{flex:none;border:0;background:var(--soft);border-radius:12px;height:36px;padding:0 10px;font-weight:800;font-size:14px;color:var(--ink)}
+#dzList.dzsw>.dz{height:calc(100dvh - 410px - env(safe-area-inset-bottom));max-height:none;min-height:280px}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1078,10 +1088,13 @@ function renderSvc(){
 /* ---------- Render: dzikir ---------- */
 const pick=(v,m)=>v&&typeof v==="object"?v[m==="sholat"?"pagi":m]:v;
 function dzItems(){return S.dzm==="sholat"?DZS:DZ.filter(x=>!x.w||x.w===S.dzm)}
+let dzST=0;document.addEventListener('scroll',e=>{const L=e.target;if(!L||L.id!=='dzList'||S.dzView==='list')return;clearTimeout(dzST);dzST=setTimeout(()=>{const i=Math.round(L.scrollLeft/L.clientWidth);if(i!==DZI){DZI=i;dzPos()}},80)},true);
 function renderDz(){
   document.querySelectorAll('#dzSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.dzm));
   const items=dzItems(),key=id=>S.dzm+':'+id;
   let tot=0,done=0;
+  const SW=S.dzView!=='list';document.querySelectorAll('#dzView button').forEach(b=>b.classList.toggle('on',b.dataset.dzv===(SW?'swipe':'list')));$('dzList').classList.toggle('dzsw',SW);
+  $('dzHint').textContent=SW?'':'Ketuk kartu setiap kali selesai membaca.';$('dzHint').hidden=SW;
   $('dzList').innerHTML=items.map(x=>{const c=S.dz[key(x.id)]||0;tot+=x.n;done+=Math.min(c,x.n);const fin=c>=x.n;
     return `<div class="card dz ${fin?'done':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(pick(x.t,S.dzm))}, ${c} dari ${x.n}">
     <div class="dz-h"><b>${esc(pick(x.t,S.dzm))}</b>${c?`<button class="dzr" data-dzr="${x.id}" aria-label="Ulangi bacaan ini dari awal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Ulangi</button>`:''}<span class="cnt">${fin?'Selesai':c+' / '+x.n}</span></div>
@@ -1089,16 +1102,21 @@ function renderDz(){
     ${x.lat?`<p class="lat">${esc(pick(x.lat,S.dzm))}</p>`:''}
     <p class="tr">${esc(pick(x.tr,S.dzm))}</p>
     ${x.f?`<div class="fad"><b>Keutamaan:</b> ${esc(x.f)}</div>`:''}
-    <span class="src">${esc(x.src)}</span></div>`}).join('');
+    <span class="src">${esc(x.src)}</span>${SW?`<div class="dzc${fin?' fin':''}"><b>${Math.min(c,x.n)}<small>/${x.n}</small></b><span>${fin?'Selesai · geser untuk lanjut':'Ketuk kartu untuk menghitung'}</span></div>`:''}</div>`}).join('');
   $('dzBar').style.width=(tot?done/tot*100:0)+'%';
   if(tot&&done>=tot)$('dzList').insertAdjacentHTML('afterbegin',`<div class="donec"><div><b>Masya Allah, selesai!</b><small>Dzikir ${S.dzm==='sholat'?'setelah sholat':S.dzm} hari ini lengkap</small></div><button data-dzstory>Bagikan ke Story</button></div>`);
   $('dzInfo').textContent=`${items.filter(x=>(S.dz[key(x.id)]||0)>=x.n).length} dari ${items.length} bacaan selesai`;
+  if(SW){const L=$('dzList');DZI=Math.min(DZI,items.length-1);requestAnimationFrame(()=>{L.scrollLeft=DZI*L.clientWidth});dzPos()}else $('dzPos').innerHTML='';
 }
+let DZI=0;
+function dzPos(){const n=dzItems().length;$('dzPos').innerHTML=`<button data-dzgo="-1" aria-label="Sebelumnya">‹</button><span>${DZI+1} / ${n}</span><button data-dzgo="1" aria-label="Berikutnya">›</button>`}
+function dzGo(i,smooth){const L=$('dzList'),n=dzItems().length;DZI=Math.max(0,Math.min(n-1,i));L.scrollTo({left:DZI*L.clientWidth,behavior:smooth?'smooth':'auto'});dzPos()}
 function tapDz(id){
   const x=dzItems().find(i=>i.id===id);if(!x)return;const k=S.dzm+':'+id;
   const c=(S.dz[k]||0);if(c>=x.n)return;S.dz[k]=c+1;S.dzT=S.dzT||{};const tk=today()+':'+S.dzm,T=S.dzT[tk]||(S.dzT[tk]={a:Date.now()});T.b=Date.now();
   if(S.dz[k]>=x.n){buzz(40);if(dzItems().every(i=>(S.dz[S.dzm+':'+i.id]||0)>=i.n)){const L=S.log[today()]||[];if(!L.includes(S.dzm)){L.push(S.dzm);S.log[today()]=L;toast('Masya Allah, dzikir '+(S.dzm==='sholat'?'setelah sholat':S.dzm)+' selesai')}}}
   save();renderDz();
+  if(S.dzView!=='list'&&S.dz[k]>=x.n){const it=dzItems(),i=it.findIndex(t=>t.id===id);if(i>=0&&i<it.length-1)setTimeout(()=>dzGo(i+1,true),450)}
 }
 
 /* ---------- Render: doa ---------- */
@@ -1225,6 +1243,9 @@ document.addEventListener('click',e=>{
   const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
   const sm=e.target.closest('#dzSeg button');if(sm){S.dzm=sm.dataset.m;save();return renderDz()}
   const dzr=e.target.closest('[data-dzr]');if(dzr){delete S.dz[S.dzm+':'+dzr.dataset.dzr];save();toast('Bacaan diulang dari awal');return renderDz()}
+  if(e.target.closest('[data-dzaa]'))return dDisplay();
+  const dv=e.target.closest('[data-dzv]');if(dv){S.dzView=dv.dataset.dzv;save();DZI=0;return renderDz()}
+  const dg=e.target.closest('[data-dzgo]');if(dg)return dzGo(DZI+ +dg.dataset.dzgo,true);
   const dz=e.target.closest('.dz');if(dz)return tapDz(dz.dataset.id);
 });
 document.addEventListener('keydown',e=>{const dz=e.target.closest?.('.dz');if(dz&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapDz(dz.dataset.id)}});
@@ -1261,7 +1282,7 @@ function streak(){let n=0;const d=new Date();if(!S.log[today()])d.setDate(d.getD
 function renderAva(){document.querySelectorAll('.avaBtn').forEach(b=>b.textContent=initials(S.set.name))}
 function applyPrefs(){
   const r=document.documentElement;if(S.set.theme==='system')delete r.dataset.theme;else r.dataset.theme=S.set.theme;
-  r.style.setProperty('--arz',S.set.arz);document.body.classList.toggle('no-lat',!S.set.lat);document.body.classList.toggle('no-tr',!S.set.tr);
+  r.style.setProperty('--arz',S.set.arz);r.style.setProperty('--trz',S.set.trz||1);document.body.classList.toggle('no-lat',!S.set.lat);document.body.classList.toggle('no-tr',!S.set.tr);
 }
 const PN=["Subuh","Terbit","Dzuhur","Ashar","Maghrib","Isya"];
 const SUBS={jadwal:"Jadwal sholat",adzan:"Adzan & notifikasi",amal:"Pengingat amalan",quran:"Al-Qur'an",tampilan:"Tampilan"};
@@ -1658,9 +1679,10 @@ function dNav(v){S.dv=v;save();renderDoaView();scrollTo(0,0)}
 function dStory(d){openStory({kind:'Doa',title:d.t,ar:d.ar.replace(/<br>/g,' ').replace(/\s*\(([٠-٩]+)×\)/g,''),tr:d.tr,src:d.src.split(';')[0].trim(),font:'naskh',stats:[['Kategori',DCAT[d.k][1].split(' ')[0].replace('Dzikir','Dzikir')],['Bacaan',d.n>1?d.n+'×':'1×']]})}
 function dDisplay(){
   const b=()=>`<div class="psec">Ukuran teks Arab · <span id="arzV3">${Math.round(S.set.arz*100)}%</span></div><div style="padding:0 10px"><input type="range" id="arz3" min="0.8" max="1.6" step="0.05" value="${S.set.arz}" style="width:100%;accent-color:var(--acc);height:30px" aria-label="Ukuran teks Arab"><div class="ar" style="text-align:center">بِسْمِ اللَّهِ</div></div>
+   <div class="psec">Ukuran latin & terjemahan · <span id="trzV3">${Math.round((S.set.trz||1)*100)}%</span></div><div style="padding:0 10px"><input type="range" id="trz3" min="0.85" max="1.4" step="0.05" value="${S.set.trz||1}" style="width:100%;accent-color:var(--acc);height:30px" aria-label="Ukuran latin dan terjemahan"><p class="tr" style="text-align:center;margin:2px 0 8px">Dengan nama Allah</p></div>
    <div class="it" style="padding:10px">${sic('text','#15aabf')}<span class="tx">Tampilkan latin</span><label class="sw"><input type="checkbox" data-tog="lat" ${S.set.lat?'checked':''} aria-label="Tampilkan latin"><i></i></label></div>
    <div class="it" style="padding:10px">${sic('globe','#20c997')}<span class="tx">Tampilkan terjemahan</span><label class="sw"><input type="checkbox" data-tog="tr" ${S.set.tr?'checked':''} aria-label="Tampilkan terjemahan"><i></i></label></div>`;
-  openSheet({title:'Tampilan bacaan',html:b(),mount:r=>{r.oninput=e=>{if(e.target.id==='arz3'){S.set.arz=+e.target.value;$('arzV3').textContent=Math.round(S.set.arz*100)+'%';applyPrefs();save()}}}});
+  openSheet({title:'Tampilan bacaan',html:b(),mount:r=>{r.oninput=e=>{if(e.target.id==='arz3'){S.set.arz=+e.target.value;$('arzV3').textContent=Math.round(S.set.arz*100)+'%';applyPrefs();save()}if(e.target.id==='trz3'){S.set.trz=+e.target.value;$('trzV3').textContent=Math.round(S.set.trz*100)+'%';applyPrefs();save()}}}});
 }
 document.addEventListener('input',e=>{if(e.target.id==='doaQ')renderDoaSearch()});
 document.addEventListener('click',e=>{
