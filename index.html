@@ -1134,7 +1134,7 @@ function renderDz(){
   const items=dzItems(),key=id=>S.dzm+':'+id;
   let tot=0,done=0;
   const SW=S.dzView!=='list';document.querySelectorAll('#dzView button').forEach(b=>b.classList.toggle('on',b.dataset.dzv===(SW?'swipe':'list')));$('dzList').classList.toggle('dzsw',SW);
-  $('dzHint').textContent=SW?'':'Ketuk kartu setiap kali selesai membaca.';$('dzHint').hidden=SW;
+  $('dzHint').textContent=SW?'':'Ketuk kartu setiap kali selesai membaca.';$('dzHint').hidden=SW;$('dzInfo').style.visibility=SW?'hidden':'';
   items.forEach(x=>{const c=S.dz[key(x.id)]||0;tot+=x.n;done+=Math.min(c,x.n)});if(SW)DZI=Math.max(0,Math.min(DZI,items.length-1));
   $('dzList').innerHTML=(SW?[items[DZI]]:items).map(x=>{const c=S.dz[key(x.id)]||0;const fin=c>=x.n;
     return `<div class="${SW?'dzfull':'card'} dz ${fin&&!SW?'done':''}" data-id="${x.id}" role="button" tabindex="0" aria-label="${esc(pick(x.h||x.t,S.dzm))}, ${c} dari ${x.n}">
