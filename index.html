@@ -2624,8 +2624,8 @@ function lvPlayer(){const c=lvCur(),box=$('lvP');if(!box)return;const f=box.quer
   $('lvNow').innerHTML=`<span><b>${esc(c.t)}</b><small>${esc(c.sub)}</small></span><a href="https://www.youtube.com/watch?v=${c.v}" target="_blank" rel="noopener">Buka di YouTube</a>`}
 function lvWhen(ms){const d=new Date(ms);return d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})}
 function lvList(){const el=$('lvList');if(!el)return;const ready=LV.at>0;
-  const rows=KAJ.map(([n,id,h])=>{const c=LV.m[id]||{};const st=c.live?'Sedang live · '+(c.title||''):c.upcoming&&c.start?'Terjadwal '+lvWhen(c.start)+(c.title?' · '+c.title:''):ready?'Tidak sedang live':'Memeriksa status…';
-    return {live:!!c.live,up:!!c.upcoming,h:`<div class="lvk${c.live?' on':''}"><span class="av">${ini(n)}</span><span class="tx"><b>${esc(n)}</b><small>${esc(st)}</small></span>${c.live?`<button class="go" data-lvk="${id}">Tonton</button>`:`<button class="go" data-lvc="${id}">Kajian</button>`}</div>`}});
+  const rows=KAJ.map(([n,id,h])=>{const c=LV.m[id]||{};const up=c.upcoming&&c.start&&c.start>Date.now()-36e5;const st=c.live?'Sedang live · '+(c.title||''):up?'Terjadwal '+lvWhen(c.start)+(c.title?' · '+c.title:''):ready?'Tidak sedang live':'Memeriksa status…';
+    return {live:!!c.live,up:!!up,h:`<div class="lvk${c.live?' on':''}"><span class="av">${ini(n)}</span><span class="tx"><b>${esc(n)}</b><small>${esc(st)}</small></span>${c.live?`<button class="go" data-lvk="${id}">Tonton</button>`:`<button class="go" data-lvc="${id}">Kajian</button>`}</div>`}});
   rows.sort((a,b)=>(b.live-a.live)||(b.up-a.up));el.innerHTML=rows.map(r=>r.h).join('')}
 function renderLive(){const sel=S.lvSel||'makkah';
   $('lvView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Live</h2></div>
