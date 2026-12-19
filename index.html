@@ -135,6 +135,7 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 .adzo .atx{flex:1;min-width:0;font-weight:700;font-size:15px}.adzo .atx small{display:block;font-weight:500;font-size:12.5px;color:var(--mute);margin-top:2px}
 .adzo .pl{flex:none}.adzo .ack{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
 .adzo.sel .ack{background:var(--acc)}
+.adzsnd{width:100%;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;margin-top:8px}.adzsnd .adzm{flex:none}
 .adznote{font-size:12.5px;color:var(--mute);margin:2px 6px 10px;line-height:1.45}
 .lvvl{display:flex;flex-direction:column;gap:4px;padding:0 6px}
 .lvv{display:flex;gap:12px;align-items:flex-start;border:0;background:none;text-align:left;padding:8px 4px;border-radius:14px;color:var(--ink);font:inherit;cursor:pointer}.lvv:active{background:var(--soft)}
@@ -516,7 +517,7 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .adzst{display:flex;align-items:center;gap:10px;background:#fff4e6;color:#7a4a00;border-radius:14px;padding:9px 9px 9px 12px;font-size:13.5px;font-weight:600;margin:0 0 12px}
 .adzst span{flex:1;line-height:1.35}.adzst button{flex:none;border:0;border-radius:999px;background:#7a4a00;color:#fff;font-weight:800;font-size:13px;padding:8px 14px;min-height:36px}
 .adzst.ok{background:#e6fcf2;color:#0b7f55}.adzst.ok i{width:9px;height:9px;border-radius:50%;background:#12b886;box-shadow:0 0 0 4px rgba(18,184,134,.18);flex:none;margin:0 4px}
-.adzall{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.adzall{display:flex;align-items:center;gap:12px;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:14px 16px;margin-bottom:12px}.adzsnd.adzall{margin-top:0}
 .adzall .tx,.adzr .tx{flex:1;display:flex;flex-direction:column;text-align:left}.adzall b{font-size:16px}.adzall small,.adzr small{color:var(--mute);font-size:12.5px;line-height:1.35}
 .adzl{background:var(--card);box-shadow:var(--sh);border-radius:18px;overflow:hidden}
 .adzr{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-bottom:1px solid var(--line)}.adzr:last-child{border-bottom:0}
@@ -1493,7 +1494,7 @@ function openSet(id,el){
   if(id==='method')return openSheet({title:'Metode perhitungan',value:st.method,items:Object.entries(METHODS).map(([v,m])=>({v,label:m.n,sub:m.d})),onPick:v=>{st.method=v;upd()}});
   if(id==='asr')return openSheet({title:'Waktu Ashar',value:st.asr,items:[{v:1,label:'Jumhur ulama',sub:'Bayangan sama panjang dengan benda (Syafi\'i, Maliki, Hanbali)'},{v:2,label:'Hanafi',sub:'Bayangan dua kali panjang benda'}],onPick:v=>{st.asr=v;upd()}});
   if(id==='hj')return openSheet({title:'Koreksi tanggal Hijriah',value:st.hj,items:[-2,-1,0,1,2].map(v=>({v,label:v?(v>0?'+':'')+v+' hari':'Tanpa koreksi',sub:v===0?'Kalender Umm Al-Qura':''})),onPick:v=>{st.hj=v;skyNow='';upd()}});
-  if(id==='allsound')return openSheet({title:'Samakan suara semua waktu',plain:true,value:null,items:ADZAN.concat(ALERT).map(([v,l,s])=>({v,label:l,sub:s})),onPick:v=>{PN.forEach(p=>{if(p!=='Terbit')st.notif[p]=v});upd();toast('Semua waktu: '+modeName(v))}});
+  if(id==='allsound')return openAllSound();
   if(id==='theme')return openSheet({title:'Tema',value:st.theme,items:THEMES.map(([v,l])=>({v,label:l})),onPick:v=>{st.theme=v;applyPrefs();upd()}});
   if(id==='skydemo')return openSheet({title:'Pratinjau langit beranda',value:S.skyDemo||'',items:[{v:'',label:'Otomatis',sub:'Mengikuti waktu sholat saat ini'}].concat(Object.entries(SKY).map(([v,c])=>({v,label:c.n}))),onPick:v=>{S.skyDemo=v||null;skyNow='';save();renderHome();renderProfile();if(v)toast('Lihat hasilnya di Beranda')}});
   if(id==='qmode')return openSheet({title:'Mode baca Al-Qur\'an',value:S.qMode,items:[{v:'tr',label:'Terjemahan',sub:'Ayat per ayat dengan terjemahan'},{v:'mushaf',label:'Mushaf',sub:'Teks Arab bersambung seperti mushaf'}],onPick:v=>{S.qMode=v;save();renderProfile()}});
@@ -2435,9 +2436,27 @@ function adzRows(focus,noBar){
     return `<div class="adzr${p===focus?' foc':''}${on?'':' off'}"><button class="adzi" data-pdet="${p}"><span class="pic" data-p="${p}">${pic(p)}</span><span class="tx"><b>${p} <em>${hm(t[p])}</em></b><small>${esc(sub)}</small></span>${on?'<span class="adzm">Atur</span>':''}</button>${sw(p,on,'Notifikasi '+p)}</div>`};
   return `${noBar?'':adzPushBar()}
    <div class="adzall"><span class="tx"><b>Semua waktu sholat</b><small>${all?'Kelima waktu aktif':any?FARD.filter(adzOn).length+' dari 5 waktu aktif':'Semua nonaktif'}</small></span>${sw('all',any,'Semua waktu sholat')}</div>
+   <button class="adzall adzsnd" data-allsnd><span class="tx"><b>Suara & pengingat semua waktu</b><small>${esc(allSndSub())}</small></span><span class="adzm">Atur</span></button>
    <div class="adzl">${FARD.slice(0,1).map(row).join('')}${row('Terbit')}${FARD.slice(1).map(row).join('')}</div>
    <p class="small" style="margin:10px 4px 0">Ketuk nama waktu untuk memilih suara adzan dan pengingat sebelum waktu.</p>`;
 }
+function allSndSub(){const st=S.set,ms=[...new Set(FARD.map(p=>st.notif[p]))],ps=[...new Set(FARD.map(p=>+st.preP[p]||0))];
+  return (ms.length===1?modeName(ms[0]):'Berbeda tiap waktu')+' · '+(ps.length===1?(ps[0]?'ingatkan '+ps[0]+' mnt sebelumnya':'tanpa pengingat'):'pengingat berbeda')}
+function openAllSound(back){
+  const st=S.set,cur=()=>{const ms=[...new Set(FARD.map(p=>st.notif[p]))];return ms.length===1?ms[0]:null},pre=()=>{const ps=[...new Set(FARD.map(p=>+st.preP[p]||0))];return ps.length===1?ps[0]:null};
+  const opt=([v,l,sub,fl],ad)=>{const on=cur()===v;return `<button class="adzo${on?' sel':''}" data-am="${v}"><span class="afl">${ad?fl:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${AIC[v]||''}</svg>`}</span><span class="atx">${esc(l)}${sub?`<small>${esc(sub)}</small>`:''}</span>${ad||v==='lbeep'?`<span class="pl" data-play="${v}" role="button" aria-label="Putar contoh ${esc(l)}">${PLAY}</span>`:''}<span class="ack">${on?CK:''}</span></button>`};
+  const build=()=>`<p class="adznote" style="margin-top:0">Berlaku untuk Subuh, Dzuhur, Ashar, Maghrib, dan Isya sekaligus. Setelah itu tiap waktu tetap bisa diatur sendiri.</p>
+    <div class="psec">Peringatan</div>${ALERT.map(a=>opt(a,0)).join('')}
+    <div class="psec">Adzan</div>${ADZAN.map(a=>opt(a,1)).join('')}
+    <div class="psec">Ingatkan sebelum waktu</div><div class="chips2">${PREV.map(v=>`<button data-apre="${v}" class="${pre()===v?'on':''}">${v?v+' menit':'Tidak'}</button>`).join('')}</div>
+    <div style="padding:4px 8px 8px"><button class="btn" id="asOk">Selesai</button></div>`;
+  openSheet({title:'Semua waktu sholat',html:build(),mount:r=>r.onclick=e=>{
+    const pl=e.target.closest('[data-play]');if(pl){e.stopPropagation();return adzPlay(pl.dataset.play,pl)}
+    const m=e.target.closest('[data-am]');if(m){FARD.forEach(p=>st.notif[p]=m.dataset.am);if(isAdzan(m.dataset.am))st.sound=m.dataset.am;r.innerHTML=build();upd();return}
+    const pr=e.target.closest('[data-apre]');if(pr){FARD.forEach(p=>st.preP[p]=+pr.dataset.apre);r.innerHTML=build();upd();return}
+    if(e.target.id==='asOk'){adzStop();closeSheet();toast('Semua waktu: '+allSndSub());if(back)setTimeout(()=>openAdzan(),360)}}});
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-allsnd]')){const inSheet=!!e.target.closest('#adzBox');if(inSheet)closeSheet();setTimeout(()=>openAllSound(inSheet),inSheet?360:0)}});
 function openAdzan(focus){openSheet({title:'Notifikasi adzan',html:`<div id="adzBox" style="padding:0 8px 6px">${adzRows(focus)}</div>`})}
 function adzRefresh(){const b=$('adzBox');if(b)b.innerHTML=adzRows();upd()}
 document.addEventListener('change',e=>{const c=e.target.closest('[data-ptog]');if(!c)return;const k=c.dataset.ptog;
