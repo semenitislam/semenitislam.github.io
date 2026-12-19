@@ -38,20 +38,7 @@ async function check(id: string, dbg = false) {
       const up = /"isUpcoming":true/.test(vd);
       const title = JSON.parse('"' + ((vd.match(/"title":"((?:[^"\\]|\\.)*)"/) || [])[1] || "") + '"');
       const st = (t.match(/"scheduledStartTime":"(\d+)"/) || [])[1];
-      v = { id, live, upcoming: up && !live, video: vid, title, start: st ? +st * 1000 : null };
-    } else {
-      // Kadang YouTube mengembalikan halaman channel: cari tile video yang sedang live
-      const k = t.indexOf('"isLive":true');
-      if (k > 0) {
-        const head = t.slice(Math.max(0, k - 20000), k);
-        const ids = [...head.matchAll(/"videoId":"([\w-]{11})"/g)];
-        const tts = [...head.matchAll(/"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g)];
-        if (ids.length) {
-          let title = "";
-          try { title = tts.length ? JSON.parse('"' + tts[tts.length - 1][1] + '"') : ""; } catch (_) { /* */ }
-          v = { id, live: true, upcoming: false, video: ids[ids.length - 1][1], title, start: null };
-        }
-      }
+      v = { id, vd: true, live, upcoming: up && !live, video: vid, title, start: st ? +st * 1000 : null };
     }
   } catch (_) { /* biarkan offline */ }
   cache.set(id, { t: Date.now(), v });

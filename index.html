@@ -2574,8 +2574,8 @@ const HRM=[
 const KAJ=[['Rodja TV','UCP-tWGFUAmVWFz4XyHDz07A','@rodjatv'],['Yufid TV','UCX-4mrOc5r691SzDhHtkOgw','@yufid'],['Ahsan TV','UC6c15GN6fw8ASTBKjODgtcw','@ahsantvindonesia'],['Ustadz Firanda Andirja','UCm44PmruoSbuNbZn7jFeXUw','@firandaandirjaofficial'],['Ustadz Syafiq Riza Basalamah','UC3_QdDQnRVRDJzq56JTO_Zw','@SyafiqRizaBasalamahOfficial'],['HSI Abdullah Roy','UCpxXfrttfXNsUXCDvc3MQkQ','@HSIAbdullahRoy']];
 const LV={at:0,m:{},busy:null};
 function lvFetch(){if(Date.now()-LV.at<120000)return Promise.resolve();if(LV.busy)return LV.busy;
-  LV.busy=fetch(LVF).then(r=>r.json()).then(j=>{LV.at=Date.now();(j.ch||[]).forEach(c=>LV.m[c.id]=c)}).catch(()=>{}).finally(()=>LV.busy=null);return LV.busy}
-const lvVid=h=>(LV.m[h.id]&&LV.m[h.id].live&&LV.m[h.id].video)||h.v;
+  LV.busy=fetch(LVF).then(r=>r.json()).then(j=>{LV.at=Date.now();(j.ch||[]).forEach(c=>{if(c.video&&!c.vd)c.live=c.upcoming=false;LV.m[c.id]=c})}).catch(()=>{}).finally(()=>LV.busy=null);return LV.busy}
+const lvVid=h=>{const c=LV.m[h.id];return c&&c.vd&&c.live&&c.video||h.v};
 const ini=n=>n.replace(/^Ustadz /,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 function lvCards(sel){return HRM.map(h=>`<button class="lvh${sel===h.k?' on':''}" data-lv="${h.k}" style="background:${h.g}"><span class="lvb">LIVE</span><svg class="bgm" viewBox="0 0 64 44">${h.ic}</svg><b>${h.n}</b><small>${h.s}</small></button>`).join('')}
 function renderLiveHome(){const el=$('lvHome');if(el)el.innerHTML=lvCards('')}
