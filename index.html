@@ -1107,9 +1107,10 @@ function renderQ(){
 
 /* ---------- Nav ---------- */
 const ICONS={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',tasbih:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M12 18v4"/>',kiblat:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
-const TABS=[["beranda","Beranda"],["quran","Al-Qur'an"],["donasi","Donasi"],["doa","Doa"],["profil","Profil"]];
+const TABS=[["beranda","Beranda"],["quran","Al-Qur'an"],["donasi","Donasi"],["sholat","Sholat"],["doa","Doa"]];
 const VIEWS=["beranda","quran","dzikir","doa","tasbih","kiblat","profil","tips","donasi","auth","haji","sholat"];
 const FILLED={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z" fill="currentColor"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M8.5 8.5h7" stroke="light-dark(#fff,#181c1a)" stroke-width="2"/>',tasbih:'<g fill="currentColor" stroke="none"><circle cx="12" cy="4.6" r="2.6"/><circle cx="5.6" cy="8.8" r="2.6"/><circle cx="18.4" cy="8.8" r="2.6"/><circle cx="7" cy="16" r="2.6"/><circle cx="17" cy="16" r="2.6"/><rect x="10.6" y="17.5" width="2.8" height="5" rx="1.2"/></g>',quran:'<path d="M12 6.5C9.5 4.8 6.5 4.3 3 5v14c3.5-.7 6.5-.2 9 1.5z" fill="currentColor"/><path d="M12 6.5c2.5-1.7 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.2-9 1.5z" fill="currentColor" opacity=".75"/>',
+sholat:'<path d="M12 2.5c.9 1.6 3 2.6 3 4.8V9H9V7.3c0-2.2 2.1-3.2 3-4.8z" fill="currentColor"/><path d="M5.5 21V12.5a2.2 2.2 0 0 1 4.4 0V21zM14.1 21v-8.5a2.2 2.2 0 0 1 4.4 0V21z" fill="currentColor"/><path d="M8 10.5h8V21H8z" fill="currentColor"/><path d="M3 21h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 donasi:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor"/>',
 profil:'<circle cx="12" cy="7.5" r="4.5" fill="currentColor"/><path d="M3.5 21a8.5 8 0 0 1 17 0z" fill="currentColor"/>',
 kiblat:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="light-dark(#fff,#181c1a)" stroke="light-dark(#fff,#181c1a)"/>'};
@@ -1119,7 +1120,7 @@ function go(t){
   if(!VIEWS.includes(t))t="beranda";S.tab=t;save();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=t==='beranda';document.body.classList.toggle('home',t==='beranda');setTheme();
-  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji'||t==='sholat')?'beranda':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
+  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji')?'beranda':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
   document.body.classList.toggle('authon',t==='auth');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
@@ -2306,7 +2307,7 @@ function renderSholat(){
     return `<div class="shr${ok?' done':''}"><span class="pic" data-p="${p}">${pic(p)}</span><button class="shn" data-pdet="${p}"><b>${p}</b><small>${hm(m)}${on?' · '+esc(modeName(S.set.notif[p])):' · notifikasi mati'}</small>${RAWATIB[p]?`<em class="rwc">Rawatib: ${RAWATIB[p]}</em>`:''}</button>
       <button class="shb${on?' on':''}" data-shbell="${p}" aria-label="${on?'Matikan':'Nyalakan'} notifikasi ${p}">${bell(on?S.set.notif[p]:'off')}</button>
       <button class="shc${ok?' on':''}" data-shck="${p}" ${can?'':'disabled'} aria-label="Tandai sholat ${p}">${ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':(can?'':'<small>'+(isFuture?'':'nanti')+'</small>')}</button></div>`}).join('');
-  $('sView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Sholat</h2></div>
+  $('sView').innerHTML=`<h2 style="margin:18px 0 6px">Sholat</h2>
    <div class="shw">
     <div class="shwh"><button data-shwk="-1" aria-label="Minggu sebelumnya">‹</button><span>${week[0].toLocaleDateString('id-ID',{day:'numeric',month:'short'})} – ${week[6].toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}</span><button data-shwk="1" aria-label="Minggu berikutnya">›</button></div>
     <div class="shdays">${week.map(d=>{const k=dKey(d),s=k===sk,fu=d>now&&k!==tk;return `<button class="shd${s?' sel':''}${k===tk?' today':''}" data-shday="${k}" ${fu?'disabled':''}><small>${HARI[d.getDay()]}</small><span class="rg">${ring(fu?0:shCount(k),40,s)}<b>${d.getDate()}</b></span></button>`}).join('')}</div>
