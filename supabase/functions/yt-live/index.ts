@@ -45,9 +45,37 @@ async function check(id: string, dbg = false) {
   return v;
 }
 
+const FTTL = 900_000;
+const fcache = new Map<string, { t: number; v: unknown }>();
+const unx = (x: string) => x.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+// Video terbaru sebuah channel lewat RSS resmi YouTube
+async function feed(id: string) {
+  const c = fcache.get(id);
+  if (c && Date.now() - c.t < FTTL) return c.v;
+  let v: unknown[] = [];
+  try {
+    const t = await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`)).text();
+    v = [...t.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map((m) => {
+      const e = m[1];
+      return {
+        video: (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1],
+        title: unx((e.match(/<title>([^<]*)<\/title>/) || [])[1] || ""),
+        at: (e.match(/<published>([^<]*)<\/published>/) || [])[1],
+      };
+    }).filter((x) => x.video);
+  } catch (_) { /* */ }
+  if (v.length) fcache.set(id, { t: Date.now(), v });
+  return v;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const u = new URL(req.url);
+  const f = u.searchParams.get("feed");
+  if (f) {
+    if (!ALLOW.has(f)) return new Response('{"videos":[]}', { headers: CORS });
+    return new Response(JSON.stringify({ id: f, videos: await feed(f) }), { headers: { ...CORS, "Cache-Control": "public, max-age=600" } });
+  }
   const ids = (u.searchParams.get("ids") || [...ALLOW].join(",")).split(",").filter((x) => ALLOW.has(x)).slice(0, 12);
   const dbg = u.searchParams.has("debug");
   const out = await Promise.all(ids.map((i) => check(i, dbg)));
