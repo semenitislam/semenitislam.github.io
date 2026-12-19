@@ -2349,6 +2349,17 @@ function mjDist(a,b,c,d){const R=6371000,x=rad(c-a),y=rad(d-b),h=Math.sin(x/2)**
 const mjFmt=m=>m<1000?Math.round(m/10)*10+' m':(m/1000).toFixed(1).replace('.',',')+' km';
 async function mjFetch(lat,lng,r){
   const ck='mj:'+lat.toFixed(3)+','+lng.toFixed(3)+','+r;try{const c=JSON.parse(sessionStorage.getItem(ck)||'null');if(c)return c}catch(e){}
+  try{const dLat=r/111320,dLng=r/(111320*Math.cos(rad(lat))),bb=[lng-dLng,lat-dLat,lng+dLng,lat+dLat].map(v=>v.toFixed(5)).join(',');
+    const seen=new Map();
+    for(const w of ['masjid','musholla','mushola','surau']){
+      const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+      const res=await fetch(`https://photon.komoot.io/api/?q=${w}&osm_tag=amenity:place_of_worship&bbox=${bb}&limit=50&lat=${lat}&lon=${lng}`,{signal:ac.signal});clearTimeout(to);if(!res.ok)continue;
+      const j=await res.json();for(const f of j.features||[]){const P=f.properties||{},[lo,la]=f.geometry.coordinates,id=(P.osm_type||'')+P.osm_id;if(seen.has(id))continue;
+        const nm=P.name||'',kind=/mushol|musal|langgar|surau/i.test(nm)?'Musholla':'Masjid',d=mjDist(lat,lng,la,lo);if(d>r*1.05)continue;
+        seen.set(id,{id,lat:la,lng:lo,name:nm||kind+' tanpa nama',kind,addr:[P.street,P.housenumber].filter(Boolean).join(' '),d})}
+      if(w==='masjid'&&seen.size>=45)break}
+    if(seen.size){const L=[...seen.values()].sort((a,b)=>a.d-b.d);try{sessionStorage.setItem(ck,JSON.stringify(L))}catch(e){}return L}
+  }catch(e){}
   const q=`[out:json][timeout:20];(nwr["amenity"="place_of_worship"]["religion"="muslim"](around:${r},${lat},${lng}););out center 80;`;
   const urls=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
   for(const u of urls){
