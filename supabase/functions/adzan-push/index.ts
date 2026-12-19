@@ -6,7 +6,7 @@ import webpush from "npm:web-push@3.6.7";
 
 const SB_URL = Deno.env.get("SUPABASE_URL") || "https://hjgzmczjjpmfpfxfmjfw.supabase.co";
 // Kunci publik (publishable), aman di kode; dipakai untuk memanggil fungsi RPC.
-const SB_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "sb_publishable_TVlzRfQhXUPs_RmBsfvXkg_YNutBV_G";
+const SB_KEY = "sb_publishable_TVlzRfQhXUPs_RmBsfvXkg_YNutBV_G";
 const SUBJECT = "mailto:semenitislamofficial@gmail.com";
 
 async function rpc(fn: string, args: Record<string, unknown>) {
