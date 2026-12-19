@@ -52,7 +52,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .logo{width:32px;height:32px;flex:none;border-radius:9px;display:block}
 .brand span{color:var(--acc)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(16px + env(safe-area-inset-top)) 20px 0}
-.sbar{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:30;background:#0e9f6e;pointer-events:none}body.home .sbar,body.authon .sbar{display:none}
+.sbar{display:none;position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);z-index:30;background:var(--bg);pointer-events:none}@media (display-mode:standalone){.sbar{display:block;background:linear-gradient(rgba(15,22,19,.55),rgba(15,22,19,.35))}}body.home .sbar{display:none!important}
 .bar[hidden],.band[hidden]{display:none}
 .band{background:#0b1438;color:#fff;padding:calc(16px + env(safe-area-inset-top)) 20px 64px;position:relative;overflow:hidden;transition:background .6s}
 .sky{position:absolute;inset:0;z-index:0;pointer-events:none}.sky svg{width:100%;height:100%;display:block}
@@ -463,6 +463,9 @@ body.qpon .app{padding-bottom:180px}
 .igfol img{width:44px;height:44px;border-radius:50%;flex:none}.igfol b{display:block;font-size:15px}.igfol small{display:block;font-size:12.5px;color:var(--mute)}
 .igfol em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;background:var(--acc);color:#fff;border-radius:999px;padding:8px 16px}
 .vwrap{margin:0 8px;border-radius:18px;overflow:hidden;background:#000;height:min(62vh,620px)}.vwrap iframe{width:100%;height:100%;border:0;display:block;background:#fff}
+.pushc{background:var(--card);box-shadow:var(--sh);border-radius:20px;padding:16px;margin:14px 0 0}.pushc b{font-size:15.5px;display:block}.pushc p{margin:4px 0 12px;color:var(--mute);font-size:13.5px;line-height:1.5}
+.pushc.on b:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#12b886;margin-right:8px;vertical-align:1px;box-shadow:0 0 0 4px rgba(18,184,134,.18)}
+.pushb{display:flex;gap:10px}.pushb .btn{flex:1.3}.pushb .ghost{flex:1;min-height:50px}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -644,7 +647,7 @@ nav button.on svg{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
 <div class="toast" id="toast" role="status"></div>
 </div>
 
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script src="vendor/supabase.min.js"></script>
 <script>
 {
@@ -864,7 +867,7 @@ for(const k in S.set.notif)if(S.set.notif[k]==="adzan")S.set.notif[k]=S.set.soun
 S.qBm=S.qBm||[];S.qTab=S.qTab||"surat";S.qMode=S.qMode||"tr";S.psub=null;S.dzT=S.dzT||{};
 S.log=S.log||{};S.tb.all=S.tb.all||0;if(S.tb.day!==today()){S.tb.total=0;S.tb.day=today()}
 if(S.dzDay!==today()){S.dz={};S.dzDay=today()}
-const save=()=>{store.set('state',S);if(typeof queueSync==='function')queueSync()};
+const save=()=>{store.set('state',S);if(typeof queueSync==='function')queueSync();try{if(typeof pushMaybe==='function')pushMaybe()}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- Prayer times (Kemenag) ---------- */
@@ -1172,9 +1175,10 @@ function renderProfile(){
     if(sub==='adzan'){
       const tm=Object.fromEntries(prayer(cityNow(),...CITIES[S.city].slice(1)));
       h+=`<p class="small" style="margin:6px 4px 14px">Pilih suara adzan dan pengingat untuk setiap waktu. Bisa juga diatur langsung dengan mengetuk waktu sholat di Beranda.</p>
+      ${pushCard()}<div style="height:14px"></div>
       <div class="grp">${PN.map(p=>`<button class="it" data-prayer="${p}"><span class="ic" style="background:${st.notif[p]==='off'?'#adb5bd':isAdzan(st.notif[p])?'#0e9f6e':'#fd7e14'}">${bell(st.notif[p])}</span><span class="tx">${p} <span style="color:var(--mute);font-weight:500">${hm(tm[p])}</span><small>${st.preP[p]?'Pengingat '+st.preP[p]+' menit sebelumnya':'Tanpa pengingat awal'}</small></span><span class="vl">${modeName(st.notif[p])}</span>${CHEV}</button>`).join('')}</div>
       <div class="gh">Atur semua sekaligus</div><div class="grp">${row('allsound','bell','#e64980','Samakan suara semua waktu','','Kecuali Terbit')}</div>
-      <div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24">${BELL.beep}</svg><span>Suara adzan berbunyi di aplikasi Android dan iPhone. Di prototipe web ini pengaturan sudah tersimpan, tapi belum bisa memutar suara.</span></div>`;
+      <div class="note" style="margin-top:14px"><svg viewBox="0 0 24 24">${BELL.beep}</svg><span>Notifikasi di web app memakai bunyi notifikasi bawaan HP. Suara adzan Makkah, Madinah, dan lainnya akan berbunyi penuh di aplikasi App Store dan Play Store.</span></div>`;
     }
     if(sub==='jadwal'){const adjN=Object.values(st.adj).filter(Boolean).length;
       h+=`<div class="grp" style="margin-top:14px">
@@ -2047,7 +2051,70 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-install]'))return openInstall();
   if(e.target.closest('[data-instx]')){S.instHide=1;save();renderInstallCard();toast('Tutorial tetap ada di Profil › Pasang di HP')}
 });
-renderInstallCard();
+/* ===== Notifikasi waktu sholat (Web Push via Supabase) ===== */
+const VAPID=CFG.vapidPublicKey||'';
+const pushSupported=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!VAPID&&!!SB;
+const pushPerm=()=>('Notification' in window)?Notification.permission:'unsupported';
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+function pushItems(extra){
+  const st=S.set,[city,lat,lng,tz]=CITIES[S.city],out=[],now=Date.now(),base0=cityNow();
+  const add=(ms,title,body,tag,url,silent)=>{if(ms>now+5000)out.push({at:new Date(ms).toISOString(),title,body,tag,url:url||'./#beranda',silent:!!silent})};
+  for(let i=0;i<7;i++){
+    const d=new Date(base0.getFullYear(),base0.getMonth(),base0.getDate()+i,12);
+    const day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-tz*3600000,at=m=>day+m*60000;
+    for(const [p,m] of prayer(d,lat,lng,tz)){
+      const mode=st.notif[p];if(!mode||mode==='off')continue;const sil=mode==='vib';
+      if(p==='Terbit')add(at(m),'Matahari terbit · '+hm(m),'Waktu Subuh telah berakhir di '+city+'.','Terbit','./#beranda',sil);
+      else add(at(m),'Waktu '+p+' · '+hm(m),'Telah masuk waktu sholat '+p+' untuk '+city+' dan sekitarnya. Mari tunaikan sholat.',p,'./#beranda',sil);
+      const pre=+st.preP[p]||0;if(pre>0&&p!=='Terbit')add(at(m-pre),pre+' menit lagi '+p,p+' pukul '+hm(m)+'. Bersiap dan ambil wudhu.','pre-'+p,'./#beranda',true);
+    }
+    const R=st.rem||{},tm=t=>{const [h,mm]=(t||'0:0').split(':').map(Number);return at(h*60+mm)};
+    if(R.pagi&&R.pagi.on)add(tm(R.pagi.t),'Dzikir pagi','Luangkan semenit untuk dzikir pagi sesuai Hisnul Muslim.','dz-pagi','./#dzikir');
+    if(R.petang&&R.petang.on)add(tm(R.petang.t),'Dzikir petang','Sudah dzikir petang hari ini? Cukup beberapa menit.','dz-petang','./#dzikir');
+    if(R.tidur&&R.tidur.on)add(tm(R.tidur.t),'Sebelum tidur','Baca ayat kursi, tiga qul, dan doa sebelum tidur.','tidur','./#doa');
+    const wd=d.getDay();
+    if(R.kahfi&&R.kahfi.on&&wd===5)add(at(6*60+30),'Hari Jumat','Jangan lupa membaca surat Al-Kahfi dan memperbanyak shalawat.','kahfi','./#quran');
+    if(R.senkam&&R.senkam.on&&(wd===0||wd===3))add(at(20*60),'Besok '+(wd===0?'Senin':'Kamis'),'Yuk niatkan puasa sunnah '+(wd===0?'Senin':'Kamis')+' dan siapkan sahur.','puasa','./#beranda');
+  }
+  out.sort((a,b)=>a.at<b.at?-1:1);const L=out.slice(0,110);if(extra)L.unshift(extra);return L;
+}
+async function pushGetSub(ask){
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+  if(!sub&&ask){const p=await Notification.requestPermission();if(p!=='granted')return null;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)})}
+  return sub;
+}
+async function pushSync(ask,extra){
+  if(!pushSupported())return false;
+  const sub=await pushGetSub(ask);if(!sub)return false;
+  const j=sub.toJSON();j.ua=navigator.userAgent.slice(0,200);
+  const {error}=await SB.rpc('push_sync',{sub:j,items:pushItems(extra),city:CITIES[S.city][0]});
+  if(error){console.warn('push_sync',error);if(ask)toast('Gagal menyimpan jadwal notifikasi, coba lagi');return false}
+  S.pushOn=1;S.pushAt=Date.now();S.pushSig=pushSig();store.set('state',S);return true;
+}
+async function pushOff(){
+  try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await SB.rpc('push_unsub',{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}
+  S.pushOn=0;store.set('state',S);
+}
+const pushSig=()=>JSON.stringify([S.city,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem]);
+let pushT=0;
+function pushMaybe(){if(!S.pushOn||pushPerm()!=='granted'||!pushSupported())return;
+  if(S.pushSig!==pushSig()||Date.now()-(S.pushAt||0)>12*3600e3){clearTimeout(pushT);pushT=setTimeout(()=>pushSync(false),2500)}}
+function pushCard(){
+  const ios=IS_IOS,sa=isStandalone(),perm=pushPerm();
+  if(ios&&!sa)return `<div class="pushc"><b>Notifikasi waktu sholat</b><p>Di iPhone, notifikasi hanya bisa aktif setelah Semenit Islam dipasang di layar utama, lalu dibuka dari ikonnya.</p><button class="btn" data-install>Pasang di HP dulu</button></div>`;
+  if(!pushSupported())return `<div class="pushc"><b>Notifikasi waktu sholat</b><p>Browser ini belum mendukung notifikasi. Coba buka di Chrome (Android) atau pasang di layar utama iPhone.</p></div>`;
+  if(perm==='denied')return `<div class="pushc"><b>Notifikasi diblokir</b><p>Izinkan notifikasi untuk Semenit Islam di pengaturan HP (${ios?'Pengaturan › Notifikasi › Semenit Islam':'info situs di Chrome › Notifikasi'}), lalu buka lagi halaman ini.</p></div>`;
+  if(S.pushOn&&perm==='granted')return `<div class="pushc on"><b>Notifikasi aktif di HP ini</b><p>Pengingat masuk waktu sholat dan amalan dikirim walau aplikasi ditutup. Jadwal diperbarui otomatis setiap aplikasi dibuka.</p><div class="pushb"><button class="btn" id="pushTest">Kirim tes</button><button class="ghost" id="pushOff">Matikan</button></div></div>`;
+  return `<div class="pushc"><b>Aktifkan notifikasi waktu sholat</b><p>Dapat pengingat saat masuk waktu sholat, ${'10 menit sebelumnya'}, dan pengingat dzikir, walau aplikasi sedang ditutup.</p><button class="btn" id="pushOn">Aktifkan notifikasi</button></div>`;
+}
+document.addEventListener('click',async e=>{
+  if(e.target.closest('#pushOn')){const b=e.target.closest('#pushOn');b.disabled=true;b.textContent='Menyiapkan…';const ok=await pushSync(true);toast(ok?'Notifikasi aktif, insya Allah':'Notifikasi belum diizinkan');renderProfile();return}
+  if(e.target.closest('#pushOff')){await pushOff();toast('Notifikasi dimatikan');renderProfile();return}
+  if(e.target.closest('#pushTest')){const b=e.target.closest('#pushTest');b.disabled=true;b.textContent='Terkirim dalam ±1 menit';
+    const ok=await pushSync(false,{at:new Date(Date.now()+6000).toISOString(),title:'Tes notifikasi Semenit Islam',body:'Alhamdulillah, notifikasi waktu sholat sudah berjalan di HP ini.',tag:'tes',url:'./#profil',silent:false});
+    if(!ok){b.disabled=false;b.textContent='Kirim tes';toast('Gagal mengirim tes')}else toast('Tes dijadwalkan, tunggu sekitar 1 menit')}
+});
+renderInstallCard();setTimeout(()=>{try{pushMaybe()}catch(e){}},3000);
 const H0=location.hash.slice(1);
 go(H0==='pasang'?'beranda':(H0||S.tab));
 if(H0==='pasang')setTimeout(()=>openInstall(),400);
