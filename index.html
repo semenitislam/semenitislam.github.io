@@ -544,6 +544,8 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .leaflet-popup-content{font-family:Manrope,system-ui,sans-serif;font-size:13px}
 .mgrid{padding:0 6px 6px}.mgh{font-size:13px;font-weight:800;color:var(--mute);margin:6px 4px 8px}.mgh:not(:first-child){margin-top:16px}
 .svc.mgr{margin:0}
+.mjo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.mjo a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:16px;padding:14px}.mjo b{font-size:15px}.mjo small{color:var(--mute);font-size:12.5px}
+.mjrev{display:flex;align-items:center;justify-content:center;text-decoration:none}.mjd{padding:0 8px 6px}button.mjgo{border:0}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -2358,20 +2360,26 @@ async function mjFetch(lat,lng,r){
       try{sessionStorage.setItem(ck,JSON.stringify(L))}catch(e){}return L}catch(e){clearTimeout(to)}}
   throw new Error('net');
 }
-function mjRoute(x){return `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lng}&travelmode=walking`}
+function mjRoute(x,m){return `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lng}&travelmode=${m||'walking'}`}
+function mjGmaps(x){return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((x.name.includes('tanpa nama')?x.kind:x.name)+' '+x.lat.toFixed(6)+','+x.lng.toFixed(6))}`}
+function openMj(i){const x=MJ.list[i],walk=Math.max(1,Math.round(x.d*1.25/80)),ride=Math.max(1,Math.round(x.d*1.4/350));
+  openSheet({title:x.name,html:`<div class="mjd"><p class="small" style="margin:0 0 12px">${x.kind} · ${mjFmt(x.d)} dari ${MJ.me&&S.qLoc!==undefined?'lokasi Anda':'Anda'}${x.addr?'<br>'+esc(x.addr):''}</p>
+   <div class="mjo"><a href="${mjRoute(x,'walking')}" target="_blank" rel="noopener"><b>Jalan kaki</b><small>± ${walk} menit</small></a><a href="${mjRoute(x,'driving')}" target="_blank" rel="noopener"><b>Motor / mobil</b><small>± ${ride} menit</small></a></div>
+   <a class="btn mjrev" href="${mjGmaps(x)}" target="_blank" rel="noopener">Lihat foto, ulasan & akses di Google Maps</a>
+   <p class="small" style="margin:12px 2px 0">Estimasi waktu kasar dari jarak garis lurus. Info akses kendaraan, parkir, foto, dan ulasan ada di halaman Google Maps masjid tersebut.</p></div>`})}
 function renderMasjid(){
   $('mView').innerHTML=`<div class="subh"><button class="back" data-go="sholat" aria-label="Kembali">${BACK}</button><h2>Masjid terdekat</h2></div>
    <div class="mjmap" id="mjMap"><div class="mjph">Memuat peta…</div></div>
    <div class="chips">${[1000,2000,5000].map(r=>`<button data-mjr="${r}" class="${MJ.r===r?'on':''}">${r/1000} km</button>`).join('')}<button data-mjloc>Perbarui lokasi</button></div>
    <div id="mjList"></div>
-   <p class="small" style="margin:12px 4px 0">Data masjid dari OpenStreetMap, bisa saja belum lengkap. Ketuk <b>Rute</b> untuk petunjuk jalan di Google Maps.</p>`;
+   <p class="small" style="margin:12px 4px 0">Data masjid dari OpenStreetMap, bisa saja belum lengkap. Ketuk <b>Rute</b> untuk pilihan jalan kaki atau kendaraan, serta foto dan ulasan di Google Maps.</p>`;
   mjStart();
 }
 function mjListHtml(){
   if(MJ.loading)return `<div class="mjem">Mencari masjid di sekitar Anda…</div>`;
   if(MJ.err)return `<div class="mjem">${esc(MJ.err)}<a class="mjgo" style="display:inline-block;margin-top:12px" href="https://www.google.com/maps/search/masjid/@${MJ.me[0]},${MJ.me[1]},16z" target="_blank" rel="noopener">Cari di Google Maps</a></div>`;
   if(!MJ.list.length)return `<div class="mjem">Belum ada masjid tercatat dalam radius ${MJ.r/1000} km. Coba perbesar radius.</div>`;
-  return `<div class="mjl">${MJ.list.slice(0,40).map((x,i)=>`<div class="mjr" data-mji="${i}"><span class="mjn">${i+1}</span><button class="tx" data-mjfocus="${i}"><b>${esc(x.name)}</b><small>${mjFmt(x.d)} · ${x.kind}${x.addr?' · '+esc(x.addr):''}</small></button><a class="mjgo" href="${mjRoute(x)}" target="_blank" rel="noopener">Rute</a></div>`).join('')}</div>`;
+  return `<div class="mjl">${MJ.list.slice(0,40).map((x,i)=>`<div class="mjr" data-mji="${i}"><span class="mjn">${i+1}</span><button class="tx" data-mjfocus="${i}"><b>${esc(x.name)}</b><small>${mjFmt(x.d)} · ${x.kind}${x.addr?' · '+esc(x.addr):''}</small></button><button class="mjgo" data-mjdet="${i}">Rute</button></div>`).join('')}</div>`;
 }
 async function mjStart(){
   MJ.loading=true;MJ.err='';$('mjList').innerHTML=mjListHtml();
@@ -2389,12 +2397,13 @@ async function mjStart(){
   try{MJ.list=await mjFetch(MJ.me[0],MJ.me[1],MJ.r)}catch(e){MJ.list=[];MJ.err='Server peta sedang sibuk. Coba ketuk Perbarui lokasi sebentar lagi, atau cari langsung di Google Maps.'}
   MJ.loading=false;if(!$('mjList'))return;$('mjList').innerHTML=mjListHtml();
   if(MJ.map&&MJ.layer){MJ.layer.clearLayers();const ic=L.divIcon({className:'mjpin',html:'<span></span>',iconSize:[26,26],iconAnchor:[13,26]});
-    MJ.list.slice(0,40).forEach((x,i)=>{x.mk=L.marker([x.lat,x.lng],{icon:ic}).addTo(MJ.layer).bindPopup(`<b>${esc(x.name)}</b><br>${mjFmt(x.d)}<br><a href="${mjRoute(x)}" target="_blank" rel="noopener">Rute ke sini</a>`)});
+    MJ.list.slice(0,40).forEach((x,i)=>{x.mk=L.marker([x.lat,x.lng],{icon:ic}).addTo(MJ.layer).bindPopup(`<b>${esc(x.name)}</b><br>${mjFmt(x.d)}<br><a href="#" onclick="return false" data-mjdet="${i}">Detail & rute</a>`)});
     if(MJ.list.length){const b=L.latLngBounds([MJ.me].concat(MJ.list.slice(0,8).map(x=>[x.lat,x.lng])));MJ.map.fitBounds(b,{padding:[30,30],maxZoom:16})}}
 }
 document.addEventListener('click',e=>{
   const r=e.target.closest('[data-mjr]');if(r){MJ.r=+r.dataset.mjr;S.mjR=MJ.r;save();document.querySelectorAll('[data-mjr]').forEach(b=>b.classList.toggle('on',b===r));return mjStart()}
   if(e.target.closest('[data-mjloc]'))return mjStart();
+  const dt=e.target.closest('[data-mjdet]');if(dt)return openMj(+dt.dataset.mjdet);
   const f=e.target.closest('[data-mjfocus]');if(f&&MJ.map){const x=MJ.list[+f.dataset.mjfocus];MJ.map.setView([x.lat,x.lng],17);x.mk&&x.mk.openPopup();$('mjMap').scrollIntoView({behavior:'smooth',block:'center'});return}
   if(e.target.closest('[data-gomasjid]'))return go('masjid');
 });
