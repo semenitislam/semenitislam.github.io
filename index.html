@@ -1030,8 +1030,8 @@ function qApply(){const r=$('rose');if(!r)return;if(QH==null){r.style.transform=
   if(ok&&!QBUZ){QBUZ=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}if(!ok)QBUZ=false}
 function qOri(e){let h=null;if(typeof e.webkitCompassHeading==='number')h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;else return;
   const so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;QH=((h+so)%360+360)%360;if(S.tab==='kiblat')qApply()}
-async function kbStart(){
-  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'&&IS_IOS){toast('Izin sensor kompas ditolak. Buka Pengaturan › Safari › Gerakan & Orientasi.');return}}}catch(e){if(IS_IOS){toast('Sensor kompas tidak tersedia');return}}
+async function kbStart(quiet){
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted'&&IS_IOS){if(!quiet)toast('Izin sensor kompas ditolak. Tutup lalu buka lagi aplikasinya, kemudian ketuk Izinkan.');return}}}catch(e){if(IS_IOS){if(!quiet)toast('Ketuk Aktifkan kompas untuk memberi izin sensor');return}}
   if(!QON){if('ondeviceorientationabsolute' in window)addEventListener('deviceorientationabsolute',qOri);else addEventListener('deviceorientation',qOri);QON=true}
   $('qCompass').textContent='Kompas aktif';qApply();setTimeout(()=>{if(QH==null)$('qStat').textContent='Sensor kompas tidak terdeteksi di perangkat ini. Pakai sudut di atas dengan aplikasi kompas.'},3500)}
 document.addEventListener('click',e=>{
@@ -1066,7 +1066,7 @@ function go(t){
   const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir')?'beranda':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
   document.body.classList.toggle('authon',t==='auth');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
-  if(t==='dzikir')renderDz();if(t==='kiblat')renderQ();if(t==='tasbih')renderTb();
+  if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
   window.scrollTo(0,0);
 }
 
