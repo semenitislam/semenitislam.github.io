@@ -547,6 +547,10 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .mjo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.mjo a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:16px;padding:14px}.mjo b{font-size:15px}.mjo small{color:var(--mute);font-size:12.5px}
 .mjrev{display:flex;align-items:center;justify-content:center;text-decoration:none}.mjd{padding:0 8px 6px}button.mjgo{border:0}
 .svc .ic{background-image:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,255,255,0) 60%)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.04)}
+.svc .ic.i3d{background:none!important;box-shadow:none;overflow:visible}
+.svc .ic.i3d::before{content:"";position:absolute;left:3px;top:3px;width:50px;height:50px;border-radius:16px;background:var(--tb)}
+.svc .ic.i3d img{position:relative;width:60px;height:60px;transform:translate(6px,4px);filter:drop-shadow(0 4px 5px rgba(0,0,0,.14));pointer-events:none}
+.svc .ic.i3d .bd{z-index:2}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1061,8 +1065,10 @@ function ico3d(inner){const id='i3'+(ICN++),cols=new Set();inner.replace(/(fill|
   return `<defs>${defs}<linearGradient id="${id}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${id}cp"><rect x="0" y="0" width="40" height="17"/></clipPath><filter id="${id}bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
    <ellipse cx="20" cy="37.6" rx="13" ry="2.2" fill="#000" opacity=".16" filter="url(#${id}bl)"/>
    <g transform="translate(0 2.4)">${side}</g><g>${face}</g><g clip-path="url(#${id}cp)" opacity=".38" style="mix-blend-mode:soft-light">${gloss}</g>`}
+const I3D={'Dzikir Pagi':'dzpagi','Dzikir Petang':'dzpetang','Tips Salaf':'tips','Doa & Dzikir':'doa','Haji & Umrah':'haji','Arah Kiblat':'kiblat',"Al-Qur'an":'quran','Lainnya':'more'};
+function icImg(n){return `<img src="icons/3d/${n}.png" alt="" width="60" height="60" decoding="async">`}
 function renderSvc(){
-  $('svc').innerHTML=SVC.map((x,i)=>`<button data-svc="${i}"><span class="ic${x.more?' more':''}" style="${x.bg?'background:'+x.bg:''}">${x.bd?`<span class="bd">${x.bd}</span>`:''}<svg viewBox="0 0 40 41" aria-hidden="true" class="i3">${ico3d(x.ic)}</svg></span>${x.l}</button>`).join('');
+  $('svc').innerHTML=SVC.map((x,i)=>`<button data-svc="${i}"><span class="ic i3d" style="--tb:${x.bg||'#eef1f0'}">${x.bd?`<span class="bd">${x.bd}</span>`:''}${icImg(I3D[x.l])}</span>${x.l}</button>`).join('');
   $('amal').innerHTML=AMAL.map(a=>`<div class="card" style="margin:10px 0;padding:16px 18px"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><b style="font-size:15px">${esc(a.t)}</b></div><div class="ar" style="margin:8px 0 2px">${a.ar}</div><p class="lat" style="margin:4px 0 2px;font-style:italic">${esc(a.lat)}</p><p class="tr" style="margin:2px 0 8px;font-size:13.5px;color:var(--mute);line-height:1.5">${esc(a.tr)}</p><span class="src">${esc(a.src)}</span></div>`).join('');
 }
 /* ---------- Render: dzikir ---------- */
@@ -2443,10 +2449,10 @@ const MIC={
  share:{bg:"#edf2ff",ic:'<circle cx="28" cy="10" r="5" fill="#4c6ef5"/><circle cx="12" cy="20" r="5" fill="#4c6ef5"/><circle cx="28" cy="30" r="5" fill="#4c6ef5"/><path d="M16 18l8-5M16 22l8 5" stroke="#4c6ef5" stroke-width="3"/>'},
  install:{bg:"#e3f6ee",ic:'<rect x="11" y="4" width="18" height="32" rx="5" fill="#0e9f6e"/><path d="M20 12v10M15.5 18l4.5 4.5 4.5-4.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
 };
-function svcTile(label,key,ic,bg,bd){return `<button data-more="${key}"><span class="ic" style="background:${bg}">${bd?`<span class="bd">${bd}</span>`:''}<svg viewBox="0 0 40 41" aria-hidden="true" class="i3">${ico3d(ic)}</svg></span>${label}</button>`}
+function svcTile(label,key,ic,bg,bd,img){return `<button data-more="${key}"><span class="ic i3d" style="--tb:${bg}">${bd?`<span class="bd">${bd}</span>`:''}${icImg(img)}</span>${label}</button>`}
 function openMore(){
   const sv=l=>SVC.find(x=>x.l===l)||{};
-  const T=(label,key,from)=>{const x=from?sv(from):MIC[key];return svcTile(label,key,x.ic,x.bg,x.bd&&from&&from!=='Doa & Dzikir'&&from!=="Al-Qur'an"?x.bd:'')};
+  const T=(label,key,from)=>{const x=from?sv(from):MIC[key];return svcTile(label,key,x.ic,x.bg,x.bd&&from&&from!=='Doa & Dzikir'&&from!=="Al-Qur'an"?x.bd:'',from?I3D[from]:key)};
   const G=(title,tiles)=>`<div class="mgh">${title}</div><div class="svc mgr">${tiles.join('')}</div>`;
   openSheet({title:'Semua layanan',html:`<div class="mgrid">
    ${G('Ibadah harian',[T('Sholat','sholat'),T('Dzikir Pagi','dzpagi','Dzikir Pagi'),T('Dzikir Petang','dzpetang','Dzikir Petang'),T('Tasbih','tasbih'),T("Al-Qur'an",'quran',"Al-Qur'an"),T('Doa & Dzikir','doa','Doa & Dzikir')])}
