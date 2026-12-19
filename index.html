@@ -528,6 +528,16 @@ body:not(.scrolled) .rd-h,body:not(.scrolled) .rd-top{background:var(--bg);backd
 .shc{flex:none;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--line);background:none;display:grid;place-items:center;color:#fff;padding:0}.shc svg{width:22px;height:22px}.shc.on{background:var(--acc);border-color:var(--acc)}
 .shc:disabled{border-style:dashed;opacity:.6}.shc small{font-size:9.5px;color:var(--mute);font-weight:700}
 .hult{margin:8px 0 0;font-size:14px;line-height:1.55;font-style:italic;color:var(--acct)}
+[data-p=Subuh]{--pg:linear-gradient(150deg,#5b6cd9,#c77dbb 70%,#f6a6a0)}
+[data-p=Terbit]{--pg:linear-gradient(150deg,#ffb347,#ffd56b)}
+[data-p=Dzuhur]{--pg:linear-gradient(150deg,#3aa8f0,#7fd0ff)}
+[data-p=Ashar]{--pg:linear-gradient(150deg,#f2a33a,#f7c66b)}
+[data-p=Maghrib]{--pg:linear-gradient(150deg,#e8553d,#f6894b 55%,#ffb45e)}
+[data-p=Isya]{--pg:linear-gradient(150deg,#1d2650,#4a3f8f)}
+.shr .pic[data-p],.adzi .pic[data-p],.pt i[data-p]{background:var(--pg);color:#fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.25)}
+.adzr.off .pic[data-p]{background:var(--soft);color:var(--mute);box-shadow:none}
+.pt div.now i[data-p]{background:var(--pg);outline:2.5px solid var(--acc);outline-offset:2.5px}
+.pt div.past i[data-p]{opacity:.55}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -965,7 +975,7 @@ function cityNow(){
   const [,,,tz]=CITIES[S.city];const n=new Date();
   const utc=n.getTime()+n.getTimezoneOffset()*60000;return new Date(utc+tz*3600000);
 }
-const PICO={Subuh:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6v3M5.6 9.6l1.6 1.6M18.4 9.6l-1.6 1.6"/>',Dzuhur:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',Ashar:'<circle cx="10" cy="10" r="4"/><path d="M10 2.5v2M2.5 10h2M4.7 4.7l1.4 1.4M14 18h7M11 21h10"/>',Maghrib:'<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 9V6M9.5 7.5L12 5l2.5 2.5M5 21h14"/>',Isya:'<path d="M18 4a8 8 0 1 0 2.5 12A6.5 6.5 0 0 1 18 4z"/>'};
+const PICO={Terbit:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v6M9 7l3-3 3 3M4.5 12.5l1.5 1M19.5 12.5l-1.5 1"/>',Subuh:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6v3M5.6 9.6l1.6 1.6M18.4 9.6l-1.6 1.6"/>',Dzuhur:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',Ashar:'<circle cx="10" cy="10" r="4"/><path d="M10 2.5v2M2.5 10h2M4.7 4.7l1.4 1.4M14 18h7M11 21h10"/>',Maghrib:'<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 9V6M9.5 7.5L12 5l2.5 2.5M5 21h14"/>',Isya:'<path d="M18 4a8 8 0 1 0 2.5 12A6.5 6.5 0 0 1 18 4z"/>'};
 const pic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${PICO[n]}</svg>`;
 
 /* ---------- Langit dinamis ---------- */
@@ -1004,7 +1014,7 @@ function renderHome(){
   const left=(nx[1]+(tomorrow?1440:0))-mins;const h=Math.floor(left/60),m=Math.floor(left%60),s=Math.floor((left*60)%60);
   $('hero').innerHTML=`<div class="hero-next"><span class="per" style="margin:0 0 10px">Sekarang · ${SKY[sk].n}</span><div class="lbl">Sholat berikutnya${tomorrow?' · besok':''}</div><div class="nm">${nx[0]}<small>${hm(nx[1])}</small></div><div class="cd">− ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div>
   <div class="dates"><span>${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</span><i>•</i><span>${esc(hijri(now))}</span></div></div>`;
-  $('pt').innerHTML=fard.map(p=>`<div role="button" tabindex="0" data-bell="${p[0]}" aria-label="Atur adzan ${p[0]}" class="${p[0]===nx[0]?'now':(!tomorrow&&p[1]<=mins?'past':'')}"><i>${pic(p[0])}</i><small>${p[0]}</small><b>${hm(p[1])}</b><em class="bell">${bell(S.set.notif[p[0]])}</em></div>`).join('');
+  $('pt').innerHTML=fard.map(p=>`<div role="button" tabindex="0" data-bell="${p[0]}" aria-label="Atur adzan ${p[0]}" class="${p[0]===nx[0]?'now':(!tomorrow&&p[1]<=mins?'past':'')}"><i data-p="${p[0]}">${pic(p[0])}</i><small>${p[0]}</small><b>${hm(p[1])}</b><em class="bell">${bell(S.set.notif[p[0]])}</em></div>`).join('');
   $('ptn').textContent=`${nm} · ${TZN[tz]} · Terbit ${hm(pt[1][1])} · ${(METHODS[S.set.method]||METHODS.kemenag).n}`;
 }
 let hOff=0;const hIdx=()=>{const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);return (doy+hOff)%HADITS.length};
@@ -2249,7 +2259,7 @@ function adzRows(focus,noBar){
   const all=FARD.every(adzOn),any=FARD.some(adzOn);
   const sw=(k,on,lbl)=>`<label class="sw"><input type="checkbox" data-ptog="${k}" ${on?'checked':''} aria-label="${lbl}"><i></i></label>`;
   const row=p=>{const on=adzOn(p),m=st.notif[p];const sub=on?`${modeName(m)}${p!=='Terbit'&&+st.preP[p]?` · ingatkan ${st.preP[p]} mnt sebelumnya`:''}`:'Nonaktif';
-    return `<div class="adzr${p===focus?' foc':''}${on?'':' off'}"><button class="adzi" data-pdet="${p}"><span class="pic">${pic(p==='Terbit'?'Subuh':p)}</span><span class="tx"><b>${p} <em>${hm(t[p])}</em></b><small>${esc(sub)}</small></span>${on?'<span class="adzm">Atur</span>':''}</button>${sw(p,on,'Notifikasi '+p)}</div>`};
+    return `<div class="adzr${p===focus?' foc':''}${on?'':' off'}"><button class="adzi" data-pdet="${p}"><span class="pic" data-p="${p}">${pic(p)}</span><span class="tx"><b>${p} <em>${hm(t[p])}</em></b><small>${esc(sub)}</small></span>${on?'<span class="adzm">Atur</span>':''}</button>${sw(p,on,'Notifikasi '+p)}</div>`};
   return `${noBar?'':adzPushBar()}
    <div class="adzall"><span class="tx"><b>Semua waktu sholat</b><small>${all?'Kelima waktu aktif':any?FARD.filter(adzOn).length+' dari 5 waktu aktif':'Semua nonaktif'}</small></span>${sw('all',any,'Semua waktu sholat')}</div>
    <div class="adzl">${FARD.slice(0,1).map(row).join('')}${row('Terbit')}${FARD.slice(1).map(row).join('')}</div>
@@ -2282,7 +2292,7 @@ function renderSholat(){
   const fmt=sel.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
   const rows=T.filter(([p])=>p!=='Terbit').map(([p,m])=>{
     const ok=!!o[p],can=!isFuture&&(!isToday||m<=mins),on=adzOn(p);
-    return `<div class="shr${ok?' done':''}"><span class="pic">${pic(p)}</span><button class="shn" data-pdet="${p}"><b>${p}</b><small>${hm(m)}${on?' · '+esc(modeName(S.set.notif[p])):' · notifikasi mati'}</small></button>
+    return `<div class="shr${ok?' done':''}"><span class="pic" data-p="${p}">${pic(p)}</span><button class="shn" data-pdet="${p}"><b>${p}</b><small>${hm(m)}${on?' · '+esc(modeName(S.set.notif[p])):' · notifikasi mati'}</small></button>
       <button class="shb${on?' on':''}" data-shbell="${p}" aria-label="${on?'Matikan':'Nyalakan'} notifikasi ${p}">${bell(on?S.set.notif[p]:'off')}</button>
       <button class="shc${ok?' on':''}" data-shck="${p}" ${can?'':'disabled'} aria-label="Tandai sholat ${p}">${ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':(can?'':'<small>'+(isFuture?'':'nanti')+'</small>')}</button></div>`}).join('');
   $('sView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Sholat</h2></div>
