@@ -140,6 +140,7 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
   <div id="homeLast"></div>
   <div class="svc" id="svc"></div>
   <button class="donb" data-godon><span><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b></span><em>Dukung</em></button>
+  <div id="instCard"></div>
 
   <div class="ban" id="hadits"></div>
   <div class="ttl"><b>Nasihat salaf</b><button class="seeall" data-seeatsar>Lihat semua</button></div>
@@ -430,6 +431,21 @@ body.qpon .app{padding-bottom:180px}
 .stp2.ok i{background:var(--acc);color:#fff}
 .stp2:not(:last-child)::before{content:"";position:absolute;left:14px;top:40px;bottom:-10px;width:2px;background:var(--line)}
 .stp2 b{display:block;font-size:15px}.stp2 small{font-size:13px;color:var(--mute)}
+.instc{position:relative;margin:12px 0 4px}
+.instgo{width:100%;display:flex;align-items:center;gap:12px;border:1px solid var(--line,#e9ecef);background:var(--card,#fff);border-radius:22px;padding:14px 44px 14px 14px;text-align:left;color:var(--ink)}
+.instgo img{border-radius:12px;flex:none}.instgo b{font-size:15px;display:block}.instgo small{font-size:12.5px;color:var(--mute);display:block;margin-top:2px;line-height:1.35}
+.instgo em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:13px;background:var(--acc);color:#fff;border-radius:999px;padding:8px 14px}
+.instx{position:absolute;top:6px;right:8px;border:0;background:none;font-size:22px;line-height:1;color:var(--mute);width:32px;height:32px;border-radius:50%}
+.inst{padding:0 6px 6px}.ihero{display:flex;gap:14px;align-items:center;margin:2px 0 14px}.ihero img{border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.12);flex:none}
+.ihero b{font-size:16px;display:block}.ihero small{display:block;font-size:13px;color:var(--mute);line-height:1.45;margin-top:3px}
+.iwarn{background:#fff4e6;color:#7a4a00;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:0 0 12px}
+.inst .btn{display:flex;align-items:center;justify-content:center;gap:8px}.inst .btn svg{width:20px;height:20px}
+.isteps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.isteps li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px}
+.ino{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;margin-top:9px}
+.iic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card,#fff);display:grid;place-items:center;color:#1c7ed6}.iic svg{width:22px;height:22px}
+.itt{display:block;font-style:normal;font-size:14.5px;font-weight:600}.itt b{font-weight:800}
+.isteps small{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:2px}
 .donb{width:100%;display:flex;align-items:center;gap:12px;border:0;border-radius:22px;padding:16px 18px;margin:18px 0 4px;text-align:left;color:#fff;background:linear-gradient(120deg,#1d2f6b,#0c1638)}
 .donb small{font-size:12px;font-weight:800;color:#ffd97a;display:block}.donb b{font-size:15px;line-height:1.3}
 .donb em{margin-left:auto;flex:none;font-style:normal;font-weight:800;font-size:14px;background:#ffd97a;color:#1b211e;border-radius:999px;padding:9px 16px}
@@ -1072,7 +1088,7 @@ $('dzReset').addEventListener('click',()=>{dzItems().forEach(x=>delete S.dz[S.dz
 $('bead').addEventListener('click',()=>{const tb=S.tb;tb.n++;tb.total++;tb.all++;if(+tb.t&&tb.n>=+tb.t){buzz([60,40,60]);$('tbN').textContent=tb.n;setTimeout(()=>{tb.n=0;renderTb();save()},500)}else buzz(15);renderTb();save()});
 $('tbUndo').addEventListener('click',()=>{if(S.tb.n>0){S.tb.n--;S.tb.total=Math.max(0,S.tb.total-1)}renderTb();save()});
 $('tbReset').addEventListener('click',()=>{S.tb.n=0;renderTb();save()});
-addEventListener('hashchange',()=>go(location.hash.slice(1)));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='pasang'){go('beranda');return openInstall()}go(h)});
 
 
 /* ---------- Profil & pengaturan ---------- */
@@ -1091,7 +1107,7 @@ const lbl=(arr,v)=>(arr.find(a=>a[0]===v)||[])[1]||'';
 const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
 const BACK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
-const SIC={pin:'<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',sun:'<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',clock:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',moon:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z" fill="currentColor"/>',bell:BELL.adzan,book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor"/>',quran:'<path d="M12 6.5C9.5 4.8 6.5 4.3 3 5v14c3.5-.7 6.5-.2 9 1.5z" fill="currentColor"/><path d="M12 6.5c2.5-1.7 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.2-9 1.5z" fill="currentColor" opacity=".75"/>',fast:'<path d="M4 20h16M7 20V10l5-5 5 5v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',bed:'<path d="M3 18V8M3 14h18v4M7 11a2 2 0 1 0 0-.01M11 11h8a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',theme:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',text:'<path d="M5 7V5h14v2M12 5v14M9 19h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',vib:BELL.vib,globe:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.5 3 2.5 14 0 17M12 3.5c-2.5 3-2.5 14 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',sky:'<path d="M3 17h18M6 17a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="3" fill="currentColor"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',story:'<rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
+const SIC={pin:'<path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',sun:'<circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',clock:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>',moon:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z" fill="currentColor"/>',bell:BELL.adzan,book:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor"/>',quran:'<path d="M12 6.5C9.5 4.8 6.5 4.3 3 5v14c3.5-.7 6.5-.2 9 1.5z" fill="currentColor"/><path d="M12 6.5c2.5-1.7 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.2-9 1.5z" fill="currentColor" opacity=".75"/>',fast:'<path d="M4 20h16M7 20V10l5-5 5 5v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',bed:'<path d="M3 18V8M3 14h18v4M7 11a2 2 0 1 0 0-.01M11 11h8a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',theme:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',text:'<path d="M5 7V5h14v2M12 5v14M9 19h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',vib:BELL.vib,globe:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.5 3 2.5 14 0 17M12 3.5c-2.5 3-2.5 14 0 17" fill="none" stroke="currentColor" stroke-width="1.6"/>',share:'<path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z" fill="currentColor"/>',lock:'<rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',sky:'<path d="M3 17h18M6 17a6 6 0 0 1 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="3" fill="currentColor"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="currentColor"/>',phone:'<rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v6M9.3 11l2.7 2.7 2.7-2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',story:'<rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'};
 const sic=(k,c)=>`<span class="ic" style="background:${c}"><svg viewBox="0 0 24 24">${SIC[k]}</svg></span>`;
 const row=(id,ic,c,t,v,sub,attr)=>`<button class="it" ${attr||`data-set="${id}"`}>${sic(ic,c)}<span class="tx">${t}${sub?`<small>${sub}</small>`:''}</span><span class="vl">${esc(v||'')}</span>${CHEV}</button>`;
 const tog=(id,ic,c,t,on,sub,time)=>`<div class="it">${sic(ic,c)}<span class="tx">${t}${sub?`<small>${sub}</small>`:''}${time!==undefined?`<input class="tm" type="time" id="tm-${id}" data-time="${id}" value="${time}" ${on?'':'disabled'} aria-label="Jam ${t}">`:''}</span><label class="sw"><input type="checkbox" id="sw-${id}" data-tog="${id}" ${on?'checked':''} aria-label="${t}"><i></i></label></div>`;
@@ -1125,6 +1141,7 @@ function renderProfile(){
      ${row('','heart','#e03131','Dukung Semenit Islam','','Donasi untuk rilis di App Store dan Play Store','data-godon')}
      ${row('lang','globe','#1098ad','Bahasa','Indonesia')}
      ${row('src','book','#0e9f6e','Sumber konten','')}
+     ${isStandalone()?'':row('install','phone','#0e9f6e','Pasang di HP','','Tambahkan ikon ke layar utama, seperti aplikasi')}
      ${row('share','share','#4c6ef5','Bagikan aplikasi','')}
      ${row('rate','star','#fab005','Beri rating','')}
      ${row('privacy','lock','#495057','Kebijakan privasi','')}
@@ -1202,6 +1219,7 @@ function openSet(id,el){
     mount:r=>r.onclick=e=>{const b=e.target.closest('[data-adj]');if(b){const p=b.dataset.adj;st.adj[p]=Math.max(-30,Math.min(30,st.adj[p]+ +b.dataset.d));$('adj-'+p).textContent=(st.adj[p]>0?'+':'')+st.adj[p]+' mnt';upd()}if(e.target.id==='adjOk')closeSheet()}});
   if(id==='src')return openSheet({title:'Sumber konten',html:`<div class="prose"><p>Semua bacaan diambil dari Al-Qur'an dan hadits yang sahih atau hasan, dengan nomor hadits di setiap kartu.</p><ul><li>Teks Al-Qur'an rasm Utsmani dan terjemahan Indonesia: QuranEnc (The Noble Qur'an Encyclopedia), via quran-json, CC-BY-4.0</li><li>Hisnul Muslim, Syaikh Sa'id bin Ali Al-Qahthani</li><li>Shahih Al-Bukhari dan Shahih Muslim</li><li>Sunan Abu Dawud, At-Tirmidzi, An-Nasa'i, Ibnu Majah</li><li>Penilaian derajat hadits merujuk takhrij Syaikh Al-Albani</li></ul><p class="small">Menemukan kekeliruan? Laporkan agar segera diperbaiki.</p></div>`});
   if(id==='privacy')return openSheet({title:'Kebijakan privasi',html:`<div class="prose"><p>Semenit Islam tidak membutuhkan akun. Nama, kota, penanda, dan progres dzikir hanya disimpan di perangkat Anda.</p><p>Lokasi hanya dipakai untuk menghitung jadwal sholat dan arah kiblat, tidak dikirim ke server.</p><p class="small">Teks ini contoh untuk prototipe dan perlu disesuaikan sebelum rilis.</p></div>`});
+  if(id==='install')return openInstall();
   if(id==='share')return shareApp('app');
   if(id==='rate')return toast('Rating tersedia setelah rilis di Play Store dan App Store');
   if(id==='reset')return openSheet({title:'Hapus semua data?',html:`<div class="prose"><p>Nama, progres dzikir, penanda Al-Qur'an, hitungan tasbih, dan semua pengaturan akan kembali ke awal.</p></div><div style="padding:4px 8px;display:grid;gap:10px"><button class="btn red" id="rsOk">Hapus data</button><button class="ghost" style="min-height:48px" id="rsNo">Batal</button></div>`,
@@ -1930,7 +1948,69 @@ $('qpRep').innerHTML=IREP;$('qpPrev').innerHTML=IPREV;$('qpNext').innerHTML=INEX
 applyPrefs();renderAva();
 $('ticks').innerHTML=Array.from({length:72},(_,i)=>{const a=i*5*Math.PI/180,r1=i%18===0?0:(i%2?112:110),r2=118;return r1?`<line x1="${150+r1*Math.sin(a)}" y1="${150-r1*Math.cos(a)}" x2="${150+r2*Math.sin(a)}" y2="${150-r2*Math.cos(a)}"/>`:''}).join('');
 initDonors();S.dv=S.dv||{v:'main'};S.dFav=S.dFav||[];renderSvc();renderHome();renderHadits();renderDoaView();
-go(location.hash.slice(1)||S.tab);
+/* ===== Pasang di HP (PWA) ===== */
+let DEFER=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFER=e;renderInstallCard()});
+addEventListener('appinstalled',()=>{DEFER=null;S.instDone=1;save();renderInstallCard();closeSheet();toast('Semenit Islam terpasang di layar utama')});
+const UA=navigator.userAgent||'';
+const IS_IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_AND=/Android/.test(UA);
+const IN_APP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Twitter|WhatsApp|GSA\//.test(UA);
+const IOS_NOT_SAFARI=IS_IOS&&/CriOS|FxiOS|EdgiOS/.test(UA);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IIC={
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>',
+ add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
+ dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+ phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M12 7.5v6M9.3 11l2.7 2.7 2.7-2.7"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 3 2.5 14 0 17M12 3.5c-2.5 3-2.5 14 0 17" stroke-width="1.6"/></svg>',
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+const STEPS={
+ ios:[
+  ['globe','Buka di <b>Safari</b>','Pastikan alamat <b>semenitislam.github.io</b> terbuka di Safari (atau Chrome versi baru).'],
+  ['share','Ketuk tombol <b>Bagikan</b>','Ikon kotak dengan panah ke atas, di bar bawah Safari. Di Chrome ada di kanan atas.'],
+  ['add','Pilih <b>Tambah ke Layar Utama</b>','Gulir daftar menu ke bawah sampai menemukan pilihan ini.'],
+  ['ok','Ketuk <b>Tambah</b>','Ikon Semenit Islam muncul di layar utama. Buka dari ikon itu, tampil layar penuh seperti aplikasi.']
+ ],
+ and:[
+  ['globe','Buka di <b>Chrome</b>','Pastikan alamat <b>semenitislam.github.io</b> terbuka di Chrome.'],
+  ['dots','Ketuk menu <b>⋮</b>','Tiga titik di pojok kanan atas Chrome.'],
+  ['add','Pilih <b>Instal aplikasi</b>','Di sebagian HP namanya <b>Tambahkan ke layar utama</b>.'],
+  ['ok','Ketuk <b>Instal</b>','Ikon Semenit Islam muncul di layar utama dan daftar aplikasi.']
+ ]
+};
+function openInstall(tab){
+  if(isStandalone())return toast('Semenit Islam sudah terpasang di HP ini');
+  let t=tab||(IS_IOS?'ios':'and');
+  const steps=k=>`<ol class="isteps">${STEPS[k].map(([ic,b,s],i)=>`<li><span class="ino">${i+1}</span><span class="iic">${IIC[ic]}</span><span><i class="itt">${b}</i><small>${s}</small></span></li>`).join('')}</ol>`;
+  const body=()=>`
+   <div class="ihero"><img src="icons/icon-192.png" alt="" width="64" height="64"><div><b>Pasang Semenit Islam di HP</b><small>Gratis, tanpa unduh dari toko aplikasi. Buka langsung dari ikon, layar penuh, dan tetap bisa dipakai saat sinyal lemah.</small></div></div>
+   ${IN_APP?`<div class="iwarn"><b>Anda membuka dari aplikasi lain</b> (misalnya Instagram atau WhatsApp). Ketuk menu <b>⋯</b> lalu pilih <b>Buka di ${IS_IOS?'Safari':'Chrome'}</b> / <b>Buka di browser</b>, kemudian ikuti langkah di bawah.</div>`:''}
+   ${DEFER&&!IS_IOS?`<button class="btn" id="instNow" style="margin:4px 0 14px">${IIC.phone}Pasang sekarang</button><p class="small" style="text-align:center;margin:-6px 0 12px">atau ikuti langkah manual:</p>`:''}
+   <div class="seg itabs"><button data-it="ios" class="${t==='ios'?'on':''}">iPhone / iPad</button><button data-it="and" class="${t==='and'?'on':''}">Android</button></div>
+   ${steps(t)}
+   ${IOS_NOT_SAFARI&&t==='ios'?'<p class="small" style="margin:6px 4px 0">Kalau tombol Tambah ke Layar Utama tidak ada di browser ini, buka alamatnya di Safari.</p>':''}
+   <button class="ghost" id="instCopy" style="min-height:46px;width:100%;margin-top:12px">Salin link semenitislam.github.io</button>`;
+  openSheet({title:'Pasang di HP',html:`<div class="inst" id="instBox">${body()}</div>`,mount:r=>r.onclick=async e=>{
+    const tb=e.target.closest('[data-it]');if(tb){t=tb.dataset.it;$('instBox').innerHTML=body();return}
+    if(e.target.closest('#instNow')&&DEFER){DEFER.prompt();const c=await DEFER.userChoice.catch(()=>({}));DEFER=null;if(c.outcome==='accepted'){S.instDone=1;save();closeSheet();renderInstallCard()}else $('instBox').innerHTML=body();return}
+    if(e.target.closest('#instCopy')){try{await navigator.clipboard.writeText('https://semenitislam.github.io/');toast('Link disalin')}catch(x){toast('semenitislam.github.io')}}
+  }});
+}
+function renderInstallCard(){
+  const el=$('instCard');if(!el)return;
+  const show=!isStandalone()&&!S.instHide&&!S.instDone;
+  el.innerHTML=show?`<div class="instc"><button class="instgo" data-install><img src="icons/icon-192.png" alt="" width="44" height="44"><span><b>Pasang di layar utama HP</b><small>Buka Semenit Islam langsung dari ikon, seperti aplikasi</small></span><em>${DEFER&&!IS_IOS?'Pasang':'Caranya'}</em></button><button class="instx" data-instx aria-label="Tutup">×</button></div>`:'';
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-install]'))return openInstall();
+  if(e.target.closest('[data-instx]')){S.instHide=1;save();renderInstallCard();toast('Tutorial tetap ada di Profil › Pasang di HP')}
+});
+renderInstallCard();
+const H0=location.hash.slice(1);
+go(H0==='pasang'?'beranda':(H0||S.tab));
+if(H0==='pasang')setTimeout(()=>openInstall(),400);
 if(SB){SB.auth.onAuthStateChange((ev,ss)=>{setTimeout(()=>onAuth(ev,ss),0)});SB.auth.getSession().then(r=>onAuth('INIT',r.data&&r.data.session))}
 if(!S.onb&&!/[?&]code=/.test(location.search))go('auth');
 if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href))navigator.serviceWorker.register('sw.js').catch(()=>{});
