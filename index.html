@@ -352,7 +352,7 @@ button.it:active{background:var(--soft)}
 .pcard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#13b57c,#0b7f55);color:#fff;margin:16px 0 12px}
 .pcard .big{position:relative;overflow:hidden;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);font-size:21px;font-weight:800;display:grid;place-items:center;flex:none;cursor:pointer}
 .big img,.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}.ava{position:relative;overflow:hidden}
-.sh-o[data-v="gps"]{color:var(--acct)}.sh-o[data-v="gps"] small{color:var(--mute)}.vadd{width:100%;min-height:46px;margin:0 0 12px;color:var(--acct);font-weight:700}.pfe{padding:0 8px}.pfa{display:flex;align-items:center;gap:16px;margin:2px 0 18px}
+.sh-o[data-v="gps"]{color:var(--acct)}.sh-o[data-v="gps"] small{color:var(--mute)}.vadd{width:100%;min-height:46px;margin:0 0 12px;color:var(--acct);font-weight:700}body.edgeback{overflow:hidden}body.edgeback .view.on{background:var(--bg)}.pfe{padding:0 8px}.pfa{display:flex;align-items:center;gap:16px;margin:2px 0 18px}
 .pfa .big{position:relative;overflow:hidden;width:76px;height:76px;border-radius:50%;background:#0b7f55;color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;flex:none}
 .pfab{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.pfab label.ghost{display:inline-flex;align-items:center;cursor:pointer}
 .pff{display:block}.pff span{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 4px 6px}.pff input[readonly]{color:var(--mute)}
@@ -1204,9 +1204,23 @@ function renderDz(){
   if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><div class="dzbp"><i style="width:${tot?done/tot*100:0}%"></i></div><div class="dzbl"><span>Bacaan ${DZI+1} dari ${items.length}</span><span id="dzSel">${items.filter(i=>(S.dz[key(i.id)]||0)>=i.n).length} selesai</span></div><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span></button><button class="dzrb" data-dzr="${x.id}" ${c?'':'style="visibility:hidden"'} aria-label="Ulangi bacaan ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>`}else $('dzPos').innerHTML='';
 }
 let DZI=0;
-{let sx=0,sy=0,st=0;document.addEventListener('touchstart',e=>{if(!e.target.closest('#dzList.dzsw'))return;const t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+{let sx=0,sy=0,st=0;document.addEventListener('touchstart',e=>{if(!e.target.closest('#dzList.dzsw'))return;const t=e.touches[0];if(t.clientX<EDGEW)return;sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
  document.addEventListener('touchend',e=>{if(!sx||!e.target.closest('#dzList.dzsw'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700){DZSW=Date.now();dzGo(DZI+(dx<0?1:-1),true)}},{passive:true});}
 let DZSW=0;
+/* Geser dari tepi kiri layar untuk kembali (ala iOS) */
+const EDGEW=28;
+{let x0=null,y0=null,dx=0,t0=0,act=false,v=null;
+ const reset=()=>{if(v){v.style.transition='';v.style.transform='';v.style.boxShadow=''}document.body.classList.remove('edgeback');x0=null;act=false;v=null};
+ const doBack=vw=>{const b=[...vw.querySelectorAll('.back,[data-back]')].find(x=>x.offsetParent!==null);if(b)b.click();else go('beranda')};
+ addEventListener('touchstart',e=>{if(SH||S.tab==='beranda'||S.tab==='auth'||e.touches.length>1)return;const t=e.touches[0];if(t.clientX>EDGEW)return;
+   v=document.querySelector('.view.on');if(!v)return;x0=t.clientX;y0=t.clientY;dx=0;t0=Date.now();act=false},{passive:true});
+ addEventListener('touchmove',e=>{if(x0==null)return;const t=e.touches[0];dx=t.clientX-x0;const dy=t.clientY-y0;
+   if(!act){if(Math.abs(dy)>10&&Math.abs(dy)>dx){x0=null;v=null;return}if(dx<8)return;act=true;document.body.classList.add('edgeback');v.style.transition='none';v.style.boxShadow='-12px 0 30px rgba(0,0,0,.12)'}
+   e.preventDefault();v.style.transform=`translateX(${Math.max(0,dx)}px)`},{passive:false});
+ const end=()=>{if(x0==null)return;if(!act)return reset();const w=innerWidth,fast=dx>40&&Date.now()-t0<260;
+   if(dx>w*.33||fast){v.style.transition='transform .2s ease-out';v.style.transform=`translateX(${w}px)`;const vv=v;setTimeout(()=>{doBack(vv);vv.style.transition='none';vv.style.transform='';vv.style.boxShadow='';requestAnimationFrame(()=>{vv.style.transition=''});document.body.classList.remove('edgeback')},190);x0=null;act=false;v=null}
+   else{v.style.transition='transform .2s ease-out';v.style.transform='translateX(0)';const vv=v;setTimeout(()=>{vv.style.transition='';vv.style.transform='';vv.style.boxShadow=''},210);document.body.classList.remove('edgeback');x0=null;act=false;v=null}};
+ addEventListener('touchend',end,{passive:true});addEventListener('touchcancel',()=>{if(v){v.style.transition='transform .2s';v.style.transform=''}setTimeout(reset,210)},{passive:true});}
 function dzToc(){const it=dzItems(),key=id=>S.dzm+':'+id;const nm=S.dzm==='sholat'?'Dzikir setelah sholat':'Dzikir '+(S.dzm==='pagi'?'pagi':'petang');
   openSheet({title:nm,html:`<div class="dztoc">${it.map((x,i)=>{const fin=(S.dz[key(x.id)]||0)>=x.n;return `<button data-dzj="${i}" class="${i===DZI&&S.dzView!=='list'?'cur':''}${fin?' fin':''}"><span>${i+1}</span><b>${esc(pick(x.h||x.t,S.dzm))}${x.n>1?` (${x.n}x)`:''}</b>${fin?'<i>✓</i>':''}</button>`}).join('')}</div>`,
    mount:r=>r.onclick=e=>{const b=e.target.closest('[data-dzj]');if(!b)return;const i=+b.dataset.dzj;closeSheet();
@@ -1284,7 +1298,8 @@ function go(t){
   $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
   const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji'||t==='live')?'beranda':t==='masjid'?'sholat':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
   document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&t!=='beranda');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='live')renderLive();else{const f=document.querySelector('#lvP iframe');if(f)f.remove()}if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
-  if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
+  if(location.hash.slice(1)!==t){const sub=history.state&&history.state.sub;
+    if(t==='beranda'&&sub)history.back();else if(t!=='beranda'&&t!=='auth'&&location.hash.slice(1)==='beranda')history.pushState({sub:1},'','#'+t);else history.replaceState(sub?{sub:1}:null,'','#'+t)}
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
   window.scrollTo(0,0);
 }
@@ -1848,7 +1863,7 @@ document.addEventListener('click',e=>{
   const cp=e.target.closest('[data-dcopy]');if(cp){const d=dById(cp.dataset.dcopy);const txt=`${d.t}\n\n${d.ar.replace(/<br>/g,'\n')}\n\n${d.lat?d.lat+'\n\n':''}${d.tr}\n\n(${d.src}) — Semenit Islam`;navigator.clipboard?.writeText(txt).then(()=>toast('Doa tersalin'),()=>toast('Tidak bisa menyalin'));return}
   const st=e.target.closest('[data-dstory2]');if(st)return dStory(dById(st.dataset.dstory2));
 });
-{let x0=null,y0=null;addEventListener('touchstart',e=>{if(S.tab!=='doa'||S.dv?.v!=='read'||SH)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+{let x0=null,y0=null;addEventListener('touchstart',e=>{if(S.tab!=='doa'||S.dv?.v!=='read'||SH||e.touches[0].clientX<EDGEW)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;
    const L=dList(S.dv.k),i=L.findIndex(d=>d.id===S.dv.id),n=L[i+(dx<0?1:-1)];if(n)dNav({v:'read',k:S.dv.k,id:n.id})},{passive:true});}
 
