@@ -742,10 +742,9 @@ body.authon .app{padding-bottom:30px}
 .rd-top{position:sticky;top:env(safe-area-inset-top);z-index:4;margin:0 -20px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 .rd-top .tx{flex:1;min-width:0}.rd-top b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rd-top small{font-size:12px;color:var(--mute)}
 .rd-top .pg{position:absolute;left:0;bottom:-1px;height:2px;background:var(--acc);width:0}
-.rd-hero2{border-radius:24px;padding:22px 18px;margin:14px 0 4px;text-align:center;color:#fff;background:linear-gradient(135deg,#13b57c,#0b7f55);position:relative;overflow:hidden}
-.rd-hero2 .an{font-family:"Amiri Quran",serif;font-size:38px;line-height:1.5}
-.rd-hero2 b{display:block;font-size:18px}.rd-hero2 p{margin:2px 0 0;font-size:13px;opacity:.9;font-weight:600}
-.rd-hero2 hr{border:0;border-top:1px solid rgba(255,255,255,.25);margin:12px 30px}
+.rd-hero2{display:flex;align-items:center;gap:12px;border-radius:16px;padding:10px 14px 10px 16px;margin:10px 0 2px;color:var(--acct);background:var(--accs);text-align:left}
+.rd-hero2 .tx{flex:1;min-width:0}.rd-hero2 b{display:block;font-size:16px;color:var(--ink)}.rd-hero2 p{margin:2px 0 0;font-size:12.5px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-hero2 .an{flex:none;font-family:"Amiri Quran",serif;font-size:24px;line-height:1.4;color:var(--acct)}
 .ay2{padding:14px 0 18px;border-bottom:1px solid var(--line)}
 .ay2.mk{background:linear-gradient(90deg,var(--accs),transparent 85%);border-radius:16px;padding-left:12px;padding-right:12px}
 .ay2-h{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:14px;padding:6px 6px 6px 12px}
@@ -1644,7 +1643,7 @@ async function openSurah(n,a){
   QS=n;const [lt,mn,an,c,mk]=SURAH[n-1];
   $('qList').hidden=true;const R=$('qRead');R.hidden=false;
   R.innerHTML=`<div class="rd-top"><button class="back" id="qBack" aria-label="Kembali ke daftar surat">${BACK}</button><span class="tx"><b>${n}. ${esc(lt)}</b><small id="qjz">Juz ${juzOf(n,a||1)} · ${c} ayat</small></span><button class="iconb" id="qSurPlay" aria-label="Putar surat">${IPLAY}</button><button class="iconb" data-qjump aria-label="Lompat ke ayat">${IHASH}</button><button class="iconb" data-qrset aria-label="Pengaturan baca">${IAA}</button><i class="pg" id="qpg"></i></div>
-   <div class="rd-hero2"><div class="an">${an}</div><b>${esc(lt)}</b><p>${esc(mn)}</p><hr><p>${mk?'Makkiyah':'Madaniyah'} · ${c} ayat</p></div>
+   <div class="rd-hero2"><span class="tx"><b>${esc(lt)}</b><p>${esc(mn)} · ${mk?'Makkiyah':'Madaniyah'} · ${c} ayat</p></span><span class="an">${an}</span></div>
    ${n!==1&&n!==9?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}<div id="ays"><div class="ld">Memuat surat…</div></div>
    <div class="qnav">${n>1?`<button data-qopen="${n-1}"><small>‹ Sebelumnya</small>${esc(SURAH[n-2][0])}</button>`:'<span></span>'}${n<114?`<button data-qopen="${n+1}"><small>Berikutnya ›</small>${esc(SURAH[n][0])}</button>`:'<span></span>'}</div>`;
   window.scrollTo(0,0);
