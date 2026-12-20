@@ -350,7 +350,12 @@ button.it:active{background:var(--soft)}
 .prose li{margin:6px 0}
 .subh{display:flex;align-items:center;gap:12px;margin:14px 0 4px}.subh h2{margin:0;font-size:26px}
 .pcard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#13b57c,#0b7f55);color:#fff;margin:16px 0 12px}
-.pcard .big{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);font-size:21px;font-weight:800;display:grid;place-items:center;flex:none}
+.pcard .big{position:relative;overflow:hidden;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);font-size:21px;font-weight:800;display:grid;place-items:center;flex:none;cursor:pointer}
+.big img,.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}.ava{position:relative;overflow:hidden}
+.sh-o[data-v="gps"]{color:var(--acct)}.sh-o[data-v="gps"] small{color:var(--mute)}.pfe{padding:0 8px}.pfa{display:flex;align-items:center;gap:16px;margin:2px 0 18px}
+.pfa .big{position:relative;overflow:hidden;width:76px;height:76px;border-radius:50%;background:#0b7f55;color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;flex:none}
+.pfab{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.pfab label.ghost{display:inline-flex;align-items:center;cursor:pointer}
+.pff{display:block}.pff span{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 4px 6px}.pff input[readonly]{color:var(--mute)}
 .pcard b{font-size:20px;letter-spacing:-.4px;display:block}
 .pinfo{flex:1;min-width:0}.pinfo small{display:block;font-size:13px;opacity:.88;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
 .psync{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 9px}
@@ -843,6 +848,7 @@ const store={get(k,d){try{const v=localStorage.getItem('si_'+k);return v==null?d
 /* ---------- Data ---------- */
 const CITIES=[["Jakarta",-6.2088,106.8456,7],["Bogor",-6.5971,106.806,7],["Bandung",-6.9175,107.6191,7],["Semarang",-6.9667,110.4167,7],["Yogyakarta",-7.7956,110.3695,7],["Solo",-7.5755,110.8243,7],["Surabaya",-7.2575,112.7521,7],["Malang",-7.9666,112.6326,7],["Serang",-6.1201,106.1503,7],["Banda Aceh",5.5483,95.3238,7],["Medan",3.5952,98.6722,7],["Padang",-0.9471,100.4172,7],["Pekanbaru",0.5071,101.4478,7],["Batam",1.0456,104.0305,7],["Jambi",-1.6101,103.6131,7],["Palembang",-2.9761,104.7754,7],["Bandar Lampung",-5.3971,105.2668,7],["Pontianak",-0.0263,109.3425,7],["Banjarmasin",-3.3186,114.5944,8],["Balikpapan",-1.2379,116.8529,8],["Samarinda",-0.5022,117.1536,8],["Denpasar",-8.65,115.2167,8],["Mataram",-8.5833,116.1167,8],["Makassar",-5.1477,119.4327,8],["Manado",1.4748,124.8421,8],["Kendari",-3.9985,122.513,8],["Ambon",-3.6954,128.1814,9],["Jayapura",-2.5337,140.7181,9]];
 const TZN={7:"WIB",8:"WITA",9:"WIT"};
+const CITY=()=>S.gps&&S.gps.lat!=null?[S.gps.n,S.gps.lat,S.gps.lng,S.gps.tz]:CITIES[S.city]||CITIES[0];
 
 const SR_IKHLAS={ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾",lat:"Bismillāhir-raḥmānir-raḥīm. Qul huwallāhu aḥad(un). Allāhuṣ-ṣamad(u). Lam yalid wa lam yūlad. Wa lam yakul lahū kufuwan aḥad(un).",tr:"Katakanlah: Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu. Dia tidak beranak dan tidak diperanakkan. Dan tidak ada sesuatu pun yang setara dengan-Nya."};const SR_FALAQ={ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",lat:"Bismillāhir-raḥmānir-raḥīm. Qul a‘ūżu birabbil-falaq(i). Min syarri mā khalaq(a). Wa min syarri gāsiqin iżā waqab(a). Wa min syarrin-naffāṡāti fil-‘uqad(i). Wa min syarri ḥāsidin iżā ḥasad(a).",tr:"Katakanlah: Aku berlindung kepada Rabb yang menguasai subuh, dari kejahatan makhluk yang Dia ciptakan, dari kejahatan malam apabila telah gelap gulita, dari kejahatan wanita-wanita penyihir yang meniup pada buhul-buhul, dan dari kejahatan orang yang dengki apabila ia dengki."};const SR_NAS={ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",lat:"Bismillāhir-raḥmānir-raḥīm. Qul a‘ūżu birabbin-nās(i). Malikin-nās(i). Ilāhin-nās(i). Min syarril-waswāsil-khannās(i). Allażī yuwaswisu fī ṣudūrin-nās(i). Minal jinnati wan-nās(i).",tr:"Katakanlah: Aku berlindung kepada Rabb manusia, Raja manusia, sembahan manusia, dari kejahatan bisikan setan yang bersembunyi, yang membisikkan ke dalam dada manusia, dari golongan jin dan manusia."};
 const SURAH3={ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ ﴿٤﴾<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِنْ شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾<br><br>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",tr:"Membaca surat Al-Ikhlas, Al-Falaq, dan An-Nas."};
@@ -1089,7 +1095,7 @@ function hijri(d0){const d=new Date(d0.getTime()+(S.set.hj||0)*864e5);try{return
 
 /* ---------- Render: home ---------- */
 function cityNow(){
-  const [,,,tz]=CITIES[S.city];const n=new Date();
+  const [,,,tz]=CITY();const n=new Date();
   const utc=n.getTime()+n.getTimezoneOffset()*60000;return new Date(utc+tz*3600000);
 }
 const PICO={Terbit:'<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 4v6M9 7l3-3 3 3M4.5 12.5l1.5 1M19.5 12.5l-1.5 1"/>',Subuh:'<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6v3M5.6 9.6l1.6 1.6M18.4 9.6l-1.6 1.6"/>',Dzuhur:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',Ashar:'<circle cx="10" cy="10" r="4"/><path d="M10 2.5v2M2.5 10h2M4.7 4.7l1.4 1.4M14 18h7M11 21h10"/>',Maghrib:'<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 9V6M9.5 7.5L12 5l2.5 2.5M5 21h14"/>',Isya:'<path d="M18 4a8 8 0 1 0 2.5 12A6.5 6.5 0 0 1 18 4z"/>'};
@@ -1120,9 +1126,9 @@ function renderSky(k){
 }
 function skyKey(pt,mins){const t=Object.fromEntries(pt);if(S.skyDemo)return S.skyDemo;
   return mins<t.Subuh?'malam':mins<t.Terbit?'subuh':mins<t.Dzuhur?'pagi':mins<t.Ashar?'dzuhur':mins<t.Maghrib?'ashar':mins<t.Isya?'maghrib':'malam'}
-function skyNowKey(){const [,lat,lng,tz]=CITIES[S.city];const now=cityNow();return skyKey(prayer(now,lat,lng,tz),now.getHours()*60+now.getMinutes())}
+function skyNowKey(){const [,lat,lng,tz]=CITY();const now=cityNow();return skyKey(prayer(now,lat,lng,tz),now.getHours()*60+now.getMinutes())}
 function renderHome(){
-  const [nm,lat,lng,tz]=CITIES[S.city];const now=cityNow();
+  const [nm,lat,lng,tz]=CITY();const now=cityNow();
   const pt=prayer(now,lat,lng,tz);const mins=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
   const fard=pt.filter(p=>p[0]!=="Terbit");
   let nx=fard.find(p=>p[1]>mins),tomorrow=false;
@@ -1132,7 +1138,7 @@ function renderHome(){
   $('hero').innerHTML=`<div class="hero-next"><span class="per" style="margin:0 0 10px">Sekarang · ${SKY[sk].n}</span><div class="lbl">Sholat berikutnya${tomorrow?' · besok':''}</div><div class="nm">${nx[0]}<small>${hm(nx[1])}</small></div><div class="cd">− ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</div>
   <div class="dates"><span>${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</span><i>•</i><span>${esc(hijri(now))}</span></div></div>`;
   $('pt').innerHTML=fard.map(p=>`<div role="button" tabindex="0" data-bell="${p[0]}" aria-label="Atur adzan ${p[0]}" class="${p[0]===nx[0]?'now':(!tomorrow&&p[1]<=mins?'past':'')}"><i data-p="${p[0]}">${pic(p[0])}</i><small>${p[0]}</small><b>${hm(p[1])}</b><em class="bell">${bell(S.set.notif[p[0]])}</em></div>`).join('');
-  $('ptn').innerHTML=`<button class="ptc cityBtn" aria-haspopup="dialog">${PIN}<span>${esc(nm)}</span></button><span>${TZN[tz]} · Terbit ${hm(pt[1][1])}</span>`;
+  $('ptn').innerHTML=`<button class="ptc cityBtn" aria-haspopup="dialog">${PIN}<span>${esc(nm)}</span></button><span>${TZN[tz]||'GMT+'+tz} · Terbit ${hm(pt[1][1])}</span>`;
 }
 let hOff=0;const hIdx=()=>{const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);return (doy+hOff)%HADITS.length};
 function renderHadits(){
@@ -1252,7 +1258,7 @@ document.addEventListener('click',e=>{
     navigator.geolocation.getCurrentPosition(p=>{S.qLoc=[p.coords.latitude,p.coords.longitude];store.set('state',S);b.textContent='Lokasi saya dipakai';renderQ()},()=>{b.textContent='Pakai lokasi saya';toast('Izin lokasi ditolak')},{enableHighAccuracy:true,timeout:10000})}
 });
 function renderQ(){
-  let [nm,lat,lng]=CITIES[S.city];if(S.qLoc){[lat,lng]=S.qLoc;nm='lokasi Anda'}const k=[21.4225,39.8262];
+  let [nm,lat,lng]=CITY();if(S.qLoc){[lat,lng]=S.qLoc;nm='lokasi Anda'}const k=[21.4225,39.8262];
   const p1=rad(lat),p2=rad(k[0]),dl=rad(k[1]-lng);
   const b=(deg(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl)))+360)%360;
   const a=Math.sin((p2-p1)/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;const km=Math.round(6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)));
@@ -1303,7 +1309,7 @@ function openSheet(o){
   if(o.html){$('shL').innerHTML=o.html;o.mount&&o.mount($('shL'))}else shRender();
   $('shBg').hidden=false;$('sheet').hidden=false;document.body.style.overflow='hidden';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{$('shBg').classList.add('on');$('sheet').classList.add('on');
-    const s=$('shL').querySelector('.sel');if(s)s.scrollIntoView({block:'center'});const fi=$('shL').querySelector('[autofocus]');(fi||s||$('shX')).focus({preventScroll:true})}));
+    const s=$('shL').querySelector('.sel');if(s&&!o.noScroll)s.scrollIntoView({block:'center'});const fi=$('shL').querySelector('[autofocus]');(fi||s||$('shX')).focus({preventScroll:true})}));
 }
 function closeSheet(){
   if(!SH)return;SH=null;$('shBg').classList.remove('on');const sh=$('sheet');sh.classList.remove('on');sh.style.transform='';
@@ -1322,11 +1328,19 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&SH)closeSheet()});
  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);}
 
 const PIN='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-const renderCity=()=>{document.querySelectorAll('.cityBtn').forEach(b=>b.innerHTML=PIN+'<span>'+esc(CITIES[S.city][0])+'</span>')};
+const renderCity=()=>{document.querySelectorAll('.cityBtn').forEach(b=>b.innerHTML=PIN+'<span>'+esc(CITY()[0])+'</span>')};
 renderCity();
-const openCity=()=>openSheet({title:'Pilih kota',search:true,value:S.city,
-  items:CITIES.map((c,i)=>({v:i,label:c[0],group:{7:'WIB · Waktu Indonesia Barat',8:'WITA · Waktu Indonesia Tengah',9:'WIT · Waktu Indonesia Timur'}[c[3]]})).sort((a,b)=>CITIES[a.v][3]-CITIES[b.v][3]||a.label.localeCompare(b.label)),
-  onPick:v=>{S.city=v;S.qLoc=null;save();renderCity();renderHome();renderQ()}});
+const LOCIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>';
+function detectLoc(){if(!navigator.geolocation)return toast('Lokasi tidak tersedia di perangkat ini');toast('Mendeteksi lokasi…');
+  navigator.geolocation.getCurrentPosition(async p=>{const lat=+p.coords.latitude.toFixed(4),lng=+p.coords.longitude.toFixed(4);let n='Lokasi saya';
+    try{const j=await (await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}&limit=1`)).json();const q=j.features&&j.features[0]&&j.features[0].properties||{};n=q.city||q.county||q.district||q.town||q.state||q.name||n}catch(e){}
+    let tz=-new Date().getTimezoneOffset()/60;if(lng>94&&lng<142)tz=lng<114.5?7:lng<126?8:9;
+    if(lng>94&&lng<142&&lat<-1.5&&lat>-4.6&&lng>110&&lng<114.5)tz=7; /* Kalteng/Kalbar WIB */
+    S.gps={n:n.replace(/^(Kota|Kabupaten) /,''),lat,lng,tz};S.qLoc=null;save();renderCity();renderHome();renderQ();if(S.tab==='sholat')renderSholat();toast('Lokasi: '+S.gps.n)},
+   e=>toast(e.code===1?'Izin lokasi ditolak. Aktifkan di pengaturan browser.':'Lokasi belum ditemukan, coba lagi'),{enableHighAccuracy:true,timeout:12000,maximumAge:300000})}
+const openCity=()=>openSheet({title:'Pilih lokasi',search:true,noScroll:true,value:S.gps?'gps':S.city,
+  items:[{v:'gps',label:S.gps?'Lokasi saya: '+S.gps.n:'Deteksi lokasi saya',sub:S.gps?'Ketuk untuk perbarui lokasi':'Pakai GPS agar jadwal sesuai posisi Anda',group:'Lokasi otomatis'}].concat(CITIES.map((c,i)=>({v:i,label:c[0],group:{7:'WIB · Waktu Indonesia Barat',8:'WITA · Waktu Indonesia Tengah',9:'WIT · Waktu Indonesia Timur'}[c[3]]})).sort((a,b)=>CITIES[a.v][3]-CITIES[b.v][3]||a.label.localeCompare(b.label)),
+  ),onPick:v=>{if(v==='gps')return detectLoc();S.city=v;S.gps=null;S.qLoc=null;save();renderCity();renderHome();renderQ();if(S.tab==='sholat')renderSholat()}});
 $('tbPhrase').addEventListener('click',()=>openSheet({title:'Pilih bacaan',value:S.tb.p,
   items:TASBIH.map((t,i)=>{const [l,s]=t[1].split(' — ');return {v:i,label:l,sub:s,ar:t[0]}}),
   onPick:v=>{S.tb.p=v;S.tb.n=0;renderTb();save()}}));
@@ -1396,7 +1410,9 @@ const tog=(id,ic,c,t,on,sub,time)=>`<div class="it">${sic(ic,c)}<span class="tx"
 const arzRow=()=>`<div class="it" style="border-bottom:0">${sic('text','#1c7ed6')}<span class="tx">Ukuran teks Arab</span><span class="vl" id="arzV">${Math.round(S.set.arz*100)}%</span></div><div class="sub"><input type="range" id="arz" min="0.5" max="1.6" step="0.05" value="${S.set.arz}" aria-label="Ukuran teks Arab"><div class="ar" style="font-family:'Amiri Quran',serif;text-align:center">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div></div>`;
 function initials(n){return (n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
 function streak(){let n=0;const d=new Date();if(!S.log[today()])d.setDate(d.getDate()-1);for(;;){const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(S.log[k]&&S.log[k].length){n++;d.setDate(d.getDate()-1)}else break}return n}
-function renderAva(){document.querySelectorAll('.avaBtn').forEach(b=>b.textContent=initials(S.set.name))}
+const avaUrl=()=>S.set.photo||(USER&&USER.user_metadata&&(USER.user_metadata.avatar_url||USER.user_metadata.picture))||'';
+const avaHtml=()=>{const u=avaUrl();return u?`<img src="${esc(u)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''};
+function renderAva(){document.querySelectorAll('.avaBtn').forEach(b=>{b.innerHTML=esc(initials(S.set.name))+avaHtml()})}
 function applyPrefs(){
   const r=document.documentElement;if(S.set.theme==='system')delete r.dataset.theme;else r.dataset.theme=S.set.theme;
   r.style.setProperty('--arz',S.set.arz);r.style.setProperty('--trz',S.set.trz||1);document.body.classList.toggle('no-lat',!S.set.lat);document.body.classList.toggle('no-tr',!S.set.tr);
@@ -1409,13 +1425,13 @@ function renderProfile(){
     const sess=Object.values(S.log).reduce((a,l)=>a+l.length,0);
     const onA=PN.filter(p=>p!=='Terbit'&&st.notif[p]!=='off').length;
     const onR=Object.values(st.rem).filter(r=>r.on).length;
-    h=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Profil</h2></div><div class="pcard"><div class="big">${esc(initials(st.name))}</div><div class="pinfo"><b>${esc(st.name)}</b><small>${USER?esc(USER.email||''):'Mode tamu'}</small>${USER?'<span class="psync">Tersinkron</span>':''}</div><button class="pedit" id="pfEdit" aria-label="Ubah nama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+    h=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Profil</h2></div><div class="pcard"><div class="big">${esc(initials(st.name))}${avaHtml()}</div><div class="pinfo"><b>${esc(st.name)}</b><small>${USER?esc(USER.email||''):'Mode tamu'}</small>${USER?'<span class="psync">Tersinkron</span>':''}</div><button class="pedit" id="pfEdit" aria-label="Ubah profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
     ${USER?'':acctCard()}
     <div class="stats"><div><b>${streak()}</b><span>Hari beruntun</span></div><div><b>${sess}</b><span>Sesi dzikir</span></div><div><b>${S.tb.all.toLocaleString('id-ID')}</b><span>Total tasbih</span></div></div>
     <div class="gh">Tampilan</div><div class="thm">${[['light','Terang','<circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>'],['dark','Gelap','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],['system','Otomatis','<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/>']].map(([k,l,ic])=>`<button data-thm="${k}" class="${st.theme===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join('')}</div>
     <div class="gh">Pengaturan</div><div class="grp">
      ${row('','bell','#0e9f6e','Adzan & notifikasi',onA+' dari 5 aktif','Pilih suara adzan dan pengingat','data-psub="adzan"')}
-     ${row('','clock','#4c6ef5','Jadwal sholat',CITIES[S.city][0],(METHODS[st.method]||METHODS.kemenag).n,'data-psub="jadwal"')}
+     ${row('','clock','#4c6ef5','Jadwal sholat',CITY()[0],(METHODS[st.method]||METHODS.kemenag).n,'data-psub="jadwal"')}
      ${row('','heart','#e64980','Pengingat amalan',onR+' aktif','Dzikir, Al-Kahfi, puasa sunnah','data-psub="amal"')}
      ${row('','quran','#14a3b8','Al-Qur\'an',S.qMode==='mushaf'?'Mushaf':'Terjemahan','Mode baca, ukuran teks, penanda','data-psub="quran"')}
      ${row('','theme','#343a40','Tampilan',lbl(THEMES,st.theme),'Tema, langit beranda, latin','data-psub="tampilan"')}
@@ -1435,7 +1451,7 @@ function renderProfile(){
   }else{
     h=`<div class="subh"><button class="back" data-pback aria-label="Kembali">${BACK}</button><h2>${SUBS[sub]}</h2></div>`;
     if(sub==='adzan'){
-      const tm=Object.fromEntries(prayer(cityNow(),...CITIES[S.city].slice(1)));
+      const tm=Object.fromEntries(prayer(cityNow(),...CITY().slice(1)));
       h+=`<p class="small" style="margin:6px 4px 14px">Nyalakan atau matikan notifikasi per waktu sholat. Ketuk nama waktu untuk memilih suara dan pengingat.</p>
       ${pushCard()}<div style="height:14px"></div>
       <div id="adzBoxP">${adzRows(null,true)}</div>
@@ -1444,7 +1460,7 @@ function renderProfile(){
     }
     if(sub==='jadwal'){const adjN=Object.values(st.adj).filter(Boolean).length;
       h+=`<div class="grp" style="margin-top:14px">
-       ${row('city','pin','#0e9f6e','Lokasi',CITIES[S.city][0])}
+       ${row('city','pin','#0e9f6e','Lokasi',CITY()[0])}
        ${row('method','calc','#4c6ef5','Metode perhitungan',(METHODS[st.method]||METHODS.kemenag).n)}
        ${row('asr','sun','#f59f00','Waktu Ashar',st.asr===2?'Hanafi':'Jumhur')}
        ${row('adj','clock','#12b886','Koreksi waktu manual',adjN?adjN+' diubah':'Tidak ada')}
@@ -1474,10 +1490,10 @@ function renderProfile(){
 let tT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2200)}
 const upd=()=>{save();if(S.tab==='profil')renderProfile();if(S.tab==='sholat'&&typeof renderSholat==='function')renderSholat();renderHome()};
 function openPrayer(p,back){
-  const st=S.set,t=Object.fromEntries(prayer(cityNow(),...CITIES[S.city].slice(1)));
+  const st=S.set,t=Object.fromEntries(prayer(cityNow(),...CITY().slice(1)));
   const opt=([v,l,s,fl],ad)=>{const on=st.notif[p]===v;return `<button class="adzo${on?' sel':''}" data-pm="${v}"><span class="afl">${ad?fl:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${AIC[v]||''}</svg>`}</span><span class="atx">${esc(l)}${s?`<small>${esc(s)}</small>`:''}</span>${ad||v==='lbeep'?`<span class="pl" data-play="${v}" role="button" aria-label="Putar contoh ${esc(l)}">${PLAY}</span>`:''}<span class="ack">${on?CK:''}</span></button>`};
   const list=ADZAN;
-  const build=()=>`<p class="small" style="margin:0 10px 4px">${p} hari ini pukul <b>${hm(t[p])}</b> · ${esc(CITIES[S.city][0])}</p>
+  const build=()=>`<p class="small" style="margin:0 10px 4px">${p} hari ini pukul <b>${hm(t[p])}</b> · ${esc(CITY()[0])}</p>
     <div class="psec">Peringatan</div>${ALERT.filter(a=>p!=='Terbit'||a[0]!=='lbeep').map(a=>opt(a,0)).join('')}
     ${p!=='Terbit'?`<div class="psec">Adzan</div>${list.map(a=>opt(a,1)).join('')}<p class="adznote">Adzan diputar penuh saat aplikasi sedang terbuka. Saat aplikasi tertutup, ponsel memakai bunyi notifikasi.</p>`:''}
     <div class="psec">Ingatkan sebelum waktu</div><div class="chips2">${PREV.map(v=>`<button data-pre="${v}" class="${st.preP[p]===v?'on':''}">${v?v+' menit':'Tidak'}</button>`).join('')}</div>
@@ -1510,12 +1526,28 @@ function openSet(id,el){
   if(id==='reset')return openSheet({title:'Hapus semua data?',html:`<div class="prose"><p>Nama, progres dzikir, penanda Al-Qur'an, hitungan tasbih, dan semua pengaturan akan kembali ke awal.</p></div><div style="padding:4px 8px;display:grid;gap:10px"><button class="btn red" id="rsOk">Hapus data</button><button class="ghost" style="min-height:48px" id="rsNo">Batal</button></div>`,
     mount:r=>r.onclick=e=>{if(e.target.id==='rsNo')closeSheet();if(e.target.id==='rsOk'){try{localStorage.removeItem('si_state')}catch(x){}location.reload()}}});
 }
+function editProfile(){
+  const prov=USER&&USER.app_metadata&&USER.app_metadata.provider;
+  const build=()=>`<div class="pfe"><div class="pfa"><span class="big">${esc(initials(S.set.name))}${avaHtml()}</span>
+     <div class="pfab"><label class="ghost">Ganti foto<input type="file" accept="image/*" id="pfFile" hidden></label>${S.set.photo?'<button class="ghost" id="pfDel">Hapus foto</button>':''}</div></div>
+    <label class="pff"><span>Nama</span><input class="shin" id="nmIn" maxlength="40" value="${esc(S.set.name)}" autocomplete="name"></label>
+    <label class="pff"><span>Email</span><input class="shin" value="${esc(USER?USER.email||'':'')}" placeholder="Belum masuk (mode tamu)" readonly></label>
+    <p class="adznote" style="margin:-4px 4px 14px">${USER?`Akun aktif${prov?' · masuk dengan '+(prov==='google'?'Google':'email'):''}. Email tidak bisa diubah dari sini.`:'Masuk agar nama, foto, dan pengaturan tersimpan di semua perangkat.'}</p>
+    ${USER?'':'<button class="ghost" data-go="auth" style="width:100%;min-height:46px;margin-bottom:10px">Masuk atau daftar</button>'}
+    <button class="btn" id="nmOk">Simpan</button></div>`;
+  openSheet({title:'Ubah profil',html:build(),mount:r=>{
+    const f=()=>{const v=$('nmIn').value.trim();if(v){S.set.name=v;if(SB&&USER)SB.auth.updateUser({data:{full_name:v}}).catch(()=>{})}save();renderAva();renderProfile();closeSheet();toast('Profil disimpan')};
+    r.onclick=e=>{if(e.target.id==='nmOk')f();if(e.target.id==='pfDel'){S.set.photo='';save();renderAva();renderProfile();r.innerHTML=build()}};
+    r.onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='nmIn')f()};
+    r.onchange=e=>{if(e.target.id!=='pfFile'||!e.target.files[0])return;const fl=e.target.files[0],im=new Image();im.onload=()=>{const c=document.createElement('canvas'),z=192;c.width=c.height=z;const k=Math.min(im.width,im.height);
+      c.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);URL.revokeObjectURL(im.src);const nm=$('nmIn').value;S.set.photo=c.toDataURL('image/jpeg',.82);save();renderAva();renderProfile();r.innerHTML=build();$('nmIn').value=nm};
+      im.onerror=()=>toast('Foto tidak bisa dibaca');im.src=URL.createObjectURL(fl)}}})}
 function editName(){openSheet({title:'Nama Anda',html:`<div style="padding:0 8px"><input class="shin" id="nmIn" maxlength="40" value="${esc(S.set.name)}" autofocus aria-label="Nama"><button class="btn" id="nmOk">Simpan</button></div>`,
   mount:r=>{const f=()=>{const v=$('nmIn').value.trim();if(v){S.set.name=v;save();renderAva();renderProfile()}closeSheet()};r.onclick=e=>{if(e.target.id==='nmOk')f()};$('nmIn').onkeydown=e=>{if(e.key==='Enter')f()}}})}
 document.addEventListener('click',e=>{
   if(e.target.closest('.avaBtn')){S.psub=null;return go('profil')}
   const th=e.target.closest('[data-thm]');if(th){S.set.theme=th.dataset.thm;applyPrefs();save();setTheme();renderProfile();return}
-  if(e.target.closest('#pfEdit'))return editName();
+  if(e.target.closest('#pfEdit')||e.target.closest('.pcard .big'))return editProfile();
   const ps=e.target.closest('[data-psub]');if(ps){S.psub=ps.dataset.psub;renderProfile();return scrollTo(0,0)}
   if(e.target.closest('[data-pback]')){S.psub=null;renderProfile();return scrollTo(0,0)}
   const b=e.target.closest('[data-bell]');if(b){SHD=null;return go('sholat')}
@@ -2152,14 +2184,14 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('[data-logout]')&&SB){openSheet({title:'Keluar dari akun?',html:`<div class="prose"><p>Data di perangkat ini tetap ada. Masuk lagi kapan saja untuk menyinkronkan.</p></div><div style="padding:4px 8px;display:grid;gap:10px"><button class="btn red" id="loOk">Keluar</button><button class="ghost" style="min-height:48px" id="loNo">Batal</button></div>`,mount:r=>r.onclick=async ev=>{if(ev.target.id==='loNo')closeSheet();if(ev.target.id==='loOk'){closeSheet();await SB.auth.signOut();toast('Anda sudah keluar')}}});return}
 });
 /* sinkron */
-const SKEYS=['set','qBm','qLast','dFav','tSv','log','city','qMode','tF','sh'];
+const SKEYS=['set','qBm','qLast','dFav','tSv','log','city','gps','qMode','tF','sh'];
 function pack(){const o={};SKEYS.forEach(k=>o[k]=S[k]);o.tbAll=S.tb.all;return o}
 function mergeIn(r){if(!r)return;
   if(r.set)S.set=Object.assign({},S.set,r.set,{adj:Object.assign({},S.set.adj,r.set.adj),notif:Object.assign({},S.set.notif,r.set.notif),preP:Object.assign({},S.set.preP,r.set.preP),rem:Object.assign({},S.set.rem,r.set.rem)});
   const uni=(a,b,k)=>{const m=new Map();(a||[]).concat(b||[]).forEach(x=>m.set(k(x),x));return [...m.values()]};
   if(r.sh){S.sh=S.sh||{};for(const k in r.sh)S.sh[k]=Object.assign({},r.sh[k],S.sh[k])}S.qBm=uni(S.qBm,r.qBm,x=>x.s+':'+x.a);S.dFav=uni(S.dFav,r.dFav,x=>x);S.tSv=uni(S.tSv,r.tSv,x=>x);
   S.log=S.log||{};for(const d in (r.log||{}))S.log[d]=[...new Set([...(S.log[d]||[]),...r.log[d]])];
-  if(r.qLast&&!S.qLast)S.qLast=r.qLast;if(r.city!=null)S.city=r.city;if(r.qMode)S.qMode=r.qMode;
+  if(r.qLast&&!S.qLast)S.qLast=r.qLast;if(r.city!=null)S.city=r.city;if(r.gps!==undefined)S.gps=r.gps;if(r.qMode)S.qMode=r.qMode;
   S.tb.all=Math.max(S.tb.all||0,r.tbAll||0);
 }
 async function syncPull(){if(!SB||!USER)return;syncing=true;
@@ -2429,7 +2461,7 @@ function adzPushBar(){
   return `<div class="adzst"><span>Notifikasi belum aktif di HP ini.</span><button id="pushOn">Aktifkan</button></div>`;
 }
 function adzRows(focus,noBar){
-  const st=S.set,t=Object.fromEntries(prayer(cityNow(),...CITIES[S.city].slice(1)));
+  const st=S.set,t=Object.fromEntries(prayer(cityNow(),...CITY().slice(1)));
   const all=FARD.every(adzOn),any=FARD.some(adzOn);
   const sw=(k,on,lbl)=>`<label class="sw"><input type="checkbox" data-ptog="${k}" ${on?'checked':''} aria-label="${lbl}"><i></i></label>`;
   const row=p=>{const on=adzOn(p),m=st.notif[p];const sub=on?`${modeName(m)}${p!=='Terbit'&&+st.preP[p]?` · ingatkan ${st.preP[p]} mnt sebelumnya`:''}`:'Nonaktif';
@@ -2495,7 +2527,7 @@ function renderSholat(){
   const wd=(sel.getDay()+6)%7,mon=new Date(sel);mon.setDate(sel.getDate()-wd);
   const week=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d});
   const wsum=week.reduce((a,d)=>a+(d>now&&dKey(d)!==tk?0:shCount(dKey(d))),0),wmax=week.filter(d=>d<=now||dKey(d)===tk).length*5;
-  const [city,lat,lng,tz]=CITIES[S.city],T=prayer(sel,lat,lng,tz),mins=now.getHours()*60+now.getMinutes(),o=shGet(sk),done=shCount(sk);
+  const [city,lat,lng,tz]=CITY(),T=prayer(sel,lat,lng,tz),mins=now.getHours()*60+now.getMinutes(),o=shGet(sk),done=shCount(sk);
   const fmt=sel.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
   const rows=T.filter(([p])=>p!=='Terbit').map(([p,m])=>{
     const ok=!!o[p],can=!isFuture&&(!isToday||m<=mins),on=adzOn(p);
@@ -2580,8 +2612,8 @@ function mjListHtml(){
 async function mjStart(){
   MJ.loading=true;MJ.err='';$('mjList').innerHTML=mjListHtml();
   const pos=await new Promise(ok=>{if(!navigator.geolocation)return ok(null);navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude]),()=>ok(null),{enableHighAccuracy:true,timeout:10000,maximumAge:120000})});
-  const [,clat,clng]=CITIES[S.city];MJ.me=pos||[clat,clng];
-  if(!pos)toast('Lokasi tidak diizinkan, memakai pusat kota '+CITIES[S.city][0]);
+  const [,clat,clng]=CITY();MJ.me=pos||[clat,clng];
+  if(!pos)toast('Lokasi tidak diizinkan, memakai pusat kota '+CITY()[0]);
   try{await loadLeaflet()}catch(e){$('mjMap').innerHTML='<div class="mjph">Peta tidak bisa dimuat</div>'}
   if(window.L&&$('mjMap')){
     if(MJ.map){MJ.map.remove();MJ.map=null}
@@ -2690,7 +2722,7 @@ const pushSupported=()=>'serviceWorker' in navigator&&'PushManager' in window&&'
 const pushPerm=()=>('Notification' in window)?Notification.permission:'unsupported';
 function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 function pushItems(extra){
-  const st=S.set,[city,lat,lng,tz]=CITIES[S.city],out=[],now=Date.now(),base0=cityNow();
+  const st=S.set,[city,lat,lng,tz]=CITY(),out=[],now=Date.now(),base0=cityNow();
   const add=(ms,title,body,tag,url,silent)=>{if(ms>now+5000)out.push({at:new Date(ms).toISOString(),title,body,tag,url:url||'./#beranda',silent:!!silent})};
   for(let i=0;i<7;i++){
     const d=new Date(base0.getFullYear(),base0.getMonth(),base0.getDate()+i,12);
@@ -2720,7 +2752,7 @@ async function pushSync(ask,extra){
   if(!pushSupported())return false;
   const sub=await pushGetSub(ask);if(!sub)return false;
   const j=sub.toJSON();j.ua=navigator.userAgent.slice(0,200);
-  const {error}=await SB.rpc('push_sync',{sub:j,items:pushItems(extra),city:CITIES[S.city][0]});
+  const {error}=await SB.rpc('push_sync',{sub:j,items:pushItems(extra),city:CITY()[0]});
   if(error){console.warn('push_sync',error);if(ask)toast('Gagal menyimpan jadwal notifikasi, coba lagi');return false}
   S.pushOn=1;S.pushAt=Date.now();S.pushSig=pushSig();store.set('state',S);return true;
 }
@@ -2728,7 +2760,7 @@ async function pushOff(){
   try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await SB.rpc('push_unsub',{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}
   S.pushOn=0;store.set('state',S);
 }
-const pushSig=()=>JSON.stringify([S.city,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem]);
+const pushSig=()=>JSON.stringify([S.city,S.gps,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem]);
 let pushT=0;
 function pushMaybe(){if(!S.pushOn||pushPerm()!=='granted'||!pushSupported())return;
   if(S.pushSig!==pushSig()||Date.now()-(S.pushAt||0)>12*3600e3){clearTimeout(pushT);pushT=setTimeout(()=>pushSync(false),2500)}}
@@ -2763,7 +2795,7 @@ if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{});
 }
 setInterval(renderHome,1000);
-setInterval(()=>{try{if(document.visibilityState!=='visible')return;const [,lat,lng,tz]=CITIES[S.city],n=cityNow(),m=n.getHours()*60+n.getMinutes();
+setInterval(()=>{try{if(document.visibilityState!=='visible')return;const [,lat,lng,tz]=CITY(),n=cityNow(),m=n.getHours()*60+n.getMinutes();
   for(const [p,t] of prayer(n,lat,lng,tz)){if(p==='Terbit'||t!==m)continue;const mode=S.set.notif[p],key=today()+':'+p;if(!(isAdzan(mode)||mode==='lbeep')||S.adzPlayed===key)continue;
     S.adzPlayed=key;store.set('state',S);adzPlay(mode);toast('Telah masuk waktu '+p+'. Ketuk di mana saja untuk menghentikan adzan');
     const stop=()=>{adzStop();document.removeEventListener('pointerdown',stop,true)};setTimeout(()=>document.addEventListener('pointerdown',stop,true),800)}}catch(e){}},15000);
