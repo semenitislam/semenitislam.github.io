@@ -360,6 +360,14 @@ button.it:active{background:var(--soft)}
 .aop{width:92px;height:92px;border-radius:50%;border:0;background:#fff;color:#0a2a1f;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,255,255,.12);cursor:pointer}
 .aop svg{width:34px;height:34px}.aop.on{animation:aop 1.6s ease-in-out infinite}@keyframes aop{50%{box-shadow:0 0 0 18px rgba(255,255,255,.06)}}
 .aon{margin:18px 0 0;font-size:14px;opacity:.8}.aoc{margin-top:40px;border:0;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-weight:700;border-radius:999px;padding:12px 34px;cursor:pointer}
+.whl{padding:0 8px}.whh{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;font-size:12.5px;font-weight:700;color:var(--mute);text-align:center;margin-bottom:6px}
+.whw{position:relative;display:grid;grid-template-columns:1.6fr 1fr;gap:10px;height:220px}
+.whband{position:absolute;left:0;right:0;top:88px;height:44px;border-radius:12px;background:var(--soft);pointer-events:none}
+.wcol{position:relative;height:220px;overflow-y:auto;scroll-snap-type:y mandatory;padding:88px 0;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);overscroll-behavior:contain}
+.wcol::-webkit-scrollbar{display:none}
+.whi{height:44px;display:flex;align-items:center;justify-content:center;gap:8px;scroll-snap-align:center;font-size:16px;color:var(--mute);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;transition:color .15s,font-size .15s}
+.whi.on{color:var(--ink);font-weight:700;font-size:17px}.whi .wn{font-size:12px;color:var(--mute);font-weight:600;min-width:22px;text-align:right}
+.rd-top .caret{display:inline-block;width:6px;height:6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);margin-left:4px;vertical-align:middle}
 .pfe{padding:0 8px}.pfa{display:flex;align-items:center;gap:16px;margin:2px 0 18px}
 .pfa .big{position:relative;overflow:hidden;width:76px;height:76px;border-radius:50%;background:#0b7f55;color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;flex:none}
 .pfab{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.pfab label.ghost{display:inline-flex;align-items:center;cursor:pointer}
@@ -1642,7 +1650,7 @@ function renderQItems(){
 async function openSurah(n,a){
   QS=n;const [lt,mn,an,c,mk]=SURAH[n-1];
   $('qList').hidden=true;const R=$('qRead');R.hidden=false;
-  R.innerHTML=`<div class="rd-top"><button class="back" id="qBack" aria-label="Kembali ke daftar surat">${BACK}</button><span class="tx"><b>${n}. ${esc(lt)}</b><small id="qjz">Juz ${juzOf(n,a||1)} · ${c} ayat</small></span><button class="iconb" id="qSurPlay" aria-label="Putar surat">${IPLAY}</button><button class="iconb" data-qjump aria-label="Lompat ke ayat">${IHASH}</button><button class="iconb" data-qrset aria-label="Pengaturan baca">${IAA}</button><i class="pg" id="qpg"></i></div>
+  R.innerHTML=`<div class="rd-top"><button class="back" id="qBack" aria-label="Kembali ke daftar surat">${BACK}</button><span class="tx" data-qjump role="button" style="cursor:pointer"><b>${n}. ${esc(lt)} <i class="caret"></i></b><small id="qjz">Juz ${juzOf(n,a||1)} · ${c} ayat</small></span><button class="iconb" id="qSurPlay" aria-label="Putar surat">${IPLAY}</button><button class="iconb" data-qjump aria-label="Pergi ke surat dan ayat">${IHASH}</button><button class="iconb" data-qrset aria-label="Pengaturan baca">${IAA}</button><i class="pg" id="qpg"></i></div>
    <div class="rd-hero2"><span class="tx"><b>${esc(lt)}</b><p>${esc(mn)} · ${mk?'Makkiyah':'Madaniyah'} · ${c} ayat</p></span><span class="an">${an}</span></div>
    ${n!==1&&n!==9?'<div class="bsm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>':''}<div id="ays"><div class="ld">Memuat surat…</div></div>
    <div class="qnav">${n>1?`<button data-qopen="${n-1}"><small>‹ Sebelumnya</small>${esc(SURAH[n-2][0])}</button>`:'<span></span>'}${n<114?`<button data-qopen="${n+1}"><small>Berikutnya ›</small>${esc(SURAH[n][0])}</button>`:'<span></span>'}</div>`;
@@ -1682,9 +1690,23 @@ function readSettings(){
     r.oninput=e=>{if(e.target.id==='arz2'){S.set.arz=+e.target.value;$('arzV2').textContent=Math.round(S.set.arz*100)+'%';applyPrefs();save()}}}});
 }
 function jumpAyat(){
-  const c=SURAH[QS-1][3];
-  openSheet({title:'Lompat ke ayat',html:`<div style="padding:0 8px"><input class="shin" id="jIn" type="number" inputmode="numeric" min="1" max="${c}" placeholder="1 – ${c}" autofocus aria-label="Nomor ayat"><button class="btn" id="jOk">Buka ayat</button></div>`,
-   mount:r=>{const f=()=>{const v=Math.max(1,Math.min(c,parseInt($('jIn').value)||1));closeSheet();setTimeout(()=>document.getElementById('ay-'+v)?.scrollIntoView({block:'center',behavior:'smooth'}),330)};r.onclick=e=>{if(e.target.id==='jOk')f()};$('jIn').onkeydown=e=>{if(e.key==='Enter')f()}}});
+  const IH=44;let cs=QS,ca=(S.qLast&&S.qLast.s===QS&&S.qLast.a)||1;
+  const vis=[...document.querySelectorAll('#ays [id^="ay-"]')].find(el=>el.getBoundingClientRect().bottom>140);if(vis)ca=+vis.id.slice(3)||ca;
+  const sCol=()=>SURAH.map(([lt],i)=>`<div class="whi" data-i="${i}"><span class="wn">${i+1}</span>${esc(lt)}</div>`).join('');
+  const aCol=n=>Array.from({length:SURAH[n-1][3]},(_,i)=>`<div class="whi" data-i="${i}">${i+1}</div>`).join('');
+  openSheet({title:'Pergi ke',html:`<div class="whl"><div class="whh"><span>Surat</span><span>Ayat</span></div>
+     <div class="whw"><div class="whband"></div><div class="wcol" id="wS">${sCol()}</div><div class="wcol wa" id="wA">${aCol(cs)}</div></div>
+     <p class="adznote" id="wInfo" style="text-align:center;margin:10px 0 12px"></p><button class="btn" id="wOk">Buka</button></div>`,
+   mount:r=>{const S1=$('wS'),A1=$('wA');
+     const mark=(col,i)=>col.querySelectorAll('.whi').forEach((x,k)=>x.classList.toggle('on',k===i));
+     const info=()=>{$('wInfo').textContent=`${SURAH[cs-1][0]} · ayat ${ca} dari ${SURAH[cs-1][3]} · Juz ${juzOf(cs,ca)}`};
+     const to=(col,i,sm)=>col.scrollTo({top:i*IH,behavior:sm?'smooth':'auto'});
+     const watch=(col,fn)=>{let t=0;col.addEventListener('scroll',()=>{const i=Math.round(col.scrollTop/IH);mark(col,i);clearTimeout(t);t=setTimeout(()=>fn(i),90)},{passive:true});
+       col.addEventListener('click',e=>{const it=e.target.closest('.whi');if(it)to(col,+it.dataset.i,true)})};
+     watch(S1,i=>{const n=Math.min(114,Math.max(1,i+1));if(n!==cs){cs=n;ca=1;A1.innerHTML=aCol(cs);to(A1,0);mark(A1,0)}info()});
+     watch(A1,i=>{ca=Math.min(SURAH[cs-1][3],Math.max(1,i+1));info()});
+     requestAnimationFrame(()=>{to(S1,cs-1);to(A1,ca-1);mark(S1,cs-1);mark(A1,ca-1);info()});
+     $('wOk').onclick=()=>{closeSheet();if(cs===QS)setTimeout(()=>document.getElementById('ay-'+ca)?.scrollIntoView({block:'center',behavior:'smooth'}),330);else openSurah(cs,ca)}}});
 }
 function closeSurah(){$('qRead').hidden=true;$('qRead').innerHTML='';$('qList').hidden=false;QS=0;renderQList()}
 document.addEventListener('input',e=>{if(e.target.id==='qQ')renderQItems()});
