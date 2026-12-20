@@ -352,7 +352,7 @@ button.it:active{background:var(--soft)}
 .pcard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#13b57c,#0b7f55);color:#fff;margin:16px 0 12px}
 .pcard .big{position:relative;overflow:hidden;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);font-size:21px;font-weight:800;display:grid;place-items:center;flex:none;cursor:pointer}
 .big img,.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}.ava{position:relative;overflow:hidden}
-.sh-o[data-v="gps"]{color:var(--acct)}.sh-o[data-v="gps"] small{color:var(--mute)}.pfe{padding:0 8px}.pfa{display:flex;align-items:center;gap:16px;margin:2px 0 18px}
+.sh-o[data-v="gps"]{color:var(--acct)}.sh-o[data-v="gps"] small{color:var(--mute)}.vadd{width:100%;min-height:46px;margin:0 0 12px;color:var(--acct);font-weight:700}.pfe{padding:0 8px}.pfa{display:flex;align-items:center;gap:16px;margin:2px 0 18px}
 .pfa .big{position:relative;overflow:hidden;width:76px;height:76px;border-radius:50%;background:#0b7f55;color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;flex:none}
 .pfab{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.pfab label.ghost{display:inline-flex;align-items:center;cursor:pointer}
 .pff{display:block}.pff span{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:0 4px 6px}.pff input[readonly]{color:var(--mute)}
@@ -2023,11 +2023,29 @@ function tPost(p){
 const IGV=[["DhHPGlQqi34", "Iblis dan Nabi Adam", "Dua makhluk sama-sama melanggar perintah Allah. Satu dilaknat selamanya, satu diampuni."], ["DhFzfdCqPHm", "Kaum Tsamud dan unta mukjizat", "Mereka meminta mukjizat. Allah memberikannya. Lalu mereka sendiri yang membunuhnya."], ["DhCuFlQKUJC", "Kesombongan kaum 'Ad", "Mereka bertanya dengan sombong: siapa yang lebih kuat dari kami?"], ["Dg_yvTrqL_V", "Nabi Syu'aib dan timbangan", "Satu kaum dibinasakan, dan salah satu dosanya terlihat sepele: mengurangi timbangan."], ["Dg97Y1bKBOM", "Maryam dan bayi yang berbicara", "Seorang bayi yang baru lahir berbicara, membela ibunya."], ["Dg620fYqAPD", "Kerajaan Nabi Sulaiman", "Angin dan jin tunduk kepadanya. Tapi setiap nikmat beliau sambut dengan syukur."], ["Dg34jT-qu2Z", "Nabi Musa dan Khidhir", "Nabi besar yang Allah ajak bicara langsung, diperintahkan untuk belajar."], ["Dg1FjDpKiVR", "Laut terbelah", "Di depan lautan, di belakang pasukan Fir'aun. Tidak ada jalan keluar, begitu kelihatannya."], ["DgyqSkOq20i", "Para penyihir Fir'aun", "Pagi hari mereka penyihir. Sore harinya, mereka mati syahid."], ["DgwTJAxq1GH", "Ibu Nabi Musa", "Seorang ibu menghanyutkan bayinya ke sungai, karena yakin pada janji Allah."], ["Dgte2Z6q9gf", "Doa Nabi Zakariya", "Usianya sangat tua, istrinya mandul. Tapi beliau tetap berdoa, dan Allah mengabulkannya."], ["Dgr2O5kKPUj", "Nabi Yusuf memaafkan", "Dibuang ke sumur oleh saudaranya sendiri, lalu saat berkuasa justru memaafkan mereka."], ["DgqmCBRq5F-", "950 tahun dakwah Nabi Nuh", "950 tahun berdakwah, dan anaknya sendiri tidak ikut beriman."], ["DgoNlw0qiNr", "Kesabaran Nabi Ayyub", "Hartanya habis, keluarganya pergi, tubuhnya sakit bertahun-tahun. Beliau hanya mengadu kepada Allah."], ["DgmhQXOqzi6", "Doa Nabi Yunus", "Tiga lapis kegelapan, dan satu doa yang membuat Allah menyelamatkannya."], ["Dgl2QF3KGyX", "Membangun Ka'bah", "Dua orang membangun rumah paling mulia di bumi, tapi justru takut amalnya tidak diterima."], ["Dgi5oHzKMc1", "Ujian Nabi Ibrahim dan Ismail", "Anak yang ditunggu bertahun-tahun, lalu Allah memerintahkan untuk menyembelihnya."], ["Dgglo5dKZx-", "Ibrahim dan raja Namrud", "Satu kalimat, dan raja yang merasa paling berkuasa langsung terdiam."], ["Dge1o9tq1fX", "Api yang tidak membakar", "Api sebesar itu, tapi tidak membakar. Kok bisa?"]];
 const VPAL=[['#1d2f6b','#0c1638'],['#5a3a1a','#2b1a0b'],['#1f4d3a','#0d2a1f'],['#4a2c5e','#1f1230'],['#7a3b1d','#331607'],['#14485a','#071f28']];
 const IPLAYV='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
+let VLIST=IGV.slice(),VDB=new Set();
+async function loadVideos(){if(!SB)return;try{const {data,error}=await SB.from('videos').select('id,title,hook,hidden,created_at').order('created_at',{ascending:false}).limit(200);if(error)throw error;
+  const base=new Set(IGV.map(v=>v[0]));VDB=new Set((data||[]).map(r=>r.id));const hid=new Set((data||[]).filter(r=>r.hidden).map(r=>r.id));
+  VLIST=(data||[]).filter(r=>!r.hidden&&!base.has(r.id)).map(r=>[r.id,r.title,r.hook||'']).concat(IGV.filter(v=>!hid.has(v[0])));renderVids()}catch(e){}}
+function renderVids(){const v=$('vstrip');if(v)v.innerHTML=vStrip();if(S.tab==='tips'&&S.tMode==='video')renderTips()}
+const vStrip=()=>VLIST.slice(0,8).map(([id,t,h],i)=>{const [a,b]=VPAL[(VLIST.length-1-i)%VPAL.length];return `<button class="vcard" data-vid="${i}" style="${vBg(id,a,b)}"><span class="vno">#${VLIST.length-i}</span><span class="vpl">${IPLAYV}</span><b>${esc(t)}</b></button>`}).join('');
+function addVid(){openSheet({title:'Tambah video kisah',html:`<div class="pfe">
+   <label class="pff"><span>Link reel Instagram</span><input class="shin" id="avL" placeholder="https://www.instagram.com/reel/…" inputmode="url"></label>
+   <label class="pff"><span>Judul</span><input class="shin" id="avT" maxlength="80" placeholder="mis. Kisah Nabi Yunus"></label>
+   <label class="pff"><span>Kalimat pembuka (opsional)</span><input class="shin" id="avH" maxlength="200" placeholder="Satu kalimat yang bikin penasaran"></label>
+   <p class="adznote" style="margin:-4px 4px 14px">Video langsung tampil untuk semua pengguna. Thumbnail muncul otomatis dalam ±30 menit.</p>
+   <button class="btn" id="avOk">Simpan</button></div>`,mount:r=>r.onclick=async e=>{if(e.target.id!=='avOk')return;
+    const m=($('avL').value.match(/instagram\.com\/(?:[\w.]+\/)?(?:reels?|p|tv)\/([A-Za-z0-9_-]{5,40})/)||[])[1],t=$('avT').value.trim(),h=$('avH').value.trim();
+    if(!m)return toast('Link reel belum benar');if(!t)return toast('Judul belum diisi');e.target.disabled=true;
+    const {error}=await SB.from('videos').upsert({id:m,title:t,hook:h||null,hidden:false});e.target.disabled=false;
+    if(error)return toast('Gagal menyimpan: '+error.message);closeSheet();toast('Video ditambahkan');loadVideos()}})}
+async function hideVid(id){if(!confirm('Sembunyikan video ini dari aplikasi?'))return;const it=VLIST.find(v=>v[0]===id)||[id,'-',''];
+  const {error}=await SB.from('videos').upsert({id,title:it[1],hook:it[2]||null,hidden:true});if(error)return toast('Gagal: '+error.message);closeSheet();toast('Video disembunyikan');loadVideos()}
 const vBg=(id,a,b)=>`background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.82)),url(icons/vid/${id}.jpg) center top/128% auto no-repeat,linear-gradient(160deg,${a},${b})`;
 function vidGrid(){return `<a class="igfol" href="https://www.instagram.com/semenitislam/" target="_blank" rel="noopener"><img src="icons/logo.png" alt=""><span><b>@semenitislam</b><small>Animasi kisah nabi dan makna ibadah</small></span><em>Ikuti</em></a>
-  <div class="vgrid">${IGV.map(([id,t,h],i)=>{const [a,b]=VPAL[(IGV.length-1-i)%VPAL.length];return `<button class="vcard" data-vid="${i}" style="${vBg(id,a,b)}"><span class="vno">#${IGV.length-i}</span><span class="vpl">${IPLAYV}</span><b>${esc(t)}</b><small>${esc(h)}</small></button>`}).join('')}</div>`}
-function openVid(i){const [id,t]=IGV[i];openSheet({title:t,html:`<div class="vwrap"><iframe src="https://www.instagram.com/reel/${id}/embed/" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="${esc(t)}"></iframe></div>
-  <div style="display:flex;gap:10px;padding:10px 8px 2px">${i>0?`<button class="ghost" data-vid="${i-1}" style="flex:1;min-height:46px">‹ Sebelumnya</button>`:''}<a class="btn" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener" style="flex:1.4;display:flex;align-items:center;justify-content:center;text-decoration:none">Buka di Instagram</a>${i<IGV.length-1?`<button class="ghost" data-vid="${i+1}" style="flex:1;min-height:46px">Berikutnya ›</button>`:''}</div>`})}
+  ${ISOWN?'<button class="ghost vadd" data-vadd>+ Tambah video dari Instagram</button>':''}<div class="vgrid">${VLIST.map(([id,t,h],i)=>{const [a,b]=VPAL[(VLIST.length-1-i)%VPAL.length];return `<button class="vcard" data-vid="${i}" style="${vBg(id,a,b)}"><span class="vno">#${VLIST.length-i}</span><span class="vpl">${IPLAYV}</span><b>${esc(t)}</b><small>${esc(h)}</small></button>`}).join('')}</div>`}
+function openVid(i){const [id,t]=VLIST[i];openSheet({title:t,html:`<div class="vwrap"><iframe src="https://www.instagram.com/reel/${id}/embed/" loading="lazy" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture" title="${esc(t)}"></iframe></div>
+  <div style="display:flex;gap:10px;padding:10px 8px 2px">${i>0?`<button class="ghost" data-vid="${i-1}" style="flex:1;min-height:46px">‹ Sebelumnya</button>`:''}<a class="btn" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener" style="flex:1.4;display:flex;align-items:center;justify-content:center;text-decoration:none">Buka di Instagram</a>${i<VLIST.length-1?`<button class="ghost" data-vid="${i+1}" style="flex:1;min-height:46px">Berikutnya ›</button>`:''}</div>${ISOWN?`<button class="dang" data-vhide="${id}" style="margin:10px 8px 0;width:calc(100% - 16px)">Sembunyikan video ini</button>`:''}`})}
 function renderTips(){
   if(S.tMode==='video'){$('tView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Tips Salaf</h2></div>
    <div class="seg"><button data-tmode="tips">Tips & atsar</button><button data-tmode="video" class="on">Video kisah</button></div>${vidGrid()}`;return}
@@ -2043,6 +2061,7 @@ function tCur(id){const p=TIPS.find(x=>x.id===id),c=document.querySelector(`[dat
 document.addEventListener('click',e=>{
   const tm=e.target.closest('[data-tmode]');if(tm){S.tMode=tm.dataset.tmode;save();renderTips();return}
   const vd=e.target.closest('[data-vid]');if(vd)return openVid(+vd.dataset.vid);
+  if(e.target.closest('[data-vadd]'))return addVid();const vh=e.target.closest('[data-vhide]');if(vh)return hideVid(vh.dataset.vhide);
   const f=e.target.closest('[data-tf]');if(f){S.tF=f.dataset.tf;save();renderTips();return}
   const sv=e.target.closest('[data-tsave]');if(sv){const id=sv.dataset.tsave;S.tSv=S.tSv||[];if(tSaved(id)){S.tSv=S.tSv.filter(x=>x!==id);toast('Dihapus dari simpanan')}else{if(needLogin('tips'))return;S.tSv.push(id);toast('Tersimpan')}save();sv.classList.toggle('on',tSaved(id));sv.innerHTML=tSaved(id)?IBM:IBMO;return}
   const st=e.target.closest('[data-tstory]');if(st){const [p,k]=tCur(st.dataset.tstory),x=p.s[k];return openStory({kind:p.c==='Atsar'?'Nasihat salaf':'Tips salaf',title:p.c==='Atsar'?p.title:x.h,ar:x.ar||'',tr:x.b.replace(/^“|”$/g,''),src:x.src,font:'naskh',stats:p.c==='Atsar'?[['Atsar','#'+(p.atsar+1)],['Kategori','Salaf']]:[['Tips',(k+1)+'/'+p.s.length],['Kategori',p.c]]})}
@@ -2223,7 +2242,7 @@ function acctCard(){
 
 async function checkAdmin(){
   let a=false;if(SB&&USER){try{const {data}=await SB.from('admins').select('user_id').eq('user_id',USER.id).maybeSingle();a=!!data}catch(e){}}
-  if(a!==ISOWN){ISOWN=a;const d=$('dAdm');if(d){d.dataset.on='';d.innerHTML=adminHTML()}renderWall()}
+  if(a!==ISOWN){ISOWN=a;const d=$('dAdm');if(d){d.dataset.on='';d.innerHTML=adminHTML()}renderWall();renderVids()}
 }
 async function loadDonors(){
   if(!SB){DONERR='Daftar donatur tampil setelah server tersambung.';return renderWall()}
@@ -2780,7 +2799,7 @@ document.addEventListener('click',async e=>{
     const ok=await pushSync(false,{at:new Date(Date.now()+6000).toISOString(),title:'Tes notifikasi Semenit Islam',body:'Alhamdulillah, notifikasi waktu sholat sudah berjalan di HP ini.',tag:'tes',url:'./#profil',silent:false});
     if(!ok){b.disabled=false;b.textContent='Kirim tes';toast('Gagal mengirim tes')}else toast('Tes dijadwalkan, tunggu sekitar 1 menit')}
 });
-{const v=$('vstrip');if(v)v.innerHTML=IGV.slice(0,8).map(([id,t,h],i)=>{const [a,b]=VPAL[(IGV.length-1-i)%VPAL.length];return `<button class="vcard" data-vid="${i}" style="${vBg(id,a,b)}"><span class="vno">#${IGV.length-i}</span><span class="vpl">${IPLAYV}</span><b>${esc(t)}</b></button>`}).join('')}
+{const v=$('vstrip');if(v)v.innerHTML=vStrip()}loadVideos();
 document.addEventListener('click',e=>{if(e.target.closest('[data-seevid]')){S.tMode='video';save();go('tips')}});
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>8),{passive:true});
 renderInstallCard();setTimeout(()=>{try{pushMaybe()}catch(e){}},3000);

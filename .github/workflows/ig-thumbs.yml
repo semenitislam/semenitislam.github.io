@@ -1,6 +1,8 @@
 name: Ambil thumbnail video Instagram
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
   push:
     paths: ['.github/workflows/ig-thumbs.yml']
 permissions:
@@ -14,12 +16,18 @@ jobs:
         run: |
           pip install -q pillow
           python3 - <<'PY'
-          import re,urllib.request,html,io,os
+          import re,urllib.request,html,io,os,json
           from PIL import Image
           src=open('index.html',encoding='utf8').read()
           igv=src[src.index('const IGV=['):]
           igv=igv[:igv.index('];')]
-          ids=re.findall(r'\["([\w-]{11})"',igv)
+          ids=re.findall(r'\["([\w-]{5,40})"',igv)
+          cfg=open('config.js',encoding='utf8').read()
+          su=re.search(r'supabaseUrl\s*:\s*["\']([^"\']+)',cfg).group(1); sk=re.search(r'supabaseAnonKey\s*:\s*["\']([^"\']+)',cfg).group(1)
+          try:
+            rows=json.loads(urllib.request.urlopen(urllib.request.Request(su+'/rest/v1/videos?select=id',headers={'apikey':sk,'Authorization':'Bearer '+sk}),timeout=20).read())
+            ids+= [r['id'] for r in rows if r['id'] not in ids]
+          except Exception as e: print('DB',e)
           os.makedirs('icons/vid',exist_ok=True)
           UA={'User-Agent':'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1','Accept-Language':'id-ID,id;q=0.9'}
           ok=0
