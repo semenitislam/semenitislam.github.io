@@ -1235,7 +1235,7 @@ let DZSW=0;
 const DID=(()=>{let d='';try{d=localStorage.getItem('si_did')||''}catch(e){}if(!/^[a-z0-9]{8,40}$/.test(d)){d=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('').slice(0,24);try{localStorage.setItem('si_did',d)}catch(e){}}return d})();
 const jktDay=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 function hit(kind,v){try{if(!SB||!DID)return;const day=jktDay();let h={};try{h=JSON.parse(localStorage.getItem('si_hits')||'{}')}catch(e){}if(h.d!==day)h={d:day,k:[]};const k=kind+':'+v;if(h.k.includes(k))return;h.k.push(k);localStorage.setItem('si_hits',JSON.stringify(h));
-  SB.from('hits').upsert({did:DID,kind,v},{onConflict:'day,did,kind,v',ignoreDuplicates:true}).then(r=>{if(r.error){h.k=h.k.filter(x=>x!==k);localStorage.setItem('si_hits',JSON.stringify(h))}})}catch(e){}}
+  SB.from('hits').insert({did:DID,kind,v}).then(r=>{if(r.error&&r.error.code!=='23505'){h.k=h.k.filter(x=>x!==k);localStorage.setItem('si_hits',JSON.stringify(h))}})}catch(e){}}
 const openMode=()=>NATIVE?'android':isStandalone()?'pwa':'browser';
 setTimeout(()=>hit('open',openMode()),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hit('open',openMode())});
 const VLBL={beranda:'Beranda',quran:"Al-Qur'an",dzikir:'Dzikir',doa:'Doa',tasbih:'Tasbih',kiblat:'Kiblat',profil:'Profil',tips:'Tips & video',donasi:'Donasi',auth:'Masuk/daftar',haji:'Haji & umrah',sholat:'Sholat',masjid:'Masjid terdekat',live:'Live & kajian',stat:'Statistik'};
