@@ -1,0 +1,15 @@
+{
+  "appId": "id.semenitislam.app",
+  "appName": "Semenit Islam",
+  "webDir": "www",
+  "server": {
+    "url": "https://semenitislam.github.io/",
+    "errorPath": "index.html",
+    "allowNavigation": ["semenitislam.github.io", "*.supabase.co"]
+  },
+  "android": { "backgroundColor": "#1f4d3a" },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#1f4d3a", "showSpinner": false, "androidScaleType": "CENTER_INSIDE" },
+    "LocalNotifications": { "smallIcon": "ic_stat_semenit", "iconColor": "#1f4d3a" }
+  }
+}
