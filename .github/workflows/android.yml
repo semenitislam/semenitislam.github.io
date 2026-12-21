@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     paths: ['native/**', '.github/workflows/android.yml']
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -35,3 +37,9 @@ jobs:
           path: |
             native/android/app/build/outputs/bundle/release/*.aab
             native/android/app/build/outputs/apk/debug/*.apk
+      - name: Simpan hasil build ke branch android-build
+        run: |
+          mkdir -p /tmp/out && cp native/android/app/build/outputs/bundle/release/*.aab /tmp/out/semenit-islam-unsigned.aab && cp native/android/app/build/outputs/apk/debug/*.apk /tmp/out/semenit-islam-debug.apk
+          cd /tmp/out && git init -q -b android-build && git config user.name semenit-bot && git config user.email semenitislamofficial@gmail.com
+          echo "Build #${{ github.run_number }} dari ${{ github.sha }}" > README.md && git add -A && git commit -qm "Build #${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" android-build
