@@ -1079,6 +1079,8 @@ for(const k in S.set.notif)if(S.set.notif[k]==="adzan")S.set.notif[k]=S.set.soun
 S.qBm=S.qBm||[];S.qTab=S.qTab||"surat";S.qMode=S.qMode||"tr";S.psub=null;S.dzT=S.dzT||{};
 S.log=S.log||{};S.tb.all=S.tb.all||0;if(S.tb.day!==today()){S.tb.total=0;S.tb.day=today()}
 if(S.dzDay!==today()){S.dz={};S.dzDay=today()}
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const LN=NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins.LocalNotifications:null;
 const save=()=>{store.set('state',S);if(typeof queueSync==='function')queueSync();try{if(typeof pushMaybe==='function')pushMaybe()}catch(e){}};
 window.claude?.hot?.snapshot?.(()=>S);
 
@@ -1223,7 +1225,7 @@ let DZI=0;
  document.addEventListener('touchend',e=>{if(!sx||!e.target.closest('#dzList.dzsw'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700){DZSW=Date.now();dzGo(DZI+(dx<0?1:-1),true)}},{passive:true});}
 let DZSW=0;
 /* Layar adzan: dibuka dari notifikasi waktu sholat */
-function adzOverlay(p,atMs){const mode=S.set.notif[p];const k=isAdzan(mode)?mode:(S.set.sound||'d1');const nm=(ADZAN.find(a=>a[0]===k)||[,''])[1].replace(/^Adzan \(|\)$/g,'');
+function adzOverlay(p,atMs,noAuto){const mode=S.set.notif[p];const k=isAdzan(mode)?mode:(S.set.sound||'d1');const nm=(ADZAN.find(a=>a[0]===k)||[,''])[1].replace(/^Adzan \(|\)$/g,'');
   S.adzPlayed=today()+':'+p;store.set('state',S);
   const d=document.createElement('div');d.id='adzOv';d.innerHTML=`<div class="aov"><p class="aot">Telah masuk waktu</p><h1>${esc(p)}</h1><p class="aoh">${hm(Math.round((new Date(atMs).getHours()*60+new Date(atMs).getMinutes())))} · ${esc(CITY()[0])}</p>
     <p class="aoa" lang="ar" dir="rtl">اللهُ أَكْبَرُ اللهُ أَكْبَرُ</p>
@@ -1233,7 +1235,7 @@ function adzOverlay(p,atMs){const mode=S.set.notif[p];const k=isAdzan(mode)?mode
   const play=()=>{adzPlay(k);set(true);if(ADZAU)ADZAU.onended=()=>set(false)};
   $('aoPlay').onclick=()=>{if($('aoPlay').classList.contains('on')){adzStop();set(false)}else play()};
   $('aoX').onclick=()=>{adzStop();d.remove()};
-  try{ADZAU&&ADZAU.pause();const a=new Audio('audio/adzan/'+k+'.mp3');a.play().then(()=>{ADZAU=a;ADZK=k;set(true);a.onended=()=>set(false)}).catch(()=>{})}catch(e){}}
+  if(!noAuto)try{ADZAU&&ADZAU.pause();const a=new Audio('audio/adzan/'+k+'.mp3');a.play().then(()=>{ADZAU=a;ADZK=k;set(true);a.onended=()=>set(false)}).catch(()=>{})}catch(e){}}
 function adzFromUrl(){const q=new URLSearchParams(location.search),p=q.get('adzan'),at=+q.get('at')||0;if(!p)return;
   history.replaceState(history.state,'',location.pathname+location.hash);if(Date.now()-at<20*60000&&FARD.includes(p))setTimeout(()=>adzOverlay(p,at),300)}
 /* Geser dari tepi kiri layar untuk kembali (ala iOS) */
@@ -2223,7 +2225,7 @@ function renderAuth(){
       <button class="btn" ${off?'disabled':''}>Kirim tautan</button></form>
       <button class="alink" data-amode="masuk">‹ Kembali ke masuk</button>`
     :`<div class="segm" style="margin:0 0 16px"><button data-amode="masuk" class="${m==='masuk'?'on':''}">Masuk</button><button data-amode="daftar" class="${m==='daftar'?'on':''}">Daftar</button></div>
-      ${CFG.googleEnabled?`<button class="gbtn" id="aG" ${off?'disabled':''}>${IGOOG}${m==='daftar'?'Daftar':'Masuk'} dengan Google</button>
+      ${CFG.googleEnabled&&!NATIVE?`<button class="gbtn" id="aG" ${off?'disabled':''}>${IGOOG}${m==='daftar'?'Daftar':'Masuk'} dengan Google</button>
       <div class="aor"><span>atau dengan email</span></div>`:''}
       <form id="aForm" class="dform" novalidate>
        ${m==='daftar'?`<label>Nama<input id="aN" autocomplete="name" maxlength="40" required></label>`:''}
@@ -2376,7 +2378,7 @@ const IS_IOS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navi
 const IS_AND=/Android/.test(UA);
 const IN_APP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Twitter|WhatsApp|GSA\//.test(UA);
 const IOS_NOT_SAFARI=IS_IOS&&/CriOS|FxiOS|EdgiOS/.test(UA);
-const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isStandalone=()=>NATIVE||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const IIC={
  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>',
  add:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>',
@@ -2796,20 +2798,20 @@ function openMore(){
 }
 /* ===== Notifikasi waktu sholat (Web Push via Supabase) ===== */
 let VAPID='';async function getVapid(){if(!VAPID&&SB){try{const {data}=await SB.rpc('push_pubkey');VAPID=data||''}catch(e){}}return VAPID}
-const pushSupported=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!SB;
-const pushPerm=()=>('Notification' in window)?Notification.permission:'unsupported';
+const pushSupported=()=>NATIVE?!!LN:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!SB;
+const pushPerm=()=>NATIVE?(S.nPerm||'default'):('Notification' in window)?Notification.permission:'unsupported';
 function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 function pushItems(extra){
   const st=S.set,[city,lat,lng,tz]=CITY(),out=[],now=Date.now(),base0=cityNow();
-  const add=(ms,title,body,tag,url,silent)=>{if(ms>now+5000)out.push({at:new Date(ms).toISOString(),title,body,tag,url:url||'./#beranda',silent:!!silent})};
+  const add=(ms,title,body,tag,url,silent,ch)=>{if(ms>now+5000)out.push({at:new Date(ms).toISOString(),title,body,tag,url:url||'./#beranda',silent:!!silent,ch:ch||(silent?'vib':'beep')})};
   for(let i=0;i<7;i++){
     const d=new Date(base0.getFullYear(),base0.getMonth(),base0.getDate()+i,12);
     const day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-tz*3600000,at=m=>day+m*60000;
     for(const [p,m] of prayer(d,lat,lng,tz)){
       const mode=st.notif[p];if(!mode||mode==='off')continue;const sil=mode==='vib';
-      if(p==='Terbit')add(at(m),'Matahari terbit · '+hm(m),'Waktu Subuh telah berakhir di '+city+'.','Terbit','./#beranda',sil);
-      else add(at(m),'Waktu '+p+' · '+hm(m),'Telah masuk waktu sholat '+p+' untuk '+city+' dan sekitarnya. '+(isAdzan(mode)?'Ketuk untuk memutar adzan.':'Mari tunaikan sholat.'),p,isAdzan(mode)?'./?adzan='+encodeURIComponent(p)+'&at='+at(m)+'#beranda':'./#beranda',sil);
-      const pre=+st.preP[p]||0;if(pre>0&&p!=='Terbit')add(at(m-pre),pre+' menit lagi '+p,p+' pukul '+hm(m)+'. Bersiap dan ambil wudhu.','pre-'+p,'./#beranda',true);
+      if(p==='Terbit')add(at(m),'Matahari terbit · '+hm(m),'Waktu Subuh telah berakhir di '+city+'.','Terbit','./#beranda',sil,mode);
+      else add(at(m),'Waktu '+p+' · '+hm(m),'Telah masuk waktu sholat '+p+' untuk '+city+' dan sekitarnya. '+(isAdzan(mode)?'Ketuk untuk memutar adzan.':'Mari tunaikan sholat.'),p,isAdzan(mode)?'./?adzan='+encodeURIComponent(p)+'&at='+at(m)+'#beranda':'./#beranda',sil,mode);
+      const pre=+st.preP[p]||0;if(pre>0&&p!=='Terbit')add(at(m-pre),pre+' menit lagi '+p,p+' pukul '+hm(m)+'. Bersiap dan ambil wudhu.','pre-'+p,'./#beranda',true,'vib');
     }
     const R=st.rem||{},tm=t=>{const [h,mm]=(t||'0:0').split(':').map(Number);return at(h*60+mm)};
     if(R.pagi&&R.pagi.on)add(tm(R.pagi.t),'Dzikir pagi','Luangkan semenit untuk dzikir pagi sesuai Hisnul Muslim.','dz-pagi','./#dzikir');
@@ -2826,7 +2828,22 @@ async function pushGetSub(ask){
   if(!sub&&ask){const k=await getVapid();if(!k){toast('Server notifikasi belum siap, coba lagi nanti');return null}const p=await Notification.requestPermission();if(p!=='granted')return null;sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(k)})}
   return sub;
 }
+const NCH={d1:'adzan_d1',q1:'adzan_q1',lbeep:'lbeep',vib:'senyap',beep:'notif'};
+async function nativeChannels(){const C=[['adzan_d1','Adzan Yasser Al-Dosari',5,'adzan_d1.mp3'],['adzan_q1','Adzan Nasser Al-Qatami',5,'adzan_q1.mp3'],['lbeep','Bip panjang',5,'lbeep.mp3'],['notif','Suara notifikasi bawaan',4,null],['senyap','Senyap',2,null]];
+  for(const [id,name,importance,sound] of C){const o={id,name,description:'Pengingat waktu sholat Semenit Islam',importance,visibility:1,vibration:importance>2,lights:true,lightColor:'#1F4D3A'};if(sound)o.sound=sound;try{await LN.createChannel(o)}catch(e){}}}
+async function nativeSync(ask,extra){
+  let p=await LN.checkPermissions();if(p.display!=='granted'&&ask)p=await LN.requestPermissions();S.nPerm=p.display;if(p.display!=='granted'){store.set('state',S);return false}
+  await nativeChannels();
+  if(ask){try{const ex=await LN.checkExactNotificationSetting();if(ex&&ex.exact_alarm&&ex.exact_alarm!=='granted'&&confirm('Agar adzan berbunyi tepat waktu, izinkan "Alarm & pengingat" untuk Semenit Islam di layar berikutnya.'))await LN.changeExactNotificationSetting()}catch(e){}}
+  try{const pd=await LN.getPending();if(pd.notifications&&pd.notifications.length)await LN.cancel({notifications:pd.notifications.map(n=>({id:n.id}))})}catch(e){}
+  const its=pushItems(extra);
+  await LN.schedule({notifications:its.map((it,i)=>({id:1000+i,title:it.title,body:it.body,largeBody:it.body,schedule:{at:new Date(it.at),allowWhileIdle:true},channelId:NCH[it.ch]||'notif',smallIcon:'ic_stat_semenit',iconColor:'#1F4D3A',autoCancel:true,extra:{url:it.url}}))});
+  S.pushOn=1;S.pushAt=Date.now();S.pushSig=pushSig();store.set('state',S);return true}
+if(LN){LN.addListener('localNotificationActionPerformed',ev=>{try{const u=new URL((ev.notification&&ev.notification.extra&&ev.notification.extra.url)||'./',location.href),p=u.searchParams.get('adzan');
+  if(p)setTimeout(()=>adzOverlay(p,+u.searchParams.get('at')||Date.now(),true),300);else{const h=u.hash.slice(1);if(h&&VIEWS.includes(h))go(h)}}catch(e){}});
+  LN.checkPermissions().then(p=>{S.nPerm=p.display}).catch(()=>{})}
 async function pushSync(ask,extra){
+  if(NATIVE)return LN?nativeSync(ask,extra):false;
   if(!pushSupported())return false;
   const sub=await pushGetSub(ask);if(!sub)return false;
   const j=sub.toJSON();j.ua=navigator.userAgent.slice(0,200);
@@ -2835,12 +2852,13 @@ async function pushSync(ask,extra){
   S.pushOn=1;S.pushAt=Date.now();S.pushSig=pushSig();store.set('state',S);return true;
 }
 async function pushOff(){
+  if(NATIVE){try{const pd=await LN.getPending();if(pd.notifications.length)await LN.cancel({notifications:pd.notifications.map(n=>({id:n.id}))})}catch(e){}S.pushOn=0;store.set('state',S);return}
   try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await SB.rpc('push_unsub',{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}
   S.pushOn=0;store.set('state',S);
 }
 const pushSig=()=>JSON.stringify(['v2',S.city,S.gps,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem]);
 let pushT=0;
-function pushMaybe(){if(!S.pushOn||pushPerm()!=='granted'||!pushSupported())return;
+function pushMaybe(){if(!S.pushOn||!pushSupported()||(!NATIVE&&pushPerm()!=='granted'))return;
   if(S.pushSig!==pushSig()||Date.now()-(S.pushAt||0)>12*3600e3){clearTimeout(pushT);pushT=setTimeout(()=>pushSync(false),2500)}}
 function pushCard(){
   const ios=IS_IOS,sa=isStandalone(),perm=pushPerm();
@@ -2874,7 +2892,7 @@ if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
 }
 setInterval(renderHome,1000);
 setInterval(()=>{try{if(document.visibilityState!=='visible')return;const [,lat,lng,tz]=CITY(),n=cityNow(),m=n.getHours()*60+n.getMinutes();
-  if($('adzOv'))return;
+  if($('adzOv')||(NATIVE&&S.pushOn))return;
   for(const [p,t] of prayer(n,lat,lng,tz)){if(p==='Terbit'||t!==m)continue;const mode=S.set.notif[p],key=today()+':'+p;if(!(isAdzan(mode)||mode==='lbeep')||S.adzPlayed===key)continue;
     S.adzPlayed=key;store.set('state',S);adzPlay(mode);toast('Telah masuk waktu '+p+'. Ketuk di mana saja untuk menghentikan adzan');
     const stop=()=>{adzStop();document.removeEventListener('pointerdown',stop,true)};setTimeout(()=>document.addEventListener('pointerdown',stop,true),800)}}catch(e){}},15000);
