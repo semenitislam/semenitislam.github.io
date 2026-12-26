@@ -18,4 +18,5 @@ Fungsi: `card(nama_file, tag, teks_hadits, sumber, cta, qsize)` di week1_make.py
 
 Aturan konten: hanya hadits shahih/hasan dengan nomor riwayat yang jelas, sumber ditulis di kartu & caption,
 caption cocok dengan teks kartu, tanpa ajakan donasi, CTA ke semenitislam.github.io atau halaman /dzikir-*.
-Jadwal: Selasa & Jumat 05.45, Rabu & Minggu 19.00 WIB. Hindari emoji 🕋 😄 🤍 di caption Business Suite (memotong teks).
+Story harian (stories_make.py, 1080x1920): Sen 16.30 dzikir petang, Sel 05.30 dzikir pagi, Rab 12.00 fitur adzan, Kam 18.30 live kajian, Jum 05.30 Al-Kahfi, Sab 09.00 cara pasang, Min 20.00 Ayat Kursi sebelum tidur. Tiap story diberi stiker Tautan (Edit > Stiker lainnya > Tautan) di bawah tombol URL.
+Jadwal feed: Selasa & Jumat 05.45, Rabu & Minggu 19.00 WIB. Hindari emoji 🕋 😄 🤍 di caption Business Suite (memotong teks).
