@@ -14,10 +14,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Semenit Islam">
+<link rel="canonical" href="https://semenitislam.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://semenitislam.github.io/">
+<meta property="og:site_name" content="Semenit Islam">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Semenit Islam", "url": "https://semenitislam.github.io/", "applicationCategory": "LifestyleApplication", "operatingSystem": "Android, iOS, Web", "inLanguage": "id", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "IDR"}, "description": "Aplikasi muslim gratis tanpa iklan: jadwal sholat dan adzan, Al-Qur'an 114 surat dengan latin dan murottal, dzikir pagi petang, doa harian dengan sumber hadits, live Makkah dan kajian.", "image": "https://semenitislam.github.io/icons/og.png", "sameAs": ["https://www.instagram.com/semenitislam/"]}</script>
 <meta property="og:title" content="Semenit Islam">
-<meta property="og:description" content="Al-Qur'an, dzikir, dan doa sesuai sunnah. Cukup semenit sehari.">
+<meta property="og:description" content="Jadwal sholat & adzan, Al-Qur'an, dzikir, dan doa sesuai sunnah. Gratis, tanpa iklan.">
 <meta property="og:image" content="https://semenitislam.github.io/icons/og.png">
-<meta name="claude:search" content="Prototipe aplikasi muslim Semenit Islam berbasis sunnah: Al-Qur'an 114 surat dengan terjemahan, jadwal sholat per kota, dzikir pagi dan petang dengan penghitung, dzikir setelah sholat, doa harian lengkap dengan teks Arab, latin, terjemah dan sumber hadits, hadits harian, tasbih digital, dan arah kiblat. Ada menu Tips Salaf berupa postingan carousel, halaman profil dan pengaturan adzan, notifikasi, metode perhitungan, tema, dan ukuran teks Arab. Tampilan bergaya super-app: pita hijau di atas dengan kolom cari, kartu jadwal sholat yang menumpuk, ikon menu berwarna dalam kotak membulat, banner kuning hadits, dan navigasi bawah berbentuk pil mengambang.">
 <style>
 @font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Naskh Arabic";src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
@@ -40,6 +46,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 </style>
 </head>
 <body>
+<noscript><p>Semenit Islam: jadwal sholat, Al-Qur\'an, <a href="/dzikir-pagi/">dzikir pagi</a>, <a href="/dzikir-petang/">dzikir petang</a>, <a href="/dzikir-setelah-sholat/">dzikir setelah sholat</a>, dan doa harian sesuai sunnah.</p></noscript>
 <div class="app">
 
 <style>
@@ -401,7 +408,7 @@ button.it:active{background:var(--soft)}
 .stw{display:flex;justify-content:center;padding:2px 10px 6px}.stw img{height:min(50vh,500px);aspect-ratio:9/16;border-radius:18px;background:var(--soft);box-shadow:0 10px 30px rgba(0,0,0,.18);transition:opacity .2s;object-fit:cover}
 .donec{display:flex;align-items:center;gap:12px;padding:16px 18px;border-radius:22px;background:linear-gradient(135deg,#13b57c,#0b7f55);color:#fff;margin:12px 0}
 .donec b{display:block;font-size:16px}.donec small{opacity:.88;font-size:13px}
-.donec button{margin-left:auto;flex:none;border:0;border-radius:999px;background:#fff;color:#0b7f55;font-weight:800;padding:10px 14px;min-height:42px;font-size:14px}
+.dnb{margin-left:auto;display:flex;flex-direction:column;gap:6px;flex:none}.donec button{flex:none;border:0;border-radius:999px;background:#fff;color:#0b7f55;font-weight:800;padding:10px 14px;min-height:42px;font-size:14px}
 .chev{width:16px;height:16px;flex:none;color:var(--mute);opacity:.6}
 .dci{border-radius:13px;display:grid;place-items:center;flex:none}.dci svg{width:56%;height:56%}
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
@@ -1223,7 +1230,7 @@ function renderDz(){
     ${x.f?`<div class="fad"><b>Keutamaan:</b> ${esc(x.f)}</div>`:''}
     <span class="src">${esc(x.src)}</span></div>`}).join('');
   $('dzBar').style.width=(tot?done/tot*100:0)+'%';
-  if(tot&&done>=tot)$('dzList').insertAdjacentHTML('afterbegin',`<div class="donec"><div><b>Masya Allah, selesai!</b><small>Dzikir ${S.dzm==='sholat'?'setelah sholat':S.dzm} hari ini lengkap</small></div><button data-dzstory>Bagikan ke Story</button></div>`);
+  if(tot&&done>=tot)$('dzList').insertAdjacentHTML('afterbegin',`<div class="donec"><div><b>Masya Allah, selesai!</b><small>Dzikir ${S.dzm==='sholat'?'setelah sholat':S.dzm} hari ini lengkap</small></div><div class="dnb"><button data-dzinvite>Ajak teman</button><button data-dzstory>Story</button></div></div>`);
   $('dzInfo').textContent=`${items.filter(x=>(S.dz[key(x.id)]||0)>=x.n).length}/${items.length} selesai`;
   if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><div class="dzbp"><i style="width:${tot?done/tot*100:0}%"></i></div><div class="dzbl"><span>Bacaan ${DZI+1} dari ${items.length}</span><span id="dzSel">${items.filter(i=>(S.dz[key(i.id)]||0)>=i.n).length} selesai</span></div><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span></button><button class="dzrb" data-dzr="${x.id}" ${c?'':'style="visibility:hidden"'} aria-label="Ulangi bacaan ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>`}else $('dzPos').innerHTML='';
 }
@@ -1231,6 +1238,11 @@ let DZI=0;
 {let sx=0,sy=0,st=0;document.addEventListener('touchstart',e=>{if(!e.target.closest('#dzList.dzsw'))return;const t=e.touches[0];if(t.clientX<EDGEW)return;sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
  document.addEventListener('touchend',e=>{if(!sx||!e.target.closest('#dzList.dzsw'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=0;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-st<700){DZSW=Date.now();dzGo(DZI+(dx<0?1:-1),true)}},{passive:true});}
 let DZSW=0;
+const DZPG={pagi:'dzikir-pagi',petang:'dzikir-petang',sholat:'dzikir-setelah-sholat'};
+document.addEventListener('click',e=>{if(!e.target.closest('[data-dzinvite]'))return;const m=S.dzm||'pagi',nm=m==='sholat'?'dzikir setelah sholat':'dzikir '+m;
+  const t=`Alhamdulillah, ${nm} hari ini sudah selesai. Yuk ${nm} bareng, bacaannya lengkap Arab, latin, arti & dalilnya, ada penghitungnya juga. Gratis tanpa iklan:\nhttps://semenitislam.github.io/${DZPG[m]}/`;
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');hit('view','invite')});
+{const q=new URLSearchParams(location.search),m=q.get('dz');if(m&&DZPG[m]){S.dzm=m;try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(e){}}}
 /* Statistik anonim: ID acak per perangkat (tanpa nama/email), satu catatan per hari per item */
 const DID=(()=>{let d='';try{d=localStorage.getItem('si_did')||''}catch(e){}if(!/^[a-z0-9]{8,40}$/.test(d)){d=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('').slice(0,24);try{localStorage.setItem('si_did',d)}catch(e){}}return d})();
 const jktDay=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
