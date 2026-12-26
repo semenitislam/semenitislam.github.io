@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /tools/
 Allow: /
 
 Sitemap: https://semenitislam.github.io/sitemap.xml
