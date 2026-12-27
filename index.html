@@ -2187,6 +2187,7 @@ function renderDonasi(){const _a=1;
   $('nView').innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Donasi</h2></div><p class="dnt">Dukung Semenit Islam</p>
   <div class="dnh"><div class="dnh-t"><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b><p>Semenit Islam gratis dan tanpa iklan. Donasi Anda dipakai agar aplikasi ini bisa dipasang di HP Android dan iPhone, lengkap dengan adzan, notifikasi, dan murottal 114 surat.</p><p style="margin-top:8px;font-weight:800;color:#ffd97a">100% donasi masuk untuk Semenit Islam.</p></div>
    <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="34" y="10" width="52" height="96" rx="12" fill="#fff" opacity=".95"/><rect x="40" y="22" width="40" height="66" rx="5" fill="#1f4d3a"/><image href="icons/logo.png" x="42" y="37" width="36" height="36"/><circle cx="60" cy="97" r="4" fill="#1f4d3a"/><path d="M96 30l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6-4.5-4 6-1z" fill="#ffd97a"/></svg></div>
+  <div class="psec" style="padding:4px 4px 8px">Dari Indonesia: transfer bank</div>
   <div class="card dbank">
    <div class="row" style="flex-wrap:nowrap"><span class="bkl">jago</span><div style="flex:1"><small>${esc(DON.bank)}</small><b>${esc(DON.name)}</b></div></div>
    <div class="dno"><span>${DON.no.replace(/(\d{4})(?=\d)/g,'$1 ')}</span><button class="btn" data-dcp="no" style="width:auto;min-height:44px;padding:0 18px">${ICOPY.replace('<svg','<svg width="16" height="16" style="vertical-align:-3px;margin-right:6px"')}Salin</button></div>
@@ -2195,9 +2196,10 @@ function renderDonasi(){const _a=1;
    ${sel?`<div class="dsel"><span>Transfer <b>${rupiah(sel)}</b> ke rekening di atas</span><button class="ghost" data-dcp="nom">Salin nominal</button></div>`:''}
    <p class="small" style="margin:12px 0 0">Transfer lewat aplikasi bank atau e-wallet apa pun. Donasi bersifat sukarela, dan semua fitur tetap gratis untuk semua.</p>
   </div>
-  <a class="card dkofi" href="https://ko-fi.com/semenitislam" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;margin-top:12px">
+  <div class="psec" style="padding:16px 4px 8px">Dari luar negeri: PayPal atau kartu</div>
+  <a class="card dkofi" href="https://ko-fi.com/semenitislam" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;">
    <span style="flex:none;width:44px;height:44px;border-radius:12px;background:#1f4d3a;color:#ffd97a;display:grid;place-items:center;font-weight:800">$</span>
-   <span style="flex:1"><small>Dari luar negeri / PayPal / kartu</small><b style="display:block">Donasi lewat Ko-fi</b><small>ko-fi.com/semenitislam · USD, sekali atau bulanan</small></span>
+   <span style="flex:1"><small>PayPal / kartu kredit / debit</small><b style="display:block">Donasi lewat Ko-fi</b><small>ko-fi.com/semenitislam · USD, sekali atau bulanan</small></span>
    <span aria-hidden="true" style="font-size:20px;opacity:.6">›</span></a>
   ${donorForm()}
   <div class="gh">Para donatur</div><div id="dWall">${wallHTML()}</div>
