@@ -643,7 +643,7 @@ button,input,textarea,select{font-family:inherit}
 .ptn{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--mute);font-weight:600}.ptn>span{white-space:nowrap}
 .ptc{display:inline-flex;align-items:center;gap:4px;border:0;background:none;color:var(--ink);font-weight:700;font-size:13px;padding:4px 0;min-width:0}.ptc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ptc svg{width:13px;height:13px;color:var(--acc)}
 .ptc::after{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-1px);margin-left:4px}
-body.nonav nav{transform:translateY(130%);opacity:0;pointer-events:none}nav{transition:transform .25s ease,opacity .2s}
+body.nonav nav{transform:translateY(130%);opacity:0;pointer-events:none}body.navhide nav{transform:translateY(130%)}nav{transition:transform .25s ease,opacity .2s}
 body.nonav .app{padding-bottom:calc(30px + env(safe-area-inset-bottom))}body.nonav.qpon .app{padding-bottom:110px}
 body.nonav .qp{bottom:calc(16px + env(safe-area-inset-bottom))}
 body.nonav #dzList.dzsw>.dz{height:calc(100dvh - 300px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
@@ -2933,6 +2933,7 @@ document.addEventListener('click',async e=>{
 {const v=$('vstrip');if(v)v.innerHTML=vStrip()}loadVideos();adzFromUrl();
 document.addEventListener('click',e=>{if(e.target.closest('[data-seevid]')){S.tMode='video';save();go('tips')}});
 addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>8),{passive:true});
+{let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<6)return;const B=document.body;if(d>0&&y>80)B.classList.add('navhide');else if(d<0||y<=80)B.classList.remove('navhide');ly=y},{passive:true});addEventListener('hashchange',()=>{document.body.classList.remove('navhide');ly=scrollY})}
 renderInstallCard();setTimeout(()=>{try{pushMaybe()}catch(e){}},3000);
 const H0=location.hash.slice(1);
 go(H0==='pasang'?'beranda':(H0||S.tab));
