@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script src="i18n/core.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semenit Islam · Al-Qur'an, Dzikir, Doa Sesuai Sunnah</title>
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
@@ -24,6 +25,7 @@
 <meta property="og:title" content="Semenit Islam">
 <meta property="og:description" content="Jadwal sholat & adzan, Al-Qur'an, dzikir, dan doa sesuai sunnah. Gratis, tanpa iklan.">
 <meta property="og:image" content="https://semenitislam.github.io/icons/og.png">
+<style>html[lang=ar] .lat,html[lang=ar] .dlat,html[lang=ar] .qlat,html[lang=ar] .hult{display:none!important}html[dir=rtl] .back svg,html[dir=rtl] .rowc svg.chev{transform:scaleX(-1)}</style>
 <style>
 @font-face{font-family:"Amiri Quran";src:url(fonts/amiri-quran-arabic-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Naskh Arabic";src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
@@ -1533,7 +1535,7 @@ function renderProfile(){
     ${ISOWN?`<div class="gh">Admin</div><div class="grp">${row('','chart','#7048e8','Statistik aplikasi','','Pengunjung, pemasangan, pengguna terdaftar','data-go="stat"')}</div>`:''}
     <div class="gh">Lainnya</div><div class="grp">
      ${row('','heart','#e03131','Dukung Semenit Islam','','Donasi untuk rilis di App Store dan Play Store','data-godon')}
-     ${row('lang','globe','#1098ad','Bahasa','Indonesia')}
+     ${row('lang','globe','#1098ad','Bahasa',({id:'Bahasa Indonesia',en:'English',ms:'Bahasa Melayu',ar:'العربية',ja:'日本語'})[window.SI_LANG||'id'])}
      ${row('src','book','#0e9f6e','Sumber konten','')}
      ${isStandalone()?'':row('install','phone','#0e9f6e','Pasang di HP','','Tambahkan ikon ke layar utama, seperti aplikasi')}
      ${row('share','share','#4c6ef5','Bagikan aplikasi','')}
@@ -1610,7 +1612,7 @@ function openSet(id,el){
   if(id==='skydemo')return openSheet({title:'Pratinjau langit beranda',value:S.skyDemo||'',items:[{v:'',label:'Otomatis',sub:'Mengikuti waktu sholat saat ini'}].concat(Object.entries(SKY).map(([v,c])=>({v,label:c.n}))),onPick:v=>{S.skyDemo=v||null;skyNow='';save();renderHome();renderProfile();if(v)toast('Lihat hasilnya di Beranda')}});
   if(id==='qmode')return openSheet({title:'Mode baca Al-Qur\'an',value:S.qMode,items:[{v:'tr',label:'Terjemahan',sub:'Ayat per ayat dengan terjemahan'},{v:'mushaf',label:'Mushaf',sub:'Teks Arab bersambung seperti mushaf'}],onPick:v=>{S.qMode=v;save();renderProfile()}});
   if(id==='bmclear'){if(!S.qBm.length)return toast('Belum ada penanda');return openSheet({title:'Hapus semua penanda?',html:`<div style="padding:8px;display:grid;gap:10px"><button class="btn red" id="bcOk">Hapus ${S.qBm.length} penanda</button><button class="ghost" style="min-height:48px" id="bcNo">Batal</button></div>`,mount:r=>r.onclick=e=>{if(e.target.id==='bcNo')closeSheet();if(e.target.id==='bcOk'){S.qBm=[];save();closeSheet();renderProfile();toast('Penanda dihapus')}}})}
-  if(id==='lang')return openSheet({title:'Bahasa',value:'id',items:[{v:'id',label:'Bahasa Indonesia'},{v:'en',label:'English',sub:'Segera hadir'},{v:'ms',label:'Bahasa Melayu',sub:'Segera hadir'}],onPick:v=>{if(v!=='id')toast('Bahasa ini segera hadir')}});
+  if(id==='lang')return openSheet({title:'Bahasa',value:window.SI_LANG||'id',items:[{v:'id',label:'Bahasa Indonesia'},{v:'en',label:'English'},{v:'ms',label:'Bahasa Melayu'},{v:'ar',label:'العربية'},{v:'ja',label:'日本語'}],onPick:v=>{if(v!==(window.SI_LANG||'id'))setTimeout(()=>window.SI_SET_LANG(v),250)}});
   if(id==='adj')return openSheet({title:'Koreksi waktu manual',html:`<p class="small" style="margin:0 8px 6px">Tambah atau kurangi menit agar sama dengan jadwal masjid setempat.</p>${Object.keys(st.adj).map(p=>`<div class="stp"><span>${p}</span><div><button data-adj="${p}" data-d="-1" aria-label="Kurangi ${p}">−</button><output id="adj-${p}">${st.adj[p]>0?'+':''}${st.adj[p]} mnt</output><button data-adj="${p}" data-d="1" aria-label="Tambah ${p}">+</button></div></div>`).join('')}<div style="padding:14px 8px 4px"><button class="btn" id="adjOk">Selesai</button></div>`,
     mount:r=>r.onclick=e=>{const b=e.target.closest('[data-adj]');if(b){const p=b.dataset.adj;st.adj[p]=Math.max(-30,Math.min(30,st.adj[p]+ +b.dataset.d));$('adj-'+p).textContent=(st.adj[p]>0?'+':'')+st.adj[p]+' mnt';upd()}if(e.target.id==='adjOk')closeSheet()}});
   if(id==='src')return openSheet({title:'Sumber konten',html:`<div class="prose"><p>Semua bacaan diambil dari Al-Qur'an dan hadits yang sahih atau hasan, dengan nomor hadits di setiap kartu.</p><ul><li>Teks Al-Qur'an rasm Utsmani dan terjemahan Indonesia: QuranEnc (The Noble Qur'an Encyclopedia), via quran-json, CC-BY-4.0</li><li>Hisnul Muslim, Syaikh Sa'id bin Ali Al-Qahthani</li><li>Shahih Al-Bukhari dan Shahih Muslim</li><li>Sunan Abu Dawud, At-Tirmidzi, An-Nasa'i, Ibnu Majah</li><li>Penilaian derajat hadits merujuk takhrij Syaikh Al-Albani</li><li>Audio adzan: Syaikh Yasser Al-Dosari dan Syaikh Nasser Al-Qatami (TvQuran.com, “Mukhtarat minal Adzan”). Volumenya sudah disamakan.</li></ul><p class="small">Menemukan kekeliruan? Laporkan agar segera diperbaiki.</p></div>`});
@@ -1707,7 +1709,7 @@ async function openSurah(n,a){
    <div class="qnav">${n>1?`<button data-qopen="${n-1}"><small>‹ Sebelumnya</small>${esc(SURAH[n-2][0])}</button>`:'<span></span>'}${n<114?`<button data-qopen="${n+1}"><small>Berikutnya ›</small>${esc(SURAH[n][0])}</button>`:'<span></span>'}</div>`;
   window.scrollTo(0,0);
   try{
-    if(!QC[n]){const r=await fetch('q/'+n+'.json');if(!r.ok)throw 0;QC[n]=(await r.json()).v}
+    if(!QC[n]){const r=await fetch('q/'+n+'.json');if(!r.ok)throw 0;const v=(await r.json()).v;const L=window.SI_LANG;if(L==='ar')v.forEach(x=>x[1]='');else if(L&&L!=='id'){try{const t=await (await fetch('q/'+L+'/'+n+'.json')).json();v.forEach((x,i)=>{if(t[i])x[1]=t[i]})}catch(e){}}QC[n]=v}
     if($('qRead').hidden||QS!==n)return;
     drawAyat();
     if(a&&a>1)document.getElementById('ay-'+a)?.scrollIntoView({block:'center'});
@@ -1842,6 +1844,7 @@ async function stRender(){
   if($('stImg')){$('stImg').src=stURL;$('stImg').style.opacity=1}
 }
 function openStory(d){
+  if(window.T&&window.SI_LANG!=='id')d=Object.assign({},d,{kind:window.T(d.kind),title:window.T(d.title),tr:window.T(d.tr),src:window.T(d.src)});
   STD=Object.assign({stats:[]},d);
   if(!STD.stats.some(s=>s[0]==='Hari beruntun'))STD.stats=STD.stats.slice(0,2).concat([['Hari beruntun',String(streak())]]);
   openSheet({title:'Bagikan ke Story',html:`<div class="stw"><img id="stImg" alt="Pratinjau story: ${esc(d.title)}"></div>
@@ -1881,7 +1884,7 @@ const IHEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.
 const IHEARTO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
 const dIco=(k,sz)=>`<span class="dci" style="background:${DCAT[k][3]};color:${DCAT[k][3]};width:${sz}px;height:${sz}px"><svg viewBox="0 0 24 24">${DCI[k]}</svg></span>`;
 const isFav=id=>S.dFav.includes(id);
-function dRow(d,i,showCat){return `<button class="drow" data-dopen="${d.id}" data-dk="${showCat?d.k:S.dv.k}"><span class="dnum">${i+1}</span><span class="tx"><b>${esc(d.t)}</b><small>${esc(showCat?DCAT[d.k][1]:cleanTr(d.tr).slice(0,70))}</small></span>${isFav(d.id)?`<span class="dfv">${IHEART}</span>`:''}${CHEV}</button>`}
+function dRow(d,i,showCat){return `<button class="drow" data-dopen="${d.id}" data-dk="${showCat?d.k:S.dv.k}"><span class="dnum">${i+1}</span><span class="tx"><b>${esc(d.t)}</b><small>${esc(showCat?DCAT[d.k][1]:cleanTr(window.T?window.T(d.tr):d.tr).slice(0,70))}</small></span>${isFav(d.id)?`<span class="dfv">${IHEART}</span>`:''}${CHEV}</button>`}
 function renderDoaView(){
   const v=S.dv||{v:'main'},R=$('dView');let h='';
   if(v.v==='main'){
@@ -2220,6 +2223,7 @@ function renderDonasi(){const _a=1;
    <p class="small" style="margin:12px 0 0">Tidak bisa berdonasi? Bagikan Semenit Islam kepada keluarga dan teman, itu juga bentuk dukungan.</p>
    <button class="btn" data-share="donasi" style="margin-top:12px">Bagikan ajakan ke teman</button>
   </div>`;
+  if(window.SI_LANG&&window.SI_LANG!=='id'){const v=$('nView'),ps=[...v.querySelectorAll('.psec')],bk=ps.find(x=>x.nextElementSibling&&x.nextElementSibling.classList.contains('dbank')),kf=v.querySelector('.dkofi');if(bk&&kf){const kh=kf.previousElementSibling;bk.parentNode.insertBefore(kh,bk);bk.parentNode.insertBefore(kf,bk);kf.style.marginBottom='8px'}}
 }
 document.addEventListener('click',e=>{
   const n=e.target.closest('[data-dnom]');if(n){const v=+n.dataset.dnom;S.dNom=S.dNom===v?0:v;S.dDraft=Object.assign(S.dDraft||{},{nom:S.dNom?String(S.dNom):''});save();return renderDonasi()}
@@ -2385,7 +2389,13 @@ document.addEventListener('click',async e=>{
 
 /* ---------- Bagikan aplikasi ---------- */
 const APP_URL=location.origin+location.pathname;
+const SHARE_L={
+en:{b:n=>`Assalamu'alaikum.\n\nSharing *Semenit Islam*, a free, ad-free Muslim app for daily worship according to the Sunnah:\n• The full Qur'an with transliteration, translation and verse-by-verse recitation\n• Prayer times and adhan reminders\n• Morning and evening adhkar with a counter\n• ${n}+ daily duas with their hadith sources\n• Tips and advice of the salaf\n\nJust a minute a day; may Allah make it easy to stay consistent.\n\nOpen it here: ${APP_URL}\nYou can install it via "Add to Home Screen".`,d:`\n\n*Want to support?*\nSemenit Islam is raising funds to launch on the App Store and Play Store (developer accounts, server and full recitation audio).\nDonate via PayPal or card: https://ko-fi.com/semenitislam`,e:`\n\n"Whoever guides to good gets a reward like that of the one who does it." (Muslim 1893)`},
+ms:{b:n=>`Assalamualaikum warahmatullah.\n\nSaya ingin berkongsi *Semenit Islam*, aplikasi muslim percuma tanpa iklan untuk ibadah harian mengikut sunnah:\n• Al-Quran 114 surah lengkap dengan rumi, terjemahan dan bacaan ayat demi ayat\n• Waktu solat dan peringatan azan\n• Zikir pagi dan petang dengan pengira\n• ${n}+ doa harian lengkap dengan sumber hadis\n• Tip dan nasihat para salaf\n\nCukup seminit sehari, semoga Allah permudahkan untuk istiqamah.\n\nBuka di sini: ${APP_URL}\nBoleh dipasang di telefon melalui menu "Tambah ke Skrin Utama".`,d:`\n\n*Ingin menyokong?*\nSemenit Islam sedang mengumpul dana untuk hadir di App Store dan Play Store.\nDerma melalui PayPal atau kad: https://ko-fi.com/semenitislam`,e:`\n\n"Sesiapa yang menunjukkan kepada kebaikan, maka dia mendapat pahala seperti orang yang melakukannya." (HR. Muslim 1893)`},
+ar:{b:n=>`السلام عليكم ورحمة الله.\n\nأشارككم *سمنيت إسلام*، تطبيق إسلامي مجاني بلا إعلانات للعبادة اليومية على السنة:\n• القرآن الكريم كاملًا مع التلاوة آية آية\n• مواقيت الصلاة وتنبيهات الأذان\n• أذكار الصباح والمساء مع عدّاد\n• أكثر من ${n} دعاءً يوميًا مع مصادرها من الحديث\n• نصائح السلف\n\nدقيقة واحدة في اليوم، يسّر الله لنا الاستقامة.\n\nافتحه من هنا: ${APP_URL}\nيمكن تثبيته عبر «إضافة إلى الشاشة الرئيسية».`,d:`\n\n*هل تود الدعم؟*\nيجمع سمنيت إسلام التبرعات للإطلاق على App Store وPlay Store.\nتبرّع عبر باي بال أو البطاقة: https://ko-fi.com/semenitislam`,e:`\n\n«من دلّ على خير فله مثل أجر فاعله» (رواه مسلم 1893)`},
+ja:{b:n=>`アッサラーム・アライクム。\n\n*セミニット・イスラーム*をご紹介します。スンナに沿った日々の崇拝のための、無料・広告なしのムスリム向けアプリです：\n• クルアーン全章（ローマ字・翻訳・一節ごとの朗誦付き）\n• 礼拝時刻とアザーンのお知らせ\n• カウンター付きの朝夕のズィクル\n• 出典付きの${n}以上の日々のドゥアー\n• サラフの教えと助言\n\n一日一分から。アッラーが継続を容易にしてくださいますように。\n\nこちらから開けます：${APP_URL}\n「ホーム画面に追加」でスマホに入れられます。`,d:`\n\n*支援しませんか？*\nセミニット・イスラームはApp StoreとPlay Storeでの公開のための資金を集めています。\nPayPal・カードで寄付：https://ko-fi.com/semenitislam`,e:`\n\n「善へと導く者には、それを行う者と同じ報奨がある。」（ムスリム1893）`}};
 function shareText(kind){
+  {const L=SHARE_L[window.SI_LANG];if(L)return L.b(DALL.length)+(kind==='donasi'?L.d:'')+L.e}
   const base=`Assalamu'alaikum warahmatullah.
 
 Saya mau berbagi *Semenit Islam*, aplikasi muslim gratis tanpa iklan untuk ibadah harian sesuai sunnah:
@@ -2856,6 +2866,13 @@ let VAPID='';async function getVapid(){if(!VAPID&&SB){try{const {data}=await SB.
 const pushSupported=()=>NATIVE?!!LN:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!SB;
 const pushPerm=()=>NATIVE?(S.nPerm||'default'):('Notification' in window)?Notification.permission:'unsupported';
 function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+const NTL={
+id:{sun:'Matahari terbit · {t}',sunB:'Waktu Subuh telah berakhir di {c}.',pt:'Waktu {p} · {t}',pb:'Telah masuk waktu sholat {p} untuk {c} dan sekitarnya.',tap:'Ketuk untuk memutar adzan.',go:'Mari tunaikan sholat.',pre:'{n} menit lagi {p}',preB:'{p} pukul {t}. Bersiap dan ambil wudhu.',fT:'Besok {d}',fB:'Yuk niatkan puasa sunnah {d} dan siapkan sahur.',adzT:'Telah masuk waktu {p}. Ketuk di mana saja untuk menghentikan adzan'},
+en:{sun:'Sunrise · {t}',sunB:'Fajr time has ended in {c}.',pt:'{p} time · {t}',pb:'It is now time for {p} prayer in {c} and surroundings.',tap:'Tap to play the adhan.',go:"Let's pray.",pre:'{p} in {n} minutes',preB:'{p} at {t}. Get ready and make wudu.',fT:'Tomorrow is {d}',fB:'Intend the Sunnah fast on {d} and prepare suhoor.',adzT:'It is now time for {p}. Tap anywhere to stop the adhan'},
+ms:{sun:'Matahari terbit · {t}',sunB:'Waktu Subuh telah berakhir di {c}.',pt:'Waktu {p} · {t}',pb:'Telah masuk waktu solat {p} bagi {c} dan sekitarnya.',tap:'Ketik untuk memainkan azan.',go:'Mari tunaikan solat.',pre:'{n} minit lagi {p}',preB:'{p} pada {t}. Bersiap dan ambil wuduk.',fT:'Esok {d}',fB:'Jom niatkan puasa sunat {d} dan sediakan sahur.',adzT:'Telah masuk waktu {p}. Ketik di mana-mana untuk menghentikan azan'},
+ar:{sun:'الشروق · {t}',sunB:'انتهى وقت الفجر في {c}.',pt:'وقت {p} · {t}',pb:'حان وقت صلاة {p} في {c} وما حولها.',tap:'اضغط لتشغيل الأذان.',go:'حيّ على الصلاة.',pre:'{p} بعد {n} دقيقة',preB:'{p} الساعة {t}. استعد وتوضأ.',fT:'غدًا {d}',fB:'انوِ صيام {d} واستعد للسحور.',adzT:'حان وقت {p}. اضغط في أي مكان لإيقاف الأذان'},
+ja:{sun:'日の出 · {t}',sunB:'{c}のファジュルの時間が終わりました。',pt:'{p}の時刻 · {t}',pb:'{c}周辺で{p}の礼拝の時間になりました。',tap:'タップしてアザーンを再生。',go:'礼拝しましょう。',pre:'あと{n}分で{p}',preB:'{p}は{t}。準備してウドゥーをしましょう。',fT:'明日は{d}',fB:'{d}の任意の断食を意図し、スフールの準備をしましょう。',adzT:'{p}の時間になりました。どこかをタップするとアザーンが止まります'}};
+const NT=(k,o)=>{const L=NTL[window.SI_LANG]||NTL.id;return (L[k]||NTL.id[k]).replace(/\{(\w)\}/g,(_,x)=>o&&o[x]!=null?o[x]:'')};
 function pushItems(extra){
   const st=S.set,[city,lat,lng,tz]=CITY(),out=[],now=Date.now(),base0=cityNow();
   const add=(ms,title,body,tag,url,silent,ch)=>{if(ms>now+5000)out.push({at:new Date(ms).toISOString(),title,body,tag,url:url||'./#beranda',silent:!!silent,ch:ch||(silent?'vib':'beep')})};
@@ -2864,17 +2881,17 @@ function pushItems(extra){
     const day=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-tz*3600000,at=m=>day+m*60000;
     for(const [p,m] of prayer(d,lat,lng,tz)){
       const mode=st.notif[p];if(!mode||mode==='off')continue;const sil=mode==='vib';
-      if(p==='Terbit')add(at(m),'Matahari terbit · '+hm(m),'Waktu Subuh telah berakhir di '+city+'.','Terbit','./#beranda',sil,mode);
-      else add(at(m),'Waktu '+p+' · '+hm(m),'Telah masuk waktu sholat '+p+' untuk '+city+' dan sekitarnya. '+(isAdzan(mode)?'Ketuk untuk memutar adzan.':'Mari tunaikan sholat.'),p,isAdzan(mode)?'./?adzan='+encodeURIComponent(p)+'&at='+at(m)+'#beranda':'./#beranda',sil,mode);
-      const pre=+st.preP[p]||0;if(pre>0&&p!=='Terbit')add(at(m-pre),pre+' menit lagi '+p,p+' pukul '+hm(m)+'. Bersiap dan ambil wudhu.','pre-'+p,'./#beranda',true,'vib');
+      if(p==='Terbit')add(at(m),NT('sun',{t:hm(m)}),NT('sunB',{c:city}),'Terbit','./#beranda',sil,mode);
+      else add(at(m),NT('pt',{p:window.T(p),t:hm(m)}),NT('pb',{p:window.T(p),c:city})+' '+NT(isAdzan(mode)?'tap':'go'),p,isAdzan(mode)?'./?adzan='+encodeURIComponent(p)+'&at='+at(m)+'#beranda':'./#beranda',sil,mode);
+      const pre=+st.preP[p]||0;if(pre>0&&p!=='Terbit')add(at(m-pre),NT('pre',{n:pre,p:window.T(p)}),NT('preB',{p:window.T(p),t:hm(m)}),'pre-'+p,'./#beranda',true,'vib');
     }
     const R=st.rem||{},tm=t=>{const [h,mm]=(t||'0:0').split(':').map(Number);return at(h*60+mm)};
-    if(R.pagi&&R.pagi.on)add(tm(R.pagi.t),'Dzikir pagi','Luangkan semenit untuk dzikir pagi sesuai Hisnul Muslim.','dz-pagi','./#dzikir');
-    if(R.petang&&R.petang.on)add(tm(R.petang.t),'Dzikir petang','Sudah dzikir petang hari ini? Cukup beberapa menit.','dz-petang','./#dzikir');
-    if(R.tidur&&R.tidur.on)add(tm(R.tidur.t),'Sebelum tidur','Baca ayat kursi, tiga qul, dan doa sebelum tidur.','tidur','./#doa');
+    if(R.pagi&&R.pagi.on)add(tm(R.pagi.t),window.T('Dzikir pagi'),window.T('Luangkan semenit untuk dzikir pagi sesuai Hisnul Muslim.'),'dz-pagi','./#dzikir');
+    if(R.petang&&R.petang.on)add(tm(R.petang.t),window.T('Dzikir petang'),window.T('Sudah dzikir petang hari ini? Cukup beberapa menit.'),'dz-petang','./#dzikir');
+    if(R.tidur&&R.tidur.on)add(tm(R.tidur.t),window.T('Sebelum tidur'),window.T('Baca ayat kursi, tiga qul, dan doa sebelum tidur.'),'tidur','./#doa');
     const wd=d.getDay();
-    if(R.kahfi&&R.kahfi.on&&wd===5)add(at(6*60+30),'Hari Jumat','Jangan lupa membaca surat Al-Kahfi dan memperbanyak shalawat.','kahfi','./#quran');
-    if(R.senkam&&R.senkam.on&&(wd===0||wd===3))add(at(20*60),'Besok '+(wd===0?'Senin':'Kamis'),'Yuk niatkan puasa sunnah '+(wd===0?'Senin':'Kamis')+' dan siapkan sahur.','puasa','./#beranda');
+    if(R.kahfi&&R.kahfi.on&&wd===5)add(at(6*60+30),window.T('Hari Jumat'),window.T('Jangan lupa membaca surat Al-Kahfi dan memperbanyak shalawat.'),'kahfi','./#quran');
+    if(R.senkam&&R.senkam.on&&(wd===0||wd===3))add(at(20*60),NT('fT',{d:window.T(wd===0?'Senin':'Kamis')}),NT('fB',{d:window.T(wd===0?'Senin':'Kamis')}),'puasa','./#beranda');
   }
   out.sort((a,b)=>a.at<b.at?-1:1);const L=out.slice(0,110);if(extra)L.unshift(extra);return L;
 }
@@ -2950,7 +2967,7 @@ setInterval(renderHome,1000);
 setInterval(()=>{try{if(document.visibilityState!=='visible')return;const [,lat,lng,tz]=CITY(),n=cityNow(),m=n.getHours()*60+n.getMinutes();
   if($('adzOv')||(NATIVE&&S.pushOn))return;
   for(const [p,t] of prayer(n,lat,lng,tz)){if(p==='Terbit'||t!==m)continue;const mode=S.set.notif[p],key=today()+':'+p;if(!(isAdzan(mode)||mode==='lbeep')||S.adzPlayed===key)continue;
-    S.adzPlayed=key;store.set('state',S);adzPlay(mode);toast('Telah masuk waktu '+p+'. Ketuk di mana saja untuk menghentikan adzan');
+    S.adzPlayed=key;store.set('state',S);adzPlay(mode);toast(NT('adzT',{p:window.T(p)}));
     const stop=()=>{adzStop();document.removeEventListener('pointerdown',stop,true)};setTimeout(()=>document.addEventListener('pointerdown',stop,true),800)}}catch(e){}},15000);
 }
 </script>
