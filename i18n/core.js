@@ -16,7 +16,7 @@
   if(lang==='id')return;
   document.documentElement.lang=lang;
   if(lang==='ar')document.documentElement.dir='rtl';
-  document.write('<script src="i18n/'+lang+'.js?v=4"><\/script>');
+  document.write('<script src="i18n/'+lang+'.js?v=5"><\/script>');
   var NUM=/\d+(?:[.,:]\d+)*/g;
   function look(k){
     if(Object.prototype.hasOwnProperty.call(D,k))return D[k];
