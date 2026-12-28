@@ -3,7 +3,7 @@
 <title>Tawaf 3D · Semenit Islam</title>
 <meta name="description" content="Jelajahi Masjidil Haram versi 3D: belajar tawaf, sa'i, dan shalat langsung dari browser HP. Gratis, tanpa iklan.">
 <link rel="canonical" href="https://semenitislam.github.io/tawaf-3d/">
-<link rel="icon" href="../icons/icon-192-v2.png"><meta name="theme-color" content="#1f4d3a">
+<link rel="icon" href="../icons/icon-192-v2.png"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tawaf 3D"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1f4d3a">
 <meta property="og:title" content="Tawaf 3D · Semenit Islam"><meta property="og:description" content="Belajar tawaf, sa'i, dan shalat di Masjidil Haram versi 3D."><meta property="og:image" content="https://semenitislam.github.io/tawaf-3d/pratinjau.jpg"><meta property="og:url" content="https://semenitislam.github.io/tawaf-3d/">
 <meta name="claude:search" content="Game edukasi 3D berbahasa Indonesia di kawasan Masjidil Haram versi mainan pastel, sudut pandang orang pertama. Pemain masuk lewat gerbang bernomor, tawaf, sa'i Shafa-Marwah, shalat, bertemu mesin pembersih mataf, keluar ke halaman dan melihat menara jam. Ada HP di dalam game berisi peta, jadwal shalat, dan kamera. Simulasi manasik umroh dan jelajah Makkah.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -84,6 +84,12 @@ button,canvas{-webkit-tap-highlight-color:transparent}#teksJ{white-space:nowrap;
 #kartu .idc{background:#fff;border-radius:24px;overflow:hidden;text-align:left;margin:0 auto 14px;max-width:300px;border:3px solid #c8102e}#kartu .idc header{background:#c8102e;color:#fff;padding:10px 16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}#kartu .idc canvas{width:44px;height:34px;border-radius:5px}#kartu .idc div{padding:12px 16px 16px}#kartu .idc label{font-size:13px;display:block}#kartu .idc input{width:100%;font:700 18px "Baloo 2",sans-serif;border:0;border-bottom:2px solid #d9c79c;padding:4px 0;background:none;color:var(--teks);margin-bottom:10px;user-select:text;-webkit-user-select:text}#kartu .idc p{margin:0;font-size:14px}
 #kartu .geserS{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:8px 12px;text-align:left;margin-bottom:16px}#kartu input[type=range]{width:100%;height:44px;accent-color:#2f7d5b}
 #kartu .baris{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+html,body{overscroll-behavior:none;touch-action:manipulation;-webkit-touch-callout:none}
+/* tablet: kendali lebih besar untuk tangan anak */
+@media(min-width:700px) and (min-height:600px) and (any-pointer:coarse){#stik{width:168px;height:168px;left:28px;bottom:calc(30px + var(--b))}#stik i{left:42px;top:42px;width:76px;height:76px}#cepat{left:28px;bottom:calc(222px + var(--b));gap:16px}#cepat button{width:74px;height:74px;padding:17px}
+#mini{width:140px;height:140px;left:18px;top:calc(92px + var(--t))}#alat button,#teksJ{font-size:19px!important;min-height:54px;padding:12px 18px}#teksJ{padding:0;min-height:0}#putar{padding:12px 20px 14px}#bawah{right:26px;bottom:calc(34px + var(--b));gap:18px}#bawah button{font-size:21px;min-height:60px;padding:16px 26px;border-radius:32px}#bawah .utama{font-size:24px;min-height:72px;padding:18px 32px;border-radius:38px}
+#pesan{font-size:20px;padding:13px 24px;border-radius:26px;max-width:600px}#gerakan{font-size:19px;padding:14px 32px}#gerakan b{font-size:30px}#gerakan span{font-size:18px}#gerakan .ar{font-size:32px}#doa{width:660px}#doa .ar{font-size:31px}#doa .la,#doa .id{font-size:18px}
+#kartu{width:min(100%,600px);padding:32px 34px 34px;font-size:20px}#kartu h2{font-size:36px}#kartu h3{font-size:24px}#kartu button{font-size:20px;min-height:58px}#kartu .dalil{font-size:17px}#kartu .la{font-size:19px}#kartu .ar{font-size:32px}#awal button{font-size:21px;min-height:62px;padding:14px 26px;border-radius:32px}#awal p{font-size:20px}#awal .kaki{width:min(92vw,680px);max-width:none}}
 </style>
 <div id="bidik" hidden><button id="bidikTutup">Tutup</button><button id="jepret" aria-label="Ambil foto"></button></div>
 <div id="gelap"><p></p></div>
@@ -847,9 +853,9 @@ function ulangGame(){tinggalRuang();minum=0;S.duduk=false;S.pel=false;$('gerakan
 // kendali: tuas untuk jalan, geser kanvas untuk menengok
 const DEP=()=>cam.aspect<.8?1.05:.9;
 let ptr=null,lihat=null,ox=0,oy=0,ang=1;const tb={};function lepas(){ptr=lihat=null;S.jx=S.jy=0;$('stik').firstElementChild.style.transform='';$('stik').style.cssText='';for(const k in tb)tb[k]=0}
-{const s=$('stik'),RJ=46;let bx=0,by=0;const pusat=()=>{s.style.cssText='';const b=s.getBoundingClientRect();return[b.left+58,b.top+58]},letak=()=>{s.style.left=bx-58+'px';s.style.top=by-58+'px';s.style.bottom='auto'};
+{const s=$('stik');let by=0,bx=0,SH=58,RJ=46;const pusat=()=>{s.style.cssText='';const b=s.getBoundingClientRect();SH=b.width/2||58;RJ=SH*.79;return[b.left+SH,b.top+SH]},letak=()=>{s.style.left=bx-SH+'px';s.style.top=by-SH+'px';s.style.bottom='auto'};
  const g=e=>{let x=e.clientX-bx,y=e.clientY-by,l=hypot(x,y);if(l>RJ){bx+=x/l*(l-RJ);by+=y/l*(l-RJ);x=e.clientX-bx;y=e.clientY-by;letak()}S.jx=x/RJ;S.jy=-y/RJ;s.firstElementChild.style.transform=`translate(${x*.8}px,${y*.8}px)`};
- const cv=$('c');cv.addEventListener('pointerdown',e=>{if(S.jeda||ptr!==null||S.mode=='awal'||S.mode=='shalat'||S.tidur)return;const[X,Y]=pusat(),dekat=hypot(e.clientX-X,e.clientY-Y)<82;if(!dekat&&(e.pointerType=='mouse'||e.clientX>innerWidth*.45||e.clientY<innerHeight*.4))return;ptr=e.pointerId;try{cv.setPointerCapture(ptr)}catch(_){}if(dekat){bx=X;by=Y}else{bx=max(62,e.clientX);by=min(innerHeight-62,e.clientY)}letak();s.classList.add('aktif');g(e);e.stopImmediatePropagation()});
+ const cv=$('c');cv.addEventListener('pointerdown',e=>{if(S.jeda||ptr!==null||S.mode=='awal'||S.mode=='shalat'||S.tidur)return;const[X,Y]=pusat(),dekat=hypot(e.clientX-X,e.clientY-Y)<SH*1.4;if(!dekat&&(e.pointerType=='mouse'||e.clientX>innerWidth*.45||e.clientY<innerHeight*.4))return;ptr=e.pointerId;try{cv.setPointerCapture(ptr)}catch(_){}if(dekat){bx=X;by=Y}else{bx=max(SH+4,e.clientX);by=min(innerHeight-SH-4,e.clientY)}letak();s.classList.add('aktif');g(e);e.stopImmediatePropagation()});
  cv.addEventListener('pointermove',e=>{if(e.pointerId===ptr)g(e)});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(e.pointerId===ptr){ptr=null;S.jx=S.jy=0;s.firstElementChild.style.transform='';s.style.cssText='';s.classList.remove('aktif')}});
  const c=$('c');c.addEventListener('pointerdown',e=>{if(S.jeda||S.mode=='awal'||(S.mode=='shalat'&&S.kam!=1)||lihat!==null)return;lihat=e.pointerId;ox=e.clientX;oy=e.clientY;try{c.setPointerCapture(lihat)}catch(_){}});
  c.addEventListener('pointermove',e=>{if(e.pointerId!==lihat)return;const q=2.9/min(700,max(360,innerWidth));S.yaw-=(e.clientX-ox)*q;S.pitch=max(-.9,min(1.05,S.pitch-(e.clientY-oy)*q*.8));ox=e.clientX;oy=e.clientY;S.yaw=((S.yaw+PI)%TAU+TAU)%TAU-PI});
@@ -945,7 +951,7 @@ function tick(dt){S.t+=dt;const t=S.t,tg=S.kam==1&&S.mode!='awal'&&S.ruang!='lif
   else{const ang=isiT>0?min(1,isiT*2):0;TG.position.set((tegak?.42:.9)*(1-u)*(1-ang),(tegak?-.95:-.75)+.5*u+.12*ang+sin(S.jalan*1.6)*.03*am,-2.2+.75*u).applyMatrix4(cam.matrixWorld);TG.quaternion.copy(cam.quaternion);cup.rotation.x=u*1.15;cup.scale.setScalar(1)}
   airC.scale.y=pn;airC.position.y=-.07-(1-pn)*.24;pel.rotation.set(tg||!op?.35:-.5,0,-.18+sin(S.jalan*2.4)*.2*am)}
  const jauh=op&&S.mode!='shalat'&&abs(S.yaw-DEP())>1.5;if((jauh&&S.mode=='tawaf')==$('lurus').hidden)$('lurus').hidden=!(jauh&&S.mode=='tawaf');label();lukisMini()}
-function ukur(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?70:54;cam.updateProjectionMatrix();potong=true}addEventListener('resize',ukur);
+function ukur(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?70:54;cam.updateProjectionMatrix();potong=true}addEventListener('resize',ukur);for(const n of['gesturestart','gesturechange','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 const gambar=()=>R.render(W,cam);
 let l0=0,lambat=0,nf=0;function ulang(n){if(window.__henti)return;requestAnimationFrame(ulang);const d=(n-l0)/1000;l0=n;tick(min(.05,max(0,d)));gambar();
  // HP lambat: turunkan resolusi, lalu bayangan
