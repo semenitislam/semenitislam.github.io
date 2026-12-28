@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<script src="i18n/core.js?v=2"></script>
+<script src="i18n/core.js?v=3"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semenit Islam · Al-Qur'an, Dzikir, Doa Sesuai Sunnah</title>
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
@@ -1251,7 +1251,7 @@ const jktDay=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
 function hit(kind,v){try{if(!SB||!DID)return;const day=jktDay();let h={};try{h=JSON.parse(localStorage.getItem('si_hits')||'{}')}catch(e){}if(h.d!==day)h={d:day,k:[]};const k=kind+':'+v;if(h.k.includes(k))return;h.k.push(k);localStorage.setItem('si_hits',JSON.stringify(h));
   SB.from('hits').insert({did:DID,kind,v}).then(r=>{if(r.error&&r.error.code!=='23505'){h.k=h.k.filter(x=>x!==k);localStorage.setItem('si_hits',JSON.stringify(h))}})}catch(e){}}
 const openMode=()=>NATIVE?'android':isStandalone()?'pwa':'browser';
-setTimeout(()=>hit('open',openMode()),1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hit('open',openMode())});
+setTimeout(()=>{hit('open',openMode());try{const c=CITY();if(c&&c[0])hit('city',String(c[0]).split(',')[0].trim().slice(0,30));const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz)hit('tz',tz.slice(0,30));hit('lang',window.SI_LANG||'id')}catch(e){}},1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hit('open',openMode())});
 const VLBL={beranda:'Beranda',quran:"Al-Qur'an",dzikir:'Dzikir',doa:'Doa',tasbih:'Tasbih',kiblat:'Kiblat',profil:'Profil',tips:'Tips & video',donasi:'Donasi',auth:'Masuk/daftar',haji:'Haji & umrah',sholat:'Sholat',masjid:'Masjid terdekat',live:'Live & kajian',stat:'Statistik'};
 async function renderStat(){const el=$('stView');const head=`<div class="subh"><button class="back" data-go="profil" aria-label="Kembali">${BACK}</button><h2>Statistik</h2></div>`;
   if(!ISOWN){el.innerHTML=head+'<p class="small" style="padding:20px 4px">Halaman ini hanya untuk admin.</p>';return}
@@ -1269,11 +1269,26 @@ async function renderStat(){const el=$('stView');const head=`<div class="subh"><
    <div class="card stc"><div class="stt"><b>Pengunjung harian</b><span><i style="background:var(--acc)"></i>dari aplikasi <i style="background:var(--accs)"></i>browser</span></div>
      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="stb">${bars}</svg>
      <div class="stx"><span>${dl[0]?fd(dl[0].day):''}</span><span>Hari ini · ${n(dl.length?dl[dl.length-1].n:0)}</span></div></div>
+   <div id="stLoc"></div>
    <div class="card stc"><div class="stt"><b>Fitur paling sering dibuka</b><span>30 hari</span></div>
      ${(d.views||[]).length?(d.views||[]).map(x=>`<div class="stv"><span>${esc(VLBL[x.v]||x.v)}</span><i style="width:${Math.max(4,x.n/vmx*100)}%"></i><b>${n(x.n)}</b></div>`).join(''):'<p class="small">Belum ada data.</p>'}</div>
    <div class="card stc"><div class="stt"><b>Pengguna terdaftar</b><span>${n(d.users_total)} akun</span></div>
      ${(d.users||[]).map(u=>`<div class="stu"><span class="av">${esc(initials(u.name||u.email||'?'))}</span><span class="tx"><b>${esc(u.name||'(tanpa nama)')}</b><small>${esc(u.email||'')} · ${u.via==='google'?'Google':'Email'}</small><small>Daftar ${fd(u.created_at)} · terakhir masuk ${fdt(u.last_sign_in_at)}</small></span></div>`).join('')||'<p class="small">Belum ada.</p>'}</div>
    <p class="small" style="margin:12px 4px 30px">Satu perangkat dihitung sekali per hari. Pengunjung yang menghapus data browser atau memakai beberapa browser bisa terhitung lebih dari sekali.</p>`}
+  renderLocStat();
+const TZC={'Asia/Jakarta':'Indonesia (WIB)','Asia/Pontianak':'Indonesia (WIB)','Asia/Makassar':'Indonesia (WITA)','Asia/Jayapura':'Indonesia (WIT)','Asia/Tokyo':'Jepang','Asia/Seoul':'Korea Selatan','Asia/Taipei':'Taiwan','Asia/Hong_Kong':'Hong Kong','Asia/Singapore':'Singapura','Asia/Kuala_Lumpur':'Malaysia','Asia/Kuching':'Malaysia','Asia/Brunei':'Brunei','Asia/Riyadh':'Arab Saudi','Asia/Dubai':'Uni Emirat Arab','Asia/Qatar':'Qatar','Africa/Cairo':'Mesir','Europe/Istanbul':'Turki','Europe/London':'Inggris','Europe/Amsterdam':'Belanda','Europe/Berlin':'Jerman','Europe/Paris':'Prancis','Australia/Sydney':'Australia','Australia/Melbourne':'Australia','Australia/Perth':'Australia','Australia/Brisbane':'Australia','America/New_York':'Amerika Serikat','America/Chicago':'Amerika Serikat','America/Denver':'Amerika Serikat','America/Los_Angeles':'Amerika Serikat','America/Toronto':'Kanada','America/Vancouver':'Kanada','Asia/Bangkok':'Thailand','Asia/Manila':'Filipina','Asia/Shanghai':'Tiongkok'};
+const LNC={id:'Indonesia',en:'English',ms:'Melayu',ar:'العربية',ja:'日本語'};
+async function renderLocStat(){const box=$('stLoc');if(!box)return;
+  const {data:d,error}=await SB.rpc('admin_loc_stats',{p_days:30});
+  if(error){box.innerHTML=`<div class="card stc"><div class="stt"><b>Lokasi pengguna</b></div><p class="small">${/admin_loc_stats/.test(error.message)?'Statistik lokasi belum diaktifkan di server (jalankan supabase/stats-lokasi.sql).':esc(error.message)}</p></div>`;return}
+  const n=x=>(+x||0).toLocaleString('id-ID');
+  const ctry={};(d.tz||[]).forEach(x=>{const k=TZC[x.v]||x.v.replace(/^.*\//,'').replace(/_/g,' ');const c=ctry[k]||(ctry[k]={v:k,n:0,app:0});c.n+=x.n;c.app+=x.app});
+  const list=(arr,lbl)=>{const mx=Math.max(1,...arr.map(x=>x.n));return arr.length?arr.map(x=>`<div class="stv"><span>${esc(lbl?lbl(x.v):x.v)}</span><i style="width:${Math.max(4,x.n/mx*100)}%"></i><b>${n(x.n)}<small style="font-weight:600;opacity:.6"> · ${n(x.app)} HP</small></b></div>`).join(''):'<p class="small">Belum ada data.</p>'};
+  const fd=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+  box.innerHTML=`<div class="card stc"><div class="stt"><b>Negara</b><span>30 hari · perangkat · di HP</span></div>${list(Object.values(ctry).sort((a,b)=>b.n-a.n))}</div>
+   <div class="card stc"><div class="stt"><b>Kota jadwal sholat</b><span>30 hari</span></div>${list(d.cities||[])}</div>
+   <div class="card stc"><div class="stt"><b>Bahasa aplikasi</b><span>30 hari</span></div>${list(d.lang||[],v=>LNC[v]||v)}</div>
+   <p class="small" style="margin:-4px 4px 12px">Angka "HP" = perangkat yang membuka dari ikon layar utama atau aplikasi Android.${d.since?` Lokasi dicatat sejak ${fd(d.since)}.`:''} Negara diperkirakan dari zona waktu perangkat.</p>`}
 /* Layar adzan: dibuka dari notifikasi waktu sholat */
 function adzOverlay(p,atMs,noAuto){const mode=S.set.notif[p];const k=isAdzan(mode)?mode:(S.set.sound||'d1');const nm=(ADZAN.find(a=>a[0]===k)||[,''])[1].replace(/^Adzan \(|\)$/g,'');
   S.adzPlayed=today()+':'+p;store.set('state',S);
@@ -1616,7 +1631,7 @@ function openSet(id,el){
   if(id==='adj')return openSheet({title:'Koreksi waktu manual',html:`<p class="small" style="margin:0 8px 6px">Tambah atau kurangi menit agar sama dengan jadwal masjid setempat.</p>${Object.keys(st.adj).map(p=>`<div class="stp"><span>${p}</span><div><button data-adj="${p}" data-d="-1" aria-label="Kurangi ${p}">−</button><output id="adj-${p}">${st.adj[p]>0?'+':''}${st.adj[p]} mnt</output><button data-adj="${p}" data-d="1" aria-label="Tambah ${p}">+</button></div></div>`).join('')}<div style="padding:14px 8px 4px"><button class="btn" id="adjOk">Selesai</button></div>`,
     mount:r=>r.onclick=e=>{const b=e.target.closest('[data-adj]');if(b){const p=b.dataset.adj;st.adj[p]=Math.max(-30,Math.min(30,st.adj[p]+ +b.dataset.d));$('adj-'+p).textContent=(st.adj[p]>0?'+':'')+st.adj[p]+' mnt';upd()}if(e.target.id==='adjOk')closeSheet()}});
   if(id==='src')return openSheet({title:'Sumber konten',html:`<div class="prose"><p>Semua bacaan diambil dari Al-Qur'an dan hadits yang sahih atau hasan, dengan nomor hadits di setiap kartu.</p><ul><li>Teks Al-Qur'an rasm Utsmani dan terjemahan Indonesia: QuranEnc (The Noble Qur'an Encyclopedia), via quran-json, CC-BY-4.0</li><li>Hisnul Muslim, Syaikh Sa'id bin Ali Al-Qahthani</li><li>Shahih Al-Bukhari dan Shahih Muslim</li><li>Sunan Abu Dawud, At-Tirmidzi, An-Nasa'i, Ibnu Majah</li><li>Penilaian derajat hadits merujuk takhrij Syaikh Al-Albani</li><li>Audio adzan: Syaikh Yasser Al-Dosari dan Syaikh Nasser Al-Qatami (TvQuran.com, “Mukhtarat minal Adzan”). Volumenya sudah disamakan.</li></ul><p class="small">Menemukan kekeliruan? Laporkan agar segera diperbaiki.</p></div>`});
-  if(id==='privacy')return openSheet({title:'Kebijakan privasi',html:`<div class="prose"><p>Semenit Islam tidak membutuhkan akun. Nama, kota, penanda, dan progres dzikir hanya disimpan di perangkat Anda.</p><p>Lokasi hanya dipakai untuk menghitung jadwal sholat dan arah kiblat, tidak dikirim ke server.</p><p class="small">Teks ini contoh untuk prototipe dan perlu disesuaikan sebelum rilis.</p></div>`});
+  if(id==='privacy')return openSheet({title:'Kebijakan privasi',html:`<div class="prose"><p>Semenit Islam tidak membutuhkan akun. Nama, kota, penanda, dan progres dzikir hanya disimpan di perangkat Anda.</p><p>Lokasi hanya dipakai untuk menghitung jadwal sholat dan arah kiblat; koordinatnya tidak dikirim ke server.</p><p>Untuk statistik, aplikasi mencatat secara anonim nama kota jadwal sholat, zona waktu, bahasa, dan cara membuka aplikasi, tanpa nama, email, atau koordinat.</p><p class="small">Teks ini contoh untuk prototipe dan perlu disesuaikan sebelum rilis.</p></div>`});
   if(id==='install')return openInstall();
   if(id==='share')return shareApp('app');
   if(id==='rate')return toast('Rating tersedia setelah rilis di Play Store dan App Store');

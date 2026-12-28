@@ -202,5 +202,17 @@
 "Dan kemurkaan Allah terletak pada kemurkaan ibu bapa.",
 "وسخط الرب في سخط الوالد.",
 "そしてアッラーの怒りは両親の怒りにある。"
+],
+"Lokasi hanya dipakai untuk menghitung jadwal sholat dan arah kiblat; koordinatnya tidak dikirim ke server.": [
+"Location is only used to calculate prayer times and the qibla direction; its coordinates are not sent to any server.",
+"Lokasi hanya digunakan untuk mengira waktu solat dan arah kiblat; koordinatnya tidak dihantar ke pelayan.",
+"يُستخدم الموقع فقط لحساب مواقيت الصلاة واتجاه القبلة، ولا تُرسل إحداثياته إلى أي خادم.",
+"位置情報は礼拝時刻とキブラの方向の計算にのみ使われ、座標はサーバーに送信されません。"
+],
+"Untuk statistik, aplikasi mencatat secara anonim nama kota jadwal sholat, zona waktu, bahasa, dan cara membuka aplikasi, tanpa nama, email, atau koordinat.": [
+"For statistics, the app anonymously records the prayer-time city name, time zone, language and how the app is opened, without name, email or coordinates.",
+"Untuk statistik, aplikasi merekod secara tanpa nama nama bandar waktu solat, zon waktu, bahasa dan cara membuka aplikasi, tanpa nama, e-mel atau koordinat.",
+"لأغراض الإحصاء، يسجّل التطبيق دون هوية اسم مدينة مواقيت الصلاة والمنطقة الزمنية واللغة وطريقة فتح التطبيق، دون اسم أو بريد أو إحداثيات.",
+"統計のため、アプリは礼拝時刻の都市名、タイムゾーン、言語、アプリの開き方を匿名で記録します。名前、メール、座標は記録しません。"
 ]
 }
