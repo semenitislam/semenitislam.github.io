@@ -4,7 +4,8 @@
   var LS='si_lang',SUP=['id','en','ms','ar','ja'];
   var lang=null;try{lang=localStorage.getItem(LS)}catch(e){}
   var BOT=/bot|crawl|spider|slurp|lighthouse|headless|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent);
-  if(!lang||SUP.indexOf(lang)<0){if(BOT)lang='id';else{
+  if(!lang||SUP.indexOf(lang)<0){var TZ='';try{TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(BOT||/^Asia\/(Jakarta|Pontianak|Makassar|Jayapura)$/.test(TZ))lang='id';else{
     var nl=((navigator.languages&&navigator.languages[0])||navigator.language||'id').toLowerCase().slice(0,2);
     lang=nl==='in'?'id':(SUP.indexOf(nl)>=0?nl:'id');}
   }
@@ -15,7 +16,7 @@
   if(lang==='id')return;
   document.documentElement.lang=lang;
   if(lang==='ar')document.documentElement.dir='rtl';
-  document.write('<script src="i18n/'+lang+'.js?v=3"><\/script>');
+  document.write('<script src="i18n/'+lang+'.js?v=4"><\/script>');
   var NUM=/\d+(?:[.,:]\d+)*/g;
   function look(k){
     if(Object.prototype.hasOwnProperty.call(D,k))return D[k];
