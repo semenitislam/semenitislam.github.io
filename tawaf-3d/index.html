@@ -229,7 +229,7 @@ tUrat.repeat.set(1.5,5);const mUrat=M(0xffffff,{map:tUrat});
    for(const X of[150,256,362])A(X,h-52,47,X==256?172:142,'#cfc7b6');x.globalCompositeOperation='destination-out';for(const X of[150,256,362])A(X,h-58,43,X==256?172:142,'#000');x.globalCompositeOperation='source-over';x.fillStyle='#e6dfd0';x.fillRect(94,h-60,324,10)});
   const rG=RR-1.42;inst(new T.PlaneGeometry(TAU*rG/44+.06,7.2),M(0xffffff,{map:tGl,alphaTest:.5,side:T.DoubleSide,emissive:0x1d1b17}),44,(D,i)=>{const a=(i+.5)/44*TAU,[x,z]=P(a,rG);D.position.set(x,11,z);D.rotation.y=a-PI/2});
   // lampu sorot berjajar di tepi atap galeri
-  const nL=44;inst(new T.CylinderGeometry(.09,.13,2.6,6).translate(0,1.3,0),mt.perak,nL,(D,i)=>{const[x,z]=P((i+.5)/nL*TAU,RR+1.6);D.position.set(x,14.6,z)});inst(new T.BoxGeometry(1.7,.5,.4).translate(0,2.7,0),mLampu,nL,(D,i)=>{const a=(i+.5)/nL*TAU,[x,z]=P(a,RR+1.6);D.position.set(x,14.6,z);D.rotation.y=a-PI/2})}
+  const nL=44;inst(new T.CylinderGeometry(.08,.13,6.6,6).translate(0,3.3,0),mt.perak,nL,(D,i)=>{const[x,z]=P((i+.5)/nL*TAU,RR+.7);D.position.set(x,14.6,z)});inst(new T.BoxGeometry(1.7,.5,.4).translate(0,6.7,0),mLampu,nL,(D,i)=>{const a=(i+.5)/nL*TAU,[x,z]=P(a,RR+.7);D.position.set(x,14.6,z);D.rotation.y=a-PI/2})}
  // menara gemuk
  const sabit=(()=>{const s=new T.Shape();s.absarc(0,0,1.1,.6,TAU-.6);s.absarc(.45,0,.78,TAU-.85,.85,true);return new T.ExtrudeGeometry(s,{depth:.3,bevelEnabled:true,bevelSize:.1,bevelThickness:.1})})();
  for(let i=0;i<10;i++){const q0=[[32,98],[25,150],[20,98],[15,205],[10,98]][i>>1],a=((q0[0]+.5)/44)*TAU+(i%2?1:-1)*16.4/(q0[1]+4.6),[x,z]=P(a,q0[1]+5.4),g=new T.Group();g.position.set(x,0,z);g.scale.setScalar(1.45);g.rotation.y=a-PI/2;W.add(g);
