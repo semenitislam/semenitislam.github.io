@@ -185,6 +185,7 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
  c=mix(c*(1.+c*.16)/(1.+c*.36)*1.1,ac*1.04,.42); // sorotan tidak pecah jadi putih, bayangan lebih tegas (ACES)
  float g=smoothstep(.0,.42,l);c*=mix(vec3(1.),mix(vec3(.94,.985,1.11),vec3(1.035,1.008,.95),g),smoothstep(.004,.05,l)); // bayangan kebiruan, terang hangat
  return c; }`);
+{const c=T.ShaderChunk.shadowmap_pars_fragment,a=c.indexOf('float dx2 = dx0 / 2.0;'),b0=c.indexOf('shadow = (',a),e='* ( 1.0 / 17.0 );',b1=c.indexOf(e,b0)+e.length,B=(x,y)=>'texture2DCompare(shadowMap,shadowCoord.xy+vec2('+x+','+y+'),shadowCoord.z)';if(a>0&&b0>a&&b1>b0)T.ShaderChunk.shadowmap_pars_fragment=c.slice(0,a)+'float s5='+[B('dx0','dy0'),B('dx1','dy0'),B('dx0','dy1'),B('dx1','dy1'),B('0.','0.')].join('+')+';if(s5<.5)shadow=0.;else if(s5>4.5)shadow=1.;else{'+c.slice(a,b1)+'}'+c.slice(b1)}
 T.ShaderChunk.project_vertex=T.ShaderChunk.project_vertex.replace('gl_Position =','if(projectionMatrix[3][3]==0.0) mvPosition.y-='+K+'*mvPosition.z*mvPosition.z;\ngl_Position =');
 // mutu gambar: 1 = lengkap (laptop), 0 = ringan (HP)
 // QG: res = ketajaman, sun = bayangan matahari, kon = bayangan kaki, tek = tekstur, pen = pendar, pan = pantulan, org = banyak jamaah, oto = turun sendiri
@@ -197,6 +198,7 @@ let QTS=null;try{const w=JSON.parse(localStorage.getItem('tawaf3d_tes')||'null')
 const sarQ=()=>QTS?QTS.p:HPQ.p;
 let QG={...QP[sarQ()],oto:1,fps:sarQ()=='hemat'?0:1};try{const v=localStorage.getItem('tawaf3d_mutu'),w=JSON.parse(localStorage.getItem('tawaf3d_grafik')||'null');if(v!=null)Object.assign(QG,QP[+v?'lengkap':'ringan']);if(w)for(const k in QG)if(Number.isInteger(w[k])&&w[k]>=0&&w[k]<=(k=='res'||k=='org'||k=='fps'?2:1))QG[k]=w[k]}catch(e){}
 let GFX=QG.tek;
+{const n=256,d=new Uint8Array(n*n*4),fr=v=>v-Math.floor(v);for(let y=0;y<n;y++)for(let x=0;x<n;x++){let a=fr(x*.1031),b=fr(y*.103);const k=a*(b+33.33)+b*(a+33.33);a+=k;b+=k;const v=fr((a+b)*a)*255,i=(y*n+x)*4;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}const t=new T.DataTexture(d,n,n);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;t.clone=()=>t;T.ShaderLib.lambert.uniforms.tNs={value:t}}
 const lamV=T.ShaderLib.lambert.vertexShader,lamF=T.ShaderLib.lambert.fragmentShader;
 function pasangMutu(){
  T.ShaderLib.lambert.vertexShader='varying vec3 vPw;\n'+lamV.replace('#include <project_vertex>',`#include <project_vertex>
@@ -206,8 +208,8 @@ function pasangMutu(){
  #endif
  vPw=(modelMatrix*q).xyz;}`);
  T.ShaderLib.lambert.fragmentShader=(GFX?'#define GFX\n':'')+`varying vec3 vPw;
-float hB(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
-float nB(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hB(i),hB(i+vec2(1,0)),f.x),mix(hB(i+vec2(0,1)),hB(i+vec2(1,1)),f.x),f.y);}
+uniform sampler2D tNs;
+float nB(vec2 p){vec2 i=floor(p),f=p-i;return texture2D(tNs,(i+f*f*(3.-2.*f)+.5)/256.).r;}
 `+lamF.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  vec3 nWd=inverseTransformDirection(normal,viewMatrix);float jrk=length(vViewPosition),n1=.5,kasar=.5;
  {vec3 an=abs(nWd);vec2 pn=an.y>an.x&&an.y>an.z?vPw.xz:an.x>an.z?vPw.zy:vPw.xy;float dk=1.-smoothstep(14.,55.,jrk);
@@ -256,7 +258,7 @@ float nB(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hB(i)
  #include <opaque_fragment>`)}
 pasangMutu();
 const R=new T.WebGLRenderer({canvas:$('c'),antialias:true,alpha:true});
-R.toneMapping=T.CustomToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;const HP=matchMedia('(pointer:coarse)').matches;let krQ=1;const prQ=()=>{const d=min(devicePixelRatio||1,HP?1.6:2);return[min(d,1)*.85,min(d,1.2),d][QG.res]*krQ};let pr=prQ();R.setPixelRatio(pr);
+R.toneMapping=T.CustomToneMapping;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;const HP=matchMedia('(pointer:coarse)').matches;let krQ=1;const prQ=()=>{const d=min(devicePixelRatio||1,HP?1.6:2,max(1,Math.sqrt((HP?2.1e6:3.6e6)/(innerWidth*innerHeight))));return[min(d,1)*.85,min(d,1.2),d][QG.res]*krQ};let pr=prQ();R.setPixelRatio(pr);
 const W=new T.Scene(),cam=new T.PerspectiveCamera(50,1,.3,700);W.fog=new T.Fog(0xd8f0ee,112,470);
 const hemi=new T.HemisphereLight(0xffffff,0xf3d9b0,1.9),sun=new T.DirectionalLight(0xfff0d0,2.1);
 sun.position.set(38,62,30);sun.castShadow=true;sun.shadow.mapSize.set(HP?1024:2048,HP?1024:2048);Object.assign(sun.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:5,far:150});sun.shadow.bias=-.0005;sun.shadow.normalBias=.07;sun.shadow.radius=2.4;W.add(hemi,sun);
@@ -2555,7 +2557,7 @@ function tick(dt){BYd.k=0;S.t+=dt;const t=S.t,tg=S.kam==1&&S.mode!='awal'&&S.rua
   else{const ang=isiT>0?min(1,isiT*2):0;TG.position.set((tegak?.42:.9)*(1-u)*(1-ang),(tegak?-.95:-.75)+.5*u+.12*ang+sin(S.jalan*1.6)*.03*am,-2.2+.75*u).applyMatrix4(cam.matrixWorld);TG.quaternion.copy(cam.quaternion);cup.rotation.x=u*1.15;cup.scale.setScalar(1)}
   airC.scale.y=pn;airC.position.y=-.07-(1-pn)*.24;pel.rotation.set(tg||!op?.35:-.5,0,-.18+sin(S.jalan*2.4)*.2*am)}
  const jauh=op&&S.mode!='shalat'&&abs(S.yaw-DEP())>1.5;if((jauh&&S.mode=='tawaf')==$('lurus').hidden)$('lurus').hidden=!(jauh&&S.mode=='tawaf');label();lukisMini()}
-function ukur(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?70:54;cam.updateProjectionMatrix();potong=true}addEventListener('resize',ukur);for(const n of['gesturestart','gesturechange','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+function ukur(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?70:54;cam.updateProjectionMatrix();potong=true}addEventListener('resize',()=>{const q=prQ();if(q!=pr){pr=q;R.setPixelRatio(q)}ukur()});for(const n of['gesturestart','gesturechange','dblclick'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
 // ---------- CUACA ----------
 // bawaannya memakai cuaca Makkah saat ini dari Open-Meteo; kalau tidak tersambung, memakai perkiraan bulanan
 const CUA=[{n:'Cerah',i:'☀️',h:0,a:.12,w:.08,d:0,t:30},{n:'Terik',i:'🥵',h:0,a:.1,w:0,d:.12,t:45},{n:'Berangin',i:'💨',h:0,a:1,w:.3,d:.75,t:34},{n:'Gerimis',i:'🌦️',h:.3,a:.3,w:.62,d:0,t:26},{n:'Hujan deras',i:'⛈️',h:1,a:.75,w:1,d:0,t:22,p:1}],
@@ -2669,6 +2671,12 @@ function ulang(n){if(window.__henti)return;requestAnimationFrame(ulang);if(QTD){
   if(IR.pra&&abs(rt-IR.pra)<.0012&&abs(rt-.0333)<.0016){IR.lay=.0334;IR.kr=1;pasangQ('res')}
   else{IR.pra=rt;IR.tn=S.t+240;if(IR.kr>.75){IR.kr=IR.kr>.9?.85:.72;pasangQ('res');QTR=1}else{const k=[['pan',0],['pen',0],['tek',0],['res',1],['sun',0],['org',1],['res',0],['org',0]].find(([k,v])=>QG[k]>v&&!QK.has(k));if(k){QG[k[0]]=k[1];pasangQ(k[0]);QTR=1}}}}
   else if(sa<.02){IR.pra=0;if(IR.kr<1&&S.t>(IR.tn||0)&&(IR.cb=(IR.cb||0)+1)<4){IR.kr=IR.kr<.8?.85:1;IR.tn=S.t+240;pasangQ('res')}}}nf=lambat=IR.sb=0}}}
+// 3. SATUKAN: bahan kembar dipakai bersama, supaya benda sebahan bisa digabung dan ganti bahan jarang terjadi. Bahan yang berubah menurut waktu atau dipakai benda bergerak tidak disentuh.
+function satukan(jaga,kunci){const kun=new Set(kunci),cd=m=>[m.type,m.color?m.color.getHex():'',m.emissive?m.emissive.getHex():'',m.emissiveIntensity,m.map?m.map.uuid:'',m.emissiveMap?m.emissiveMap.uuid:'',m.alphaMap?m.alphaMap.uuid:'',m.bumpMap?1:0,m.lightMap?1:0,m.envMap?1:0,m.side,m.shadowSide,m.transparent,m.opacity,m.alphaTest,m.depthWrite,m.depthTest,m.blending,m.fog,m.toneMapped,m.vertexColors,m.flatShading,m.wireframe,m.visible,m.polygonOffset,m.polygonOffsetFactor,m.polygonOffsetUnits,m.colorWrite,m.premultipliedAlpha,m.dithering,JSON.stringify(m.defines||0),Object.keys(m.userData).length?m.uuid:''].join('|'),
+ bh=new Set();W.traverse(o=>{for(const m of[].concat(o.material||[]))bh.add(m)});for(const o of jaga)o&&o.traverse&&o.traverse(q=>{for(const m of[].concat(q.material||[]))kun.add(m)});
+ const w0=S.wkt,awal=new Map();for(const t of[2,0,1]){aturWaktu(t);for(const m of bh){awal.set(m,(awal.get(m)||'')+'#'+cd(m))}}S.wkt=w0;
+ const asli=T.Material.prototype.onBeforeCompile,ps=new Map(),gt=new Map();for(const m of bh){if(kun.has(m)||m.type!='MeshLambertMaterial'&&m.type!='MeshBasicMaterial'||m.onBeforeCompile!==asli&&Object.prototype.hasOwnProperty.call(m,'onBeforeCompile'))continue;const c=awal.get(m);if(ps.has(c))gt.set(m,ps.get(c));else ps.set(c,m)}
+ W.traverse(o=>{if(Array.isArray(o.material))o.material=o.material.map(m=>gt.get(m)||m);else if(o.material&&gt.has(o.material))o.material=gt.get(o.material)});return[bh.size,kun.size,gt.size]}
 // ---------- DETAIL LANTAI 1 DAN ATAP (rujukan rekaman lantai 1 dan atap) ----------
 const DLT=[[],[]];let dltK=-1;function tickDlt(){if(S.ruang)return;const k=S.esk?3:S.lt||0;if(k==dltK)return;dltK=k;for(const o of DLT[0])o.visible=k==1||k==3;for(const o of DLT[1])o.visible=k>1}
 {const Y1=HL[1],Y2=HL[2],nW0=W.children.length,tUk=ulangT(tex(256,256,(x,w)=>{kerawang(x,0,0,w,w,4,'#f1ede4','#d3ccbe')})),mUk=M(0xffffff,{map:tUk,emissive:0x26231c}),mPt=M(0xfbf9f3,{emissive:0x22201a}),B1=(D,i)=>{const a=sud(i+.5),[x,z]=P(a,60.15);D.position.set(x,Y1,z);D.rotation.y=a+PI/2},B0=(D,i)=>{const a=sud(i),[x,z]=P(a,60.5);D.position.set(x,Y1,z);D.rotation.y=a+PI/2};
@@ -3377,7 +3385,7 @@ const PDR=new T.Group();W.add(PDR);{const a=[],v=new T.Vector3(),M4=new T.Matrix
  // berkas cahaya halus dari lampu sorot, malam hari
  const n=HP?6:12,cg=new T.CylinderGeometry(.5,7,24,14,1,true).translate(0,-12,0),bm=new T.ShaderMaterial({uniforms:{k:PDR.u.k,v:{value:0}},transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,vertexShader:`varying float y,e;void main(){y=uv.y;vec4 mv=viewMatrix*instanceMatrix*vec4(position,1.);vec3 nn=normalize(mat3(viewMatrix)*mat3(instanceMatrix)*normal);e=pow(abs(dot(nn,normalize(mv.xyz))),2.);mv.y-=${K}*mv.z*mv.z;gl_Position=projectionMatrix*mv;}`,fragmentShader:`uniform float k,v;varying float y,e;void main(){gl_FragColor=vec4(vec3(1.,.88,.66)*e*y*y*k*v,1.);}`}),bs=new T.InstancedMesh(cg,bm,n),D=new T.Object3D();for(let i=0;i<n;i++){const b=(i+.5)/n*TAU,[x,z]=P(b,57);D.position.set(x,21,z);D.rotation.set(0,b+PI/2,0,'YXZ');D.rotateX(.72);D.updateMatrix();bs.setMatrixAt(i,D.matrix)}bs.frustumCulled=false;bs.renderOrder=6;PDR.add(bs);PDR.v=bm.uniforms.v}
 {const DS2=new Set([PDR,trl,CW,imamF,TK,TG,L,RU,awan,tanda,bt,cin,sj,bintang,kubah,TMN,mSp,bk2,km,KG,...gls,kpM,MPm,KRm,...semuaKawan.map(q=>q[0]),...semuaKartu,...SKT.map(q=>q.g),SKT.milik.g,...WG2.map(w=>w.g),...RBG.map(G=>G.g),...SHD.map(G=>G.g),RH.g,kb]);window.__kontak=bayangBenda(DS2);for(const k in KMR)window.__kontak+=bayangBenda(DS2,KMR[k].g,k)}
-{const D=new Set([...BYl,PDR,trl,CW,imamF,TK,TG,L,RU,BR,awan,kran,tanda,bt,cin,sj,bintang,kubah,lampu,...SKT.map(q=>q.g),SKT.milik.g,...WG2.map(w=>w.g),...RBG.map(G=>G.g),...SHD.map(G=>G.g),RH.g,KG,...gls]);D.add(kb);window.__gabung=[gabungkan(W,D),gabungkan(kb,new Set())];pasangQ();for(const k in KMR)window.__gabung.push(gabungkan(KMR[k].g,new Set([...pintuL,KMR.kamar.sl,KMR.kamar.lp,...Object.values(hsM),KDG,SHD[2].g])))}
+{const D=new Set([...BYl,PDR,trl,CW,imamF,TK,TG,L,RU,BR,awan,kran,tanda,bt,cin,sj,bintang,kubah,lampu,...SKT.map(q=>q.g),SKT.milik.g,...WG2.map(w=>w.g),...RBG.map(G=>G.g),...SHD.map(G=>G.g),RH.g,KG,...gls]);D.add(kb);window.__satu=satukan([...D,...pintuL,KMR.kamar.sl,KMR.kamar.lp,...Object.values(hsM),KDG,...semuaKawan.map(q=>q[0]),...semuaKartu,TMN],[rbt.material,airC.material,mEs,mIs,mNyala,lampu,...LPB]);window.__gabung=[gabungkan(W,D),gabungkan(kb,new Set())];pasangQ();for(const k in KMR)window.__gabung.push(gabungkan(KMR[k].g,new Set([...pintuL,KMR.kamar.sl,KMR.kamar.lp,...Object.values(hsM),KDG,SHD[2].g])))}
 function mulai(d){if(d&&['tawaf','sunnah','iqamah','shalat','jelajah'].includes(d.mode)){Object.assign(S,d,{mode:d.bebas?'jelajah':d.maks>=TAU*7?'sunnah':'tawaf'},{jeda:false,auto:false,jx:0,jy:0});$('awal').hidden=true;$('hud').hidden=false;}S.duduk=false;S.pel=false;S.ruang=S.lift=S.tidur=S.esk=null;S.lt=0;S.skuter=false;if(S.r>250){S.a=PI*1.5;S.r=200}S.jl=S.r<57?2:diLubang(S.a,S.r)?1:0;Yb=S.r>150&&!dLr(...P(S.a,S.r))?0:S.jl?tanah(S.a,S.r,S.jl==2):dasar(S.a,S.r);if(S.wanita)pakai(true);if(S.lentera)gaya(true);aturWaktu(S.wkt);jamKini();hud();ukur();kam(S.kam??1);S.yaw=DEP();$('mulai').disabled=false;$('mulai').textContent='Mulai tawaf';$('bebas').disabled=false;requestAnimationFrame(n=>{l0=n;ulang(n)})}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S}));hot?.ready?hot.ready(mulai):mulai(hot?.data);
 }
