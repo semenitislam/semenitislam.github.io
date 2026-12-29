@@ -214,5 +214,533 @@
 "Untuk statistik, aplikasi merekod secara tanpa nama nama bandar waktu solat, zon waktu, bahasa dan cara membuka aplikasi, tanpa nama, e-mel atau koordinat.",
 "لأغراض الإحصاء، يسجّل التطبيق دون هوية اسم مدينة مواقيت الصلاة والمنطقة الزمنية واللغة وطريقة فتح التطبيق، دون اسم أو بريد أو إحداثيات.",
 "統計のため、アプリは礼拝時刻の都市名、タイムゾーン、言語、アプリの開き方を匿名で記録します。名前、メール、座標は記録しません。"
+],
+"Ramadhan": [
+"Ramadan",
+"Ramadan",
+"رمضان",
+"ラマダーン"
+],
+"Menuju Ramadhan {n} H": [
+"Countdown to Ramadan {n} AH",
+"Menuju Ramadan {n} H",
+"نحو رمضان {n} هـ",
+"ラマダーン{n}年まで"
+],
+"Ramadhan {n} H": [
+"Ramadan {n} AH",
+"Ramadan {n} H",
+"رمضان {n} هـ",
+"ラマダーン {n}年"
+],
+"{n} hari lagi": [
+"{n} days to go",
+"{n} hari lagi",
+"بعد {n} يومًا",
+"あと{n}日"
+],
+"Perkiraan mulai": [
+"Expected to begin",
+"Dijangka bermula",
+"البداية المتوقعة",
+"開始予定"
+],
+"Hari ke-{n}": [
+"Day {n}",
+"Hari ke-{n}",
+"اليوم {n}",
+"{n}日目"
+],
+"{n} jam {n} menit lagi": [
+"in {n} h {n} min",
+"{n} jam {n} minit lagi",
+"بعد {n} ساعة و{n} دقيقة",
+"あと{n}時間{n}分"
+],
+"Imsak": [
+"Imsak",
+"Imsak",
+"الإمساك",
+"イムサーク"
+],
+"Berbuka": [
+"Iftar",
+"Berbuka",
+"الإفطار",
+"イフタール"
+],
+"Imsak besok": [
+"Imsak tomorrow",
+"Imsak esok",
+"إمساك الغد",
+"明日のイムサーク"
+],
+"Idul Fitri": [
+"Eid al-Fitr",
+"Hari Raya Aidilfitri",
+"عيد الفطر",
+"イード・アル＝フィトル"
+],
+"Taqabbalallahu minna wa minkum": [
+"Taqabbalallahu minna wa minkum",
+"Taqabbalallahu minna wa minkum",
+"تقبّل الله منا ومنكم",
+"タカッバラッラーフ・ミンナー・ワ・ミンクム"
+],
+"Semoga Allah menerima amal kita": [
+"May Allah accept our deeds",
+"Semoga Allah menerima amalan kita",
+"تقبّل الله أعمالنا",
+"アッラーが私たちの行いを受け入れてくださいますように"
+],
+"Kalender Hijriah tidak tersedia di browser ini.": [
+"The Hijri calendar is not available in this browser.",
+"Kalendar Hijrah tidak tersedia dalam pelayar ini.",
+"التقويم الهجري غير متاح في هذا المتصفح.",
+"このブラウザではヒジュラ暦を利用できません。"
+],
+"Jadwal hari pertama": [
+"First day schedule",
+"Jadual hari pertama",
+"مواقيت اليوم الأول",
+"初日の時刻"
+],
+"Catatan:": [
+"Note:",
+"Nota:",
+"ملاحظة:",
+"注："
+],
+"Imsak hanya pengingat {n} menit sebelum Subuh. Batas akhir sahur adalah terbit fajar, yaitu masuk waktu Subuh (QS. Al-Baqarah: {n}).": [
+"Imsak is only a reminder {n} minutes before Fajr. The real end of suhoor is dawn, when Fajr time begins (Al-Baqarah: {n}).",
+"Imsak hanya peringatan {n} minit sebelum Subuh. Had akhir sahur ialah terbit fajar, iaitu masuk waktu Subuh (QS. Al-Baqarah: {n}).",
+"الإمساك تنبيه فقط قبل الفجر بـ{n} دقائق، وآخر وقت السحور طلوع الفجر، أي دخول وقت صلاة الفجر (البقرة: {n}).",
+"イムサークはファジュルの{n}分前のお知らせにすぎません。スフールの本当の終わりは夜明け、つまりファジュルの時刻の開始です（雌牛章{n}節）。"
+],
+"Tanggal mengikuti kalender Ummul Qura. Awal puasa mengikuti keputusan resmi di negerimu.": [
+"Dates follow the Umm al-Qura calendar. Start fasting according to the official announcement in your country.",
+"Tarikh mengikut kalendar Ummul Qura. Permulaan puasa mengikut keputusan rasmi di negara anda.",
+"التواريخ وفق تقويم أم القرى، وبدء الصيام وفق الإعلان الرسمي في بلدك.",
+"日付はウンム・アル＝クラー暦に基づきます。断食の開始はお住まいの国の公式発表に従ってください。"
+],
+"Atur koreksi tanggal Hijriah": [
+"Adjust Hijri date correction",
+"Atur pembetulan tarikh Hijrah",
+"ضبط تصحيح التاريخ الهجري",
+"ヒジュラ暦の補正を設定"
+],
+"Amalan hari ini": [
+"Today's deeds",
+"Amalan hari ini",
+"أعمال اليوم",
+"今日の善行"
+],
+"Puasa": [
+"Fasting",
+"Puasa",
+"الصيام",
+"断食"
+],
+"Sholat {n} waktu": [
+"{n} daily prayers",
+"Solat {n} waktu",
+"الصلوات {n}",
+"1日{n}回の礼拝"
+],
+"Sholat tarawih": [
+"Tarawih prayer",
+"Solat tarawih",
+"صلاة التراويح",
+"タラーウィーフ礼拝"
+],
+"Tilawah Al-Qur'an": [
+"Qur'an recitation",
+"Tilawah Al-Quran",
+"تلاوة القرآن",
+"クルアーン読誦"
+],
+"Sedekah": [
+"Charity",
+"Sedekah",
+"الصدقة",
+"サダカ（施し）"
+],
+"Riwayat amalan Ramadhan": [
+"Ramadan deeds history",
+"Sejarah amalan Ramadan",
+"سجل أعمال رمضان",
+"ラマダーンの善行の記録"
+],
+"Doa lailatul qadar": [
+"Supplication for Laylat al-Qadr",
+"Doa lailatulqadar",
+"دعاء ليلة القدر",
+"ライラト・アル＝カドルの祈り"
+],
+"Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai pemaafan, maka maafkanlah aku.": [
+"O Allah, You are Most Forgiving and You love forgiveness, so forgive me.",
+"Ya Allah, sesungguhnya Engkau Maha Pemaaf dan suka memaafkan, maka maafkanlah aku.",
+"",
+"アッラーよ、まことにあなたは寛容な御方であり、許すことを好まれます。どうか私を許してください。"
+],
+"Persiapan Ramadhan": [
+"Preparing for Ramadan",
+"Persediaan Ramadan",
+"الاستعداد لرمضان",
+"ラマダーンの準備"
+],
+"Lunasi utang puasa sebelum Ramadhan": [
+"Make up missed fasts before Ramadan",
+"Lunaskan hutang puasa sebelum Ramadan",
+"اقضِ ما عليك من صيام قبل رمضان",
+"ラマダーン前に未済の断食を償う"
+],
+"Aisyah radhiyallahu ‘anha berkata: Dahulu aku punya utang puasa Ramadhan, dan aku tidak bisa mengqadhanya kecuali di bulan Sya'ban.": [
+"Aisha (may Allah be pleased with her) said: I used to owe fasts from Ramadan, and I could not make them up except in Sha'ban.",
+"Aisyah radhiyallahu 'anha berkata: Dahulu aku mempunyai hutang puasa Ramadan, dan aku tidak dapat mengqadakannya kecuali pada bulan Syaaban.",
+"",
+"アーイシャ（アッラーが彼女を嘉されますように）は言った。「私にはラマダーンの未済の断食がありましたが、シャアバーン月にしか償うことができませんでした。」"
+],
+"Pasang target khatam": [
+"Set a khatam goal",
+"Tetapkan sasaran khatam",
+"حدّد هدف الختمة",
+"完読目標を設定"
+],
+"Sudah aktif": [
+"Active",
+"Sudah aktif",
+"مفعّل",
+"設定済み"
+],
+"Bagi Al-Qur'an jadi porsi harian": [
+"Split the Qur'an into daily portions",
+"Bahagikan Al-Quran kepada bahagian harian",
+"قسّم القرآن إلى أوراد يومية",
+"クルアーンを毎日の分量に分ける"
+],
+"Pengingat sahur": [
+"Suhoor reminder",
+"Peringatan sahur",
+"تذكير السحور",
+"スフールのリマインダー"
+],
+"Aktif, {n} menit sebelum Subuh": [
+"On, {n} minutes before Fajr",
+"Aktif, {n} minit sebelum Subuh",
+"مفعّل، قبل الفجر بـ{n} دقيقة",
+"オン、ファジュルの{n}分前"
+],
+"Doa berbuka puasa": [
+"Supplication for breaking the fast",
+"Doa berbuka puasa",
+"دعاء الإفطار",
+"断食明けの祈り"
+],
+"Target khatam": [
+"Khatam goal",
+"Sasaran khatam",
+"هدف الختمة",
+"完読目標"
+],
+"Keutamaan Ramadhan": [
+"Virtues of Ramadan",
+"Kelebihan Ramadan",
+"فضائل رمضان",
+"ラマダーンの徳"
+],
+"Jadwal imsakiyah": [
+"Imsakiyah timetable",
+"Jadual imsakiah",
+"إمساكية رمضان",
+"イムサーキーヤ（時刻表）"
+],
+"{n} hari": [
+"{n} days",
+"{n} hari",
+"{n} يومًا",
+"{n}日"
+],
+"Hari": [
+"Day",
+"Hari",
+"اليوم",
+"日"
+],
+"Puasa Ramadhan menghapus dosa": [
+"Fasting Ramadan wipes away sins",
+"Puasa Ramadan menghapuskan dosa",
+"صيام رمضان يكفّر الذنوب",
+"ラマダーンの断食は罪を消す"
+],
+"Barangsiapa berpuasa Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu.": [
+"Whoever fasts Ramadan out of faith and hoping for reward, his past sins will be forgiven.",
+"Sesiapa yang berpuasa Ramadan kerana iman dan mengharapkan pahala, diampunkan dosa-dosanya yang telah lalu.",
+"",
+"信仰をもち報奨を望んでラマダーンに断食する者は、過去の罪が赦される。"
+],
+"Keutamaan sholat malam Ramadhan": [
+"Virtue of night prayer in Ramadan",
+"Kelebihan solat malam Ramadan",
+"فضل قيام رمضان",
+"ラマダーンの夜の礼拝の徳"
+],
+"Barangsiapa sholat malam di bulan Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu.": [
+"Whoever prays at night in Ramadan out of faith and hoping for reward, his past sins will be forgiven.",
+"Sesiapa yang solat malam pada bulan Ramadan kerana iman dan mengharapkan pahala, diampunkan dosa-dosanya yang telah lalu.",
+"",
+"信仰をもち報奨を望んでラマダーンの夜に礼拝する者は、過去の罪が赦される。"
+],
+"Sahur itu berkah": [
+"Suhoor is a blessing",
+"Sahur itu berkat",
+"السحور بركة",
+"スフールは祝福"
+],
+"Bersahurlah, karena pada sahur ada keberkahan.": [
+"Eat suhoor, for in suhoor there is blessing.",
+"Bersahurlah, kerana pada sahur ada keberkatan.",
+"",
+"スフールを取りなさい。スフールには祝福がある。"
+],
+"Segerakan berbuka": [
+"Hasten to break the fast",
+"Segerakan berbuka",
+"عجّلوا الفطر",
+"断食明けを急ぐ"
+],
+"Manusia senantiasa dalam kebaikan selama mereka menyegerakan berbuka.": [
+"People will remain upon goodness as long as they hasten to break the fast.",
+"Manusia sentiasa dalam kebaikan selagi mereka menyegerakan berbuka.",
+"",
+"人々は断食明けを急ぐ限り、善の中にあり続ける。"
+],
+"Paling dermawan di bulan Ramadhan": [
+"Most generous in Ramadan",
+"Paling pemurah pada bulan Ramadan",
+"أجود ما يكون في رمضان",
+"ラマダーンに最も寛大"
+],
+"Rasulullah ﷺ adalah manusia paling dermawan, dan beliau paling dermawan ketika bulan Ramadhan.": [
+"The Messenger of Allah ﷺ was the most generous of people, and he was most generous in Ramadan.",
+"Rasulullah ﷺ ialah manusia paling pemurah, dan baginda paling pemurah ketika bulan Ramadan.",
+"",
+"アッラーの使徒ﷺは最も寛大な人であり、ラマダーンには最も寛大であった。"
+],
+"Carilah lailatul qadar": [
+"Seek Laylat al-Qadr",
+"Carilah lailatulqadar",
+"تحرّوا ليلة القدر",
+"ライラト・アル＝カドルを求めよ"
+],
+"Carilah lailatul qadar pada malam-malam ganjil dari sepuluh malam terakhir bulan Ramadhan.": [
+"Seek Laylat al-Qadr in the odd nights of the last ten nights of Ramadan.",
+"Carilah lailatulqadar pada malam-malam ganjil daripada sepuluh malam terakhir bulan Ramadan.",
+"",
+"ラマダーンの最後の十夜の奇数の夜にライラト・アル＝カドルを求めよ。"
+],
+"Target khatam Al-Qur'an": [
+"Qur'an khatam goal",
+"Sasaran khatam Al-Quran",
+"هدف ختم القرآن",
+"クルアーン完読目標"
+],
+"Bagi bacaan jadi porsi harian dan pantau progresnya.": [
+"Split your reading into daily portions and track your progress.",
+"Bahagikan bacaan kepada bahagian harian dan pantau kemajuannya.",
+"قسّم القراءة إلى أوراد يومية وتابع تقدّمك.",
+"読む量を毎日に分けて、進み具合を確認しましょう。"
+],
+"Pasang target": [
+"Set goal",
+"Tetapkan sasaran",
+"حدّد الهدف",
+"目標を設定"
+],
+"Hari ke-{n} dari {n}": [
+"Day {n} of {n}",
+"Hari ke-{n} daripada {n}",
+"اليوم {n} من {n}",
+"{n}日目／{n}日"
+],
+"Atur target khatam": [
+"Edit khatam goal",
+"Atur sasaran khatam",
+"تعديل هدف الختمة",
+"完読目標を編集"
+],
+"{n} dari {n} ayat": [
+"{n} of {n} verses",
+"{n} daripada {n} ayat",
+"{n} من {n} آية",
+"{n}／{n}節"
+],
+"Target hari ini sampai": [
+"Today's goal: read up to",
+"Sasaran hari ini sehingga",
+"ورد اليوم حتى",
+"今日の目標"
+],
+"Alhamdulillah, khatam! Semoga Allah menerima tilawahmu.": [
+"Alhamdulillah, khatam! May Allah accept your recitation.",
+"Alhamdulillah, khatam! Semoga Allah menerima tilawahmu.",
+"الحمد لله، ختمت القرآن! تقبّل الله تلاوتك.",
+"アルハムドゥリッラー、完読しました！アッラーがあなたの読誦を受け入れてくださいますように。"
+],
+"Waktu target sudah lewat. Atur ulang supaya porsinya pas.": [
+"The goal period has passed. Reset it so the portions fit.",
+"Tempoh sasaran sudah tamat. Tetapkan semula supaya bahagiannya sesuai.",
+"انتهت مدة الهدف. أعد ضبطه ليناسبك الورد.",
+"目標期間が過ぎました。分量が合うように設定し直してください。"
+],
+"Kurang {n} ayat lagi": [
+"{n} verses to go",
+"Kurang {n} ayat lagi",
+"بقي {n} آية",
+"あと{n}節"
+],
+"Target hari ini tercapai, alhamdulillah.": [
+"Today's goal reached, alhamdulillah.",
+"Sasaran hari ini tercapai, alhamdulillah.",
+"تحقق ورد اليوم، الحمد لله.",
+"今日の目標を達成しました。アルハムドゥリッラー。"
+],
+"Mulai target baru": [
+"Start a new goal",
+"Mulakan sasaran baharu",
+"ابدأ هدفًا جديدًا",
+"新しい目標を始める"
+],
+"Lanjut membaca": [
+"Continue reading",
+"Teruskan membaca",
+"متابعة القراءة",
+"続きを読む"
+],
+"Progres dihitung dari tanda terakhir dibaca. Ketuk ayat, lalu pilih Tandai terakhir dibaca.": [
+"Progress is counted from your last-read marker. Tap a verse, then choose Mark as last read.",
+"Kemajuan dikira daripada tanda terakhir dibaca. Ketik ayat, kemudian pilih Tandakan terakhir dibaca.",
+"يُحسب التقدّم من علامة آخر قراءة. اضغط على الآية ثم اختر تعليم آخر قراءة.",
+"進み具合は「最後に読んだ箇所」から計算されます。節をタップして「最後に読んだ箇所にする」を選んでください。"
+],
+"Porsi harian otomatis": [
+"Automatic daily portions",
+"Bahagian harian automatik",
+"ورد يومي تلقائي",
+"毎日の分量を自動計算"
+],
+"Berapa hari target khatammu?": [
+"How many days for your khatam?",
+"Berapa hari sasaran khatam anda?",
+"في كم يومًا تريد الختم؟",
+"何日で完読しますか？"
+],
+"Dari awal": [
+"From the beginning",
+"Dari awal",
+"من البداية",
+"最初から"
+],
+"Al-Fatihah ayat {n}": [
+"Al-Fatihah verse {n}",
+"Al-Fatihah ayat {n}",
+"الفاتحة آية {n}",
+"開端章 第{n}節"
+],
+"Lanjut dari terakhir dibaca": [
+"Continue from last read",
+"Teruskan dari terakhir dibaca",
+"المتابعة من آخر قراءة",
+"最後に読んだ箇所から"
+],
+"Sekitar {n} ayat sehari": [
+"About {n} verses a day",
+"Kira-kira {n} ayat sehari",
+"نحو {n} آية يوميًا",
+"1日約{n}節"
+],
+"± {n} halaman mushaf": [
+"± {n} mushaf pages",
+"± {n} halaman mushaf",
+"± {n} صفحة من المصحف",
+"約{n}ページ"
+],
+"Simpan target": [
+"Save goal",
+"Simpan sasaran",
+"حفظ الهدف",
+"目標を保存"
+],
+"Hapus target": [
+"Delete goal",
+"Padam sasaran",
+"حذف الهدف",
+"目標を削除"
+],
+"Target khatam {n} hari tersimpan": [
+"{n}-day khatam goal saved",
+"Sasaran khatam {n} hari disimpan",
+"تم حفظ هدف الختم في {n} يومًا",
+"{n}日の完読目標を保存しました"
+],
+"Target khatam dihapus": [
+"Khatam goal deleted",
+"Sasaran khatam dipadam",
+"تم حذف هدف الختمة",
+"完読目標を削除しました"
+],
+"Masya Allah, semua amalan hari ini tercentang": [
+"Masha Allah, all of today's deeds are checked",
+"Masya-Allah, semua amalan hari ini ditanda",
+"ما شاء الله، أتممت كل أعمال اليوم",
+"マーシャーアッラー、今日の善行をすべて達成しました"
+],
+"{n} menit sebelum Subuh, selama Ramadhan": [
+"{n} minutes before Fajr, during Ramadan",
+"{n} minit sebelum Subuh, sepanjang Ramadan",
+"قبل الفجر بـ{n} دقيقة، خلال رمضان",
+"ラマダーン中、ファジュルの{n}分前"
+],
+"Jika target khatam aktif": [
+"When a khatam goal is active",
+"Jika sasaran khatam aktif",
+"عند تفعيل هدف الختمة",
+"完読目標の設定中"
+],
+"Target tilawah": [
+"Recitation goal",
+"Sasaran tilawah",
+"ورد التلاوة",
+"読誦の目標"
+],
+"Sudah baca porsi Al-Qur'an hari ini? Lanjutkan target khatammu.": [
+"Read today's Qur'an portion yet? Keep up your khatam goal.",
+"Sudah baca bahagian Al-Quran hari ini? Teruskan sasaran khatam anda.",
+"هل قرأت وردك من القرآن اليوم؟ واصل هدف الختمة.",
+"今日のクルアーンの分量は読みましたか？完読目標を続けましょう。"
+],
+"Hari ke-{n} Ramadhan": [
+"Day {n} of Ramadan",
+"Hari ke-{n} Ramadan",
+"اليوم {n} من رمضان",
+"ラマダーン{n}日目"
+],
+"{n} hari menuju Ramadhan": [
+"{n} days to Ramadan",
+"{n} hari menuju Ramadan",
+"{n} يومًا حتى رمضان",
+"ラマダーンまであと{n}日"
+],
+"Hari lagi": [
+"Days to go",
+"Hari lagi",
+"أيام متبقية",
+"残り日数"
+],
+"Amalan": [
+"Deeds",
+"Amalan",
+"الأعمال",
+"善行"
 ]
 }

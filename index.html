@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<script src="i18n/core.js?v=4"></script>
+<script src="i18n/core.js?v=6"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semenit Islam · Al-Qur'an, Dzikir, Doa Sesuai Sunnah</title>
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
@@ -174,12 +174,44 @@ h2{font-size:30px;line-height:1.1;margin:18px 0 6px;letter-spacing:-1px;font-wei
 .ttl{display:flex;align-items:center;gap:12px;margin:22px 0 4px}
 .ttl b{font-size:20px;letter-spacing:-.5px;flex:none}
 .ttl::after{content:"";flex:1;border-top:2px dashed var(--line)}
+.rmh{width:100%;display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 16px;border:0;border-radius:22px;background:linear-gradient(120deg,#163a2c,#1f4d3a 60%,#2b6b50);color:#fff;text-align:left;box-shadow:var(--sh)}
+.rmh .rmi{width:50px;height:50px;border-radius:16px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}.rmh .rmi svg{width:36px;height:36px}
+.rmh .tx{flex:1;min-width:0}.rmh small{display:block;font-size:12.5px;font-weight:700;opacity:.8}.rmh b{display:block;font-size:20px;letter-spacing:-.3px;margin:1px 0}.rmh em{display:block;font-style:normal;font-size:13px;color:#ffd56b;font-weight:600}.rmh .chev{width:20px;height:20px;opacity:.7}
+.rmhero{margin:10px 0 14px;padding:20px 18px;border-radius:26px;background:linear-gradient(150deg,#163a2c,#1f4d3a 55%,#2b6b50);color:#fff;text-align:center}
+.rmhero>small{font-weight:700;opacity:.8;font-size:13px}.rmhero>b{display:block;font-size:34px;letter-spacing:-.8px;margin:2px 0 8px}.rmhero p{margin:8px 0 0;font-size:13.5px;opacity:.85}
+.rmt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.rmt div{background:rgba(255,255,255,.1);border-radius:16px;padding:10px 6px}.rmt div.nx{background:#ffd56b;color:#1b211e}.rmt small{display:block;font-size:12px;font-weight:700;opacity:.85}.rmt b{font-size:19px}
+.rmc0{font-size:12px!important}
+.khbar{display:block;height:8px;border-radius:99px;background:var(--soft);overflow:hidden;flex:1}.khbar i{display:block;height:100%;border-radius:99px;background:var(--acc)}.khbar.lt{background:rgba(255,255,255,.18);margin:0 auto;max-width:260px}.khbar.lt i{background:#ffd56b}
+.khc .khr{display:flex;align-items:center;gap:12px}.khc .khr .tx{flex:1}.khc .khr b{font-size:16px}.khc .khr small{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+.khp{display:flex;align-items:center;gap:12px;margin-top:14px}.khp b{font-size:26px;letter-spacing:-.5px;min-width:64px}
+.kht{margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--accs);font-size:14px}.kht small{display:block;font-size:12px;color:var(--mute);font-weight:600}.kht b{font-size:16px}
+.khok,.khwarn{margin:10px 0 0;font-size:13.5px;font-weight:700}.khok{color:var(--acct)}.khwarn{color:#e8590c}
+.khb{margin-top:14px}
+.khf{display:grid;gap:8px;padding:0 8px 10px}.khf button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 14px;text-align:left;color:var(--ink)}.khf button.on{border-color:var(--acc);background:var(--accs)}.khf b{display:block;font-size:14.5px}.khf small{font-size:12.5px;color:var(--mute)}
+.khe{margin:4px 8px 12px!important}
+.rmcnt{margin-left:auto;flex:none;font-size:13px;font-weight:700;color:var(--acct)}.ttl:has(.rmcnt)::after{display:none}
+.rmck label.it{cursor:pointer;position:relative}.rmck input{position:absolute;opacity:0;pointer-events:none}
+.rmck .cbx{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.rmck input:checked+.cbx{background:var(--acc);border-color:var(--acc)}.rmck input:checked+.cbx::after{content:"";width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.rmck input:focus-visible+.cbx{outline:2px solid var(--acc);outline-offset:2px}
+.rmgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:12px 0 4px}.rmgrid span{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--mute)}
+.rmgrid .l1{background:light-dark(#c9eedd,#1d4a37);color:var(--ink)}.rmgrid .l2{background:light-dark(#7fd3ae,#24704f);color:var(--ink)}.rmgrid .l3{background:var(--acc);color:#fff}.rmgrid .lf{opacity:.5}.rmgrid .td{outline:2px solid var(--acc);outline-offset:1px}
+.rmc{padding:18px}.rmc .rmk{display:block;font-size:12.5px;font-weight:800;color:var(--acct);text-transform:uppercase;letter-spacing:.4px}.rmc .ar{font-size:calc(var(--arz,1)*24px);margin:10px 0 4px}.rmc p{margin:6px 0 0;font-size:14.5px;line-height:1.55}
+.rmc.qadr{background:linear-gradient(150deg,#1a1646,#2b2370);color:#fff}.rmc.qadr .rmk,.rmc.qadr .lat{color:#ffd56b}
+.rmhs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}.rmhs::-webkit-scrollbar{display:none}.rmhs .rmc{flex:0 0 86%;scroll-snap-align:center;margin:10px 0}
+.rmprep{margin-top:10px}.rmprep .chev{width:18px;height:18px;color:var(--mute)}
+.rmtab{padding:6px 4px}.rmtab table{width:100%;border-collapse:collapse;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}.rmtab th{font-size:12px;color:var(--mute);font-weight:700;padding:8px 4px}.rmtab td{padding:8px 4px;border-top:1px solid var(--line)}.rmtab td:first-child{text-align:left;padding-left:12px}.rmtab td b{display:inline-block;min-width:22px}.rmtab td small{color:var(--mute);font-size:12px;margin-left:6px}.rmtab tr.td td{background:var(--accs);font-weight:800}
+.lnk{border:0;background:none;padding:0;color:var(--acct);font-weight:700;text-decoration:underline;font-size:inherit}
+html[lang=ar] .rmtab td:first-child{text-align:right;padding-right:12px}
+.khc .ic,.khlink .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}.khc .ic svg,.khlink .ic svg{width:22px;height:22px}
+.khlink{width:100%;display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:12px 14px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);text-align:left;color:var(--ink)}.khlink>span:nth-child(2){flex:1}.khlink b{display:block;font-size:15px}.khlink small{font-size:12.5px;color:var(--mute)}.khlink .chev{width:18px;height:18px;color:var(--mute)}
 </style>
 <section class="view on" id="v-beranda">
   <div class="card wal">
     <div class="ptn" id="ptn"></div>
     <div class="pt" id="pt"></div>
   </div>
+  <div id="rmdHome"></div>
   <div id="homeLast"></div>
   <div class="svc" id="svc"></div>
   <button class="donb" data-godon><span><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b></span><em>Dukung</em></button>
@@ -814,6 +846,7 @@ body.authon .app{padding-bottom:30px}
 <section class="view" id="v-masjid"><div id="mView"></div></section>
 <section class="view" id="v-sholat"><div id="sView"></div></section>
 <section class="view" id="v-haji"><div id="hView"></div></section>
+<section class="view" id="v-ramadhan"><div id="rmView"></div></section>
 <section class="view" id="v-tips">
   <div id="tView"></div>
 </section>
@@ -1089,7 +1122,7 @@ let S={tab:"beranda",city:0,dzm:new Date().getHours()<15?"pagi":"petang",dz:{},d
 const saved=store.get('state',null);if(saved)S=Object.assign(S,saved);
 const DEFSET={name:"Hamba Allah",method:"kemenag",asr:1,hj:0,adj:{Subuh:0,Dzuhur:0,Ashar:0,Maghrib:0,Isya:0},
  notif:{Subuh:"d1",Terbit:"off",Dzuhur:"d1",Ashar:"d1",Maghrib:"d1",Isya:"d1"},preP:{Subuh:10,Terbit:0,Dzuhur:10,Ashar:10,Maghrib:10,Isya:10},sound:"d1",
- rem:{pagi:{on:true,t:"05:30"},petang:{on:true,t:"16:30"},tidur:{on:false,t:"21:30"},kahfi:{on:true},senkam:{on:true}},
+ rem:{pagi:{on:true,t:"05:30"},petang:{on:true,t:"16:30"},tidur:{on:false,t:"21:30"},kahfi:{on:true},senkam:{on:true},sahur:{on:true},khatam:{on:true,t:"20:00"}},
  theme:"system",arz:.8,lat:true,tr:true,vib:true,lang:"id"};
 S.set=Object.assign({},DEFSET,S.set||{});
 for(const k of ["adj","notif","rem","preP"])S.set[k]=Object.assign({},DEFSET[k],S.set[k]||{});
@@ -1175,6 +1208,7 @@ function renderHome(){
   <div class="dates"><span>${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</span><i>•</i><span>${esc(hijri(now))}</span></div></div>`;
   $('pt').innerHTML=fard.map(p=>`<div role="button" tabindex="0" data-bell="${p[0]}" aria-label="Atur adzan ${p[0]}" class="${p[0]===nx[0]?'now':(!tomorrow&&p[1]<=mins?'past':'')}"><i data-p="${p[0]}">${pic(p[0])}</i><small>${p[0]}</small><b>${hm(p[1])}</b><em class="bell">${bell(S.set.notif[p[0]])}</em></div>`).join('');
   $('ptn').innerHTML=`<button class="ptc cityBtn" aria-haspopup="dialog">${PIN}<span>${esc(nm)}</span></button><span>${TZN[tz]||'GMT+'+tz} · Terbit ${hm(pt[1][1])}</span>`;
+  renderRmdHome();
 }
 let hOff=0;const hIdx=()=>{const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);return (doy+hOff)%HADITS.length};
 function renderHadits(){
@@ -1382,7 +1416,7 @@ function renderQ(){
 /* ---------- Nav ---------- */
 const ICONS={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>',tasbih:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="9" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/><path d="M12 18v4"/>',kiblat:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'};
 const TABS=[["beranda","Beranda"],["quran","Al-Qur'an"],["donasi","Donasi"],["sholat","Sholat"],["doa","Doa"]];
-const VIEWS=["beranda","quran","dzikir","doa","tasbih","kiblat","profil","tips","donasi","auth","haji","sholat","masjid","live","stat"];
+const VIEWS=["beranda","quran","dzikir","doa","tasbih","kiblat","profil","tips","donasi","auth","haji","sholat","masjid","live","stat","ramadhan"];
 const FILLED={beranda:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',dzikir:'<path d="M17 4a8 8 0 1 0 3 13A7 7 0 0 1 17 4z" fill="currentColor"/>',doa:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z" fill="currentColor"/><path d="M8.5 8.5h7" stroke="light-dark(#fff,#181c1a)" stroke-width="2"/>',tasbih:'<g fill="currentColor" stroke="none"><circle cx="12" cy="4.6" r="2.6"/><circle cx="5.6" cy="8.8" r="2.6"/><circle cx="18.4" cy="8.8" r="2.6"/><circle cx="7" cy="16" r="2.6"/><circle cx="17" cy="16" r="2.6"/><rect x="10.6" y="17.5" width="2.8" height="5" rx="1.2"/></g>',quran:'<path d="M12 6.5C9.5 4.8 6.5 4.3 3 5v14c3.5-.7 6.5-.2 9 1.5z" fill="currentColor"/><path d="M12 6.5c2.5-1.7 5.5-2.2 9-1.5v14c-3.5-.7-6.5-.2-9 1.5z" fill="currentColor" opacity=".75"/>',
 sholat:'<path d="M12 2.5c.9 1.6 3 2.6 3 4.8V9H9V7.3c0-2.2 2.1-3.2 3-4.8z" fill="currentColor"/><path d="M5.5 21V12.5a2.2 2.2 0 0 1 4.4 0V21zM14.1 21v-8.5a2.2 2.2 0 0 1 4.4 0V21z" fill="currentColor"/><path d="M8 10.5h8V21H8z" fill="currentColor"/><path d="M3 21h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
 donasi:'<path d="M12 20.5s-7.5-4.6-7.5-10.4A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.8c0 5.8-7.5 10.4-7.5 10.4z" fill="currentColor"/>',
@@ -1394,8 +1428,8 @@ function go(t){
   if(!VIEWS.includes(t))t="beranda";S.tab=t;save();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
-  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji'||t==='live')?'beranda':t==='masjid'?'sholat':t==='stat'?'profil':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
-  document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&t!=='beranda');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='stat')renderStat();if(VIEWS.includes(t))hit('view',t);if(t==='live')renderLive();else{const f=document.querySelector('#lvP iframe');if(f)f.remove()}if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
+  const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji'||t==='live'||t==='ramadhan')?'beranda':t==='masjid'?'sholat':t==='stat'?'profil':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
+  document.body.classList.toggle('authon',t==='auth');document.body.classList.toggle('nonav',t!=='auth'&&t!=='beranda');if(t==='auth')renderAuth();if(t==='tips')renderTips();if(t==='haji')renderHaji();if(t==='ramadhan')renderRmd();if(t==='sholat')renderSholat();if(t==='masjid')renderMasjid();if(t==='stat')renderStat();if(VIEWS.includes(t))hit('view',t);if(t==='live')renderLive();else{const f=document.querySelector('#lvP iframe');if(f)f.remove()}if(t==='donasi')renderDonasi();if(t==='beranda')renderHomeLast();if(t==='doa')renderDoaView();if(t==='profil')renderProfile();if(t==='quran')renderQList();
   if(location.hash.slice(1)!==t){const sub=history.state&&history.state.sub;
     if(t==='beranda'&&sub)history.back();else if(t!=='beranda'&&t!=='auth'&&location.hash.slice(1)==='beranda')history.pushState({sub:1},'','#'+t);else history.replaceState(sub?{sub:1}:null,'','#'+t)}
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
@@ -1584,7 +1618,9 @@ function renderProfile(){
        ${tog('petang','moon','#4c6ef5','Dzikir petang',st.rem.petang.on,'Setelah Ashar',st.rem.petang.t)}
        ${tog('tidur','bed','#5c7cfa','Dzikir sebelum tidur',st.rem.tidur.on,'Ayat Kursi, Al-Mu\'awwidzat',st.rem.tidur.t)}
        ${tog('kahfi','book','#0e9f6e','Al-Kahfi hari Jumat',st.rem.kahfi.on,'Kamis malam & Jumat pagi')}
-       ${tog('senkam','fast','#e8590c','Puasa Senin & Kamis',st.rem.senkam.on,'Diingatkan malam sebelumnya')}</div>`;
+       ${tog('senkam','fast','#e8590c','Puasa Senin & Kamis',st.rem.senkam.on,'Diingatkan malam sebelumnya')}
+       ${tog('sahur','moon','#7950f2','Pengingat sahur',st.rem.sahur.on,'45 menit sebelum Subuh, selama Ramadhan')}
+       ${tog('khatam','quran','#14a3b8','Target khatam',st.rem.khatam.on,'Jika target khatam aktif',st.rem.khatam.t)}</div>`;
     if(sub==='quran')h+=`<div class="grp" style="margin-top:14px">
        ${row('qmode','quran','#14a3b8','Mode baca',S.qMode==='mushaf'?'Mushaf':'Terjemahan')}
        ${arzRow()}
@@ -1697,6 +1733,7 @@ function renderQList(){
   const L=S.qLast;
   $('qList').innerHTML=`<div class="qtop"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Al-Qur'an</h2><button class="iconb" data-qrset aria-label="Pengaturan baca">${IAA}</button></div>
    ${L?`<button class="lastc" data-qopen="${L.s}" data-qa="${L.a}"><span><small>Terakhir dibaca</small><b>${esc(SURAH[L.s-1][0])}</b><em>Ayat ${L.a} · Juz ${juzOf(L.s,L.a)}</em></span><span class="an">${SURAH[L.s-1][2]}</span></button>`:`<button class="lastc" data-qopen="1"><span><small>Mulai membaca</small><b>Al-Fatihah</b><em>Ketuk ayat untuk menandai terakhir dibaca</em></span><span class="an">الفاتحة</span></button>`}
+   ${S.khatam?khatamCard(1):`<button class="khlink" data-khset>${sic('quran','#14a3b8')}<span><b>Pasang target khatam</b><small>Porsi harian otomatis</small></span>${CHEV}</button>`}
    <div class="qseg" role="tablist">${[['surat','Surat'],['juz','Juz'],['bm','Penanda']].map(([k,l])=>`<button data-qtab="${k}" class="${S.qTab===k?'on':''}" role="tab" aria-selected="${S.qTab===k}">${l}${k==='bm'&&S.qBm.length?' ('+S.qBm.length+')':''}</button>`).join('')}</div>
    ${S.qTab==='surat'?`<input id="qQ" class="search" type="search" placeholder="Cari surat: Yasin, Al-Kahfi, 36…" aria-label="Cari surat" style="margin:10px 0 4px">`:''}
    <div id="qItems"></div>
@@ -1743,7 +1780,7 @@ function drawAyat(){
   }
   qpMark();qpUI();
 }
-function setLast(a){S.qLast={s:QS,a};save();drawAyat();toast('Terakhir dibaca: '+SURAH[QS-1][0]+' ayat '+a)}
+function setLast(a){S.qLast={s:QS,a};save();drawAyat();toast('Terakhir dibaca: '+SURAH[QS-1][0]+' ayat '+a);khAfterMark()}
 function toggleBm(a){const n=QS;if(isBm(n,a)){S.qBm=S.qBm.filter(b=>!(b.s===n&&b.a===a));toast('Penanda dihapus')}else{if(needLogin('bm'))return;S.qBm.push({s:n,a,t:cleanTr(QC[n]?.[a-1]?.[1]||'').slice(0,90)});toast('Disimpan ke penanda')}save();drawAyat()}
 function storyAyat(a){const n=QS,[ar,tr0]=QC[n][a-1],tr=cleanTr(tr0);openStory({kind:"Al-Qur'an",title:`QS. ${SURAH[n-1][0]}: ${a}`,ar,tr,font:'quran',stats:[['Surat',String(n)],['Juz',String(juzOf(n,a))],['Ayat',String(a)]]})}
 function ayatAct(a){
@@ -2340,7 +2377,7 @@ document.addEventListener('click',async e=>{
   if(e.target.closest('[data-logout]')&&SB){openSheet({title:'Keluar dari akun?',html:`<div class="prose"><p>Data di perangkat ini tetap ada. Masuk lagi kapan saja untuk menyinkronkan.</p></div><div style="padding:4px 8px;display:grid;gap:10px"><button class="btn red" id="loOk">Keluar</button><button class="ghost" style="min-height:48px" id="loNo">Batal</button></div>`,mount:r=>r.onclick=async ev=>{if(ev.target.id==='loNo')closeSheet();if(ev.target.id==='loOk'){closeSheet();await SB.auth.signOut();toast('Anda sudah keluar')}}});return}
 });
 /* sinkron */
-const SKEYS=['set','qBm','qLast','dFav','tSv','log','city','gps','qMode','tF','sh'];
+const SKEYS=['set','qBm','qLast','dFav','tSv','log','city','gps','qMode','tF','sh','khatam','rmd'];
 function pack(){const o={};SKEYS.forEach(k=>o[k]=S[k]);o.tbAll=S.tb.all;return o}
 function mergeIn(r){if(!r)return;
   if(r.set)S.set=Object.assign({},S.set,r.set,{adj:Object.assign({},S.set.adj,r.set.adj),notif:Object.assign({},S.set.notif,r.set.notif),preP:Object.assign({},S.set.preP,r.set.preP),rem:Object.assign({},S.set.rem,r.set.rem)});
@@ -2349,6 +2386,7 @@ function mergeIn(r){if(!r)return;
   S.log=S.log||{};for(const d in (r.log||{}))S.log[d]=[...new Set([...(S.log[d]||[]),...r.log[d]])];
   if(r.qLast&&!S.qLast)S.qLast=r.qLast;if(r.city!=null)S.city=r.city;if(r.gps!==undefined)S.gps=r.gps;if(r.qMode)S.qMode=r.qMode;
   S.tb.all=Math.max(S.tb.all||0,r.tbAll||0);
+  if(r.khatam&&!S.khatam)S.khatam=r.khatam;if(r.rmd){S.rmd=S.rmd||{};for(const d in r.rmd)S.rmd[d]=[...new Set([...(S.rmd[d]||[]),...r.rmd[d]])]}
 }
 async function syncPull(){if(!SB||!USER)return;syncing=true;
   try{const {data,error}=await SB.from('user_state').select('data').eq('user_id',USER.id).maybeSingle();if(error)throw error;
@@ -2857,6 +2895,7 @@ const MIC={
  donasi:{bg:"#ffe3e3",ic:'<path d="M20 34S6 25.5 6 15.5A7.5 7.5 0 0 1 20 11a7.5 7.5 0 0 1 14 4.5C34 25.5 20 34 20 34z" fill="#e03131"/>'},
  profil:{bg:"#f1f3f5",ic:'<circle cx="20" cy="20" r="6" fill="none" stroke="#495057" stroke-width="3.4"/><path d="M20 4v5M20 31v5M4 20h5M31 20h5M8.7 8.7l3.5 3.5M27.8 27.8l3.5 3.5M8.7 31.3l3.5-3.5M27.8 12.2l3.5-3.5" stroke="#495057" stroke-width="3.4" stroke-linecap="round"/>'},
  share:{bg:"#edf2ff",ic:'<circle cx="28" cy="10" r="5" fill="#4c6ef5"/><circle cx="12" cy="20" r="5" fill="#4c6ef5"/><circle cx="28" cy="30" r="5" fill="#4c6ef5"/><path d="M16 18l8-5M16 22l8 5" stroke="#4c6ef5" stroke-width="3"/>'},
+ ramadhan:{bg:"#e8f3ee",ic:''},
  install:{bg:"#e3f6ee",ic:'<rect x="11" y="4" width="18" height="32" rx="5" fill="#0e9f6e"/><path d="M20 12v10M15.5 18l4.5 4.5 4.5-4.5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
 };
 function svcTile(label,key,ic,bg,bd,img){return `<button data-more="${key}"><span class="ic i3d" style="--tb:${bg}">${bd?`<span class="bd">${bd}</span>`:''}${icImg(img)}</span>${label}</button>`}
@@ -2865,7 +2904,7 @@ function openMore(){
   const T=(label,key,from)=>{const x=from?sv(from):MIC[key];return svcTile(label,key,x.ic,x.bg,x.bd&&from&&from!=='Doa & Dzikir'&&from!=="Al-Qur'an"?x.bd:'',from?I3D[from]:key)};
   const G=(title,tiles)=>`<div class="mgh">${title}</div><div class="svc mgr">${tiles.join('')}</div>`;
   openSheet({title:'Semua layanan',html:`<div class="mgrid">
-   ${G('Ibadah harian',[T('Sholat','sholat'),T('Dzikir Pagi','dzpagi','Dzikir Pagi'),T('Dzikir Petang','dzpetang','Dzikir Petang'),T('Tasbih','tasbih'),T("Al-Qur'an",'quran',"Al-Qur'an"),T('Doa & Dzikir','doa','Doa & Dzikir')])}
+   ${G('Ibadah harian',[T('Ramadhan','ramadhan'),T('Sholat','sholat'),T('Dzikir Pagi','dzpagi','Dzikir Pagi'),T('Dzikir Petang','dzpetang','Dzikir Petang'),T('Tasbih','tasbih'),T("Al-Qur'an",'quran',"Al-Qur'an"),T('Doa & Dzikir','doa','Doa & Dzikir')])}
    ${G('Ilmu & panduan',[T('Tips Salaf','tips','Tips Salaf'),T('Live','live'),T('Video Kisah','video'),T('Haji & Umrah','haji','Haji & Umrah')])}
    ${G('Lokasi',[T('Arah Kiblat','kiblat','Arah Kiblat'),T('Masjid Terdekat','masjid'),T('Ganti Kota','city')])}
    ${G('Lainnya',[T('Donasi','donasi'),T('Pengaturan','profil'),T('Bagikan','share')].concat(isStandalone()?[]:[T('Pasang di HP','install')]))}
@@ -2878,17 +2917,149 @@ function openMore(){
     if(k==='profil')S.psub=null;
     go(k)}});
 }
+/* ===== Ramadhan & target khatam ===== */
+function hjP(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(d.getTime()+(S.set.hj||0)*864e5)),g=t=>parseInt((p.find(x=>x.type===t)||{}).value);return {d:g('day'),m:g('month'),y:g('year')}}catch(e){return null}}
+const dAdd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const dFmt=(d,o)=>d.toLocaleDateString('id-ID',o||{weekday:'long',day:'numeric',month:'long'});
+let RMC=null;
+function rmd(){
+  const n=cityNow(),base=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12),k=dKey(base)+'|'+(S.set.hj||0);
+  if(RMC&&RMC.k===k)return RMC;
+  const r={k,base},h=hjP(base);if(!h)return RMC=Object.assign(r,{none:1});
+  let start=null;
+  if(h.m===9){start=dAdd(base,1-h.d);r.on=1;r.day=h.d}
+  else{if(h.m===10&&h.d<=3)r.eid=h.d;for(let i=1;i<400;i++){const x=hjP(dAdd(base,i));if(x&&x.m===9&&x.d===1){start=dAdd(base,i);r.left=i;break}}}
+  if(!start)return RMC=Object.assign(r,{none:1});
+  const e=hjP(dAdd(start,29));r.start=start;r.len=e&&e.m===9?30:29;r.y=hjP(start).y;
+  return RMC=r;
+}
+function rmTimes(d){const [,lat,lng,tz]=CITY(),p=Object.fromEntries(prayer(d,lat,lng,tz));return {imsak:p.Subuh-10,subuh:p.Subuh,maghrib:p.Maghrib}}
+const LANTERN='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3v4" stroke="#e0af52" stroke-width="2.4" stroke-linecap="round"/><path d="M13 10h14l-2-3H15z" fill="#e0af52"/><path d="M12 12h16c1 6 1 14-1 20H13c-2-6-2-14-1-20z" fill="#1f4d3a"/><path d="M16 14h8c.7 5 .7 11-.5 16h-7c-1.2-5-1.2-11-.5-16z" fill="#ffd56b"/><path d="M20 17c1.6 1.8 2 4 0 7-2-3-1.6-5.2 0-7z" fill="#ff922b"/><path d="M11 32h18l-2 4H13z" fill="#e0af52"/></svg>';
+const RMCK=[['puasa','Puasa'],['sholat','Sholat 5 waktu'],['tarawih','Sholat tarawih'],['tilawah','Tilawah Al-Qur\'an'],['dzikir','Dzikir pagi & petang'],['sedekah','Sedekah']];
+const RMHD=[
+ {t:'Puasa Ramadhan menghapus dosa',ar:'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ',tr:'Barangsiapa berpuasa Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu.',src:'HR. Al-Bukhari 38, Muslim 760'},
+ {t:'Keutamaan sholat malam Ramadhan',ar:'مَنْ قَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ',tr:'Barangsiapa sholat malam di bulan Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu.',src:'HR. Al-Bukhari 37, Muslim 759'},
+ {t:'Sahur itu berkah',ar:'تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً',tr:'Bersahurlah, karena pada sahur ada keberkahan.',src:'HR. Al-Bukhari 1923, Muslim 1095'},
+ {t:'Segerakan berbuka',ar:'لَا يَزَالُ النَّاسُ بِخَيْرٍ مَا عَجَّلُوا الْفِطْرَ',tr:'Manusia senantiasa dalam kebaikan selama mereka menyegerakan berbuka.',src:'HR. Al-Bukhari 1957, Muslim 1098'},
+ {t:'Paling dermawan di bulan Ramadhan',ar:'كَانَ رَسُولُ اللَّهِ ﷺ أَجْوَدَ النَّاسِ، وَكَانَ أَجْوَدُ مَا يَكُونُ فِي رَمَضَانَ',tr:'Rasulullah ﷺ adalah manusia paling dermawan, dan beliau paling dermawan ketika bulan Ramadhan.',src:'HR. Al-Bukhari 6, Muslim 2308'},
+ {t:'Carilah lailatul qadar',ar:'تَحَرَّوْا لَيْلَةَ الْقَدْرِ فِي الْوِتْرِ مِنَ الْعَشْرِ الْأَوَاخِرِ مِنْ رَمَضَانَ',tr:'Carilah lailatul qadar pada malam-malam ganjil dari sepuluh malam terakhir bulan Ramadhan.',src:'HR. Al-Bukhari 2017'}
+];
+const RMQADHA={t:'Lunasi utang puasa sebelum Ramadhan',ar:'كَانَ يَكُونُ عَلَيَّ الصَّوْمُ مِنْ رَمَضَانَ، فَمَا أَسْتَطِيعُ أَنْ أَقْضِيَ إِلَّا فِي شَعْبَانَ',tr:'Aisyah radhiyallahu ‘anha berkata: Dahulu aku punya utang puasa Ramadhan, dan aku tidak bisa mengqadhanya kecuali di bulan Sya\'ban.',src:'HR. Al-Bukhari 1950, Muslim 1146'};
+const RMQADR={ar:'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',lat:'Allahumma innaka ‘afuwwun tuhibbul ‘afwa fa‘fu ‘anni.',tr:'Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai pemaafan, maka maafkanlah aku.',src:'HR. At-Tirmidzi 3513, Ibnu Majah 3850. Shahih'};
+const hmL=m=>hm(((Math.round(m)%1440)+1440)%1440);
+
+/* --- target khatam --- */
+const QTOT=6236,QCUM=(()=>{let c=0;return SURAH.map(x=>{const r=c;c+=x[3];return r})})();
+const qPos=(s,a)=>QCUM[s-1]+a;
+function qAt(p){p=Math.max(1,Math.min(QTOT,p));let s=1;while(s<114&&QCUM[s]<p)s++;return [s,p-QCUM[s-1]]}
+function khState(){const K=S.khatam;if(!K)return null;
+  const [y,m,d]=K.st.split('-').map(Number),st=new Date(y,m-1,d,12),n=cityNow(),now=new Date(n.getFullYear(),n.getMonth(),n.getDate(),12);
+  const day=Math.max(1,Math.round((now-st)/864e5)+1),total=QTOT-K.f;
+  let cur=S.qLast?qPos(S.qLast.s,S.qLast.a):K.f;if(cur<K.f)cur=K.f;
+  const read=cur-K.f,tgt=K.f+Math.ceil(total*Math.min(day,K.d)/K.d);
+  return {K,day,total,cur,read,tgt,pct:Math.min(100,Math.floor(read*100/total)),done:cur>=QTOT,behind:Math.max(0,tgt-cur),late:day>K.d&&cur<QTOT};
+}
+function khatamCard(compact){
+  const s=khState();
+  if(!s)return `<div class="card khc"><div class="khr"><span class="khi">${sic('quran','#14a3b8')}</span><span class="tx"><b>Target khatam Al-Qur'an</b><small>Bagi bacaan jadi porsi harian dan pantau progresnya.</small></span></div><button class="btn" data-khset style="margin-top:14px">Pasang target</button></div>`;
+  const [ts,ta]=qAt(s.tgt),[ns,na]=s.done?[1,1]:qAt(s.cur+1);
+  const stat=s.done?`<p class="khok">Alhamdulillah, khatam! Semoga Allah menerima tilawahmu.</p>`:
+    s.late?`<p class="khwarn">Waktu target sudah lewat. Atur ulang supaya porsinya pas.</p>`:
+    s.behind>0?`<p class="khwarn"><span>Kurang ${s.behind} ayat lagi</span></p>`:`<p class="khok">Target hari ini tercapai, alhamdulillah.</p>`;
+  return `<div class="card khc"><div class="khr"><span class="khi">${sic('quran','#14a3b8')}</span><span class="tx"><b>Target khatam</b><small><span>Hari ke-${Math.min(s.day,s.K.d)} dari ${s.K.d}</span></small></span><button class="iconb" data-khset aria-label="Atur target khatam"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+   <div class="khp"><b>${s.pct}%</b><span class="khbar"><i style="width:${s.pct}%"></i></span></div>
+   <p class="small" style="margin:6px 0 0"><span>${s.read} dari ${s.total} ayat</span></p>
+   ${s.done?'':`<div class="kht"><small>Target hari ini sampai</small><b>${esc(SURAH[ts-1][0])}</b> <span>ayat ${ta}</span> · <span>Juz ${juzOf(ts,ta)}</span></div>`}
+   ${stat}
+   ${compact&&s.done?'':`<div class="khb">${s.done?`<button class="btn" data-khset>Mulai target baru</button>`:`<button class="btn" data-qopen="${ns}" data-qa="${na}">Lanjut membaca</button>`}</div>`}
+   ${s.done?'':`<p class="small" style="margin:10px 0 0">Progres dihitung dari tanda terakhir dibaca. Ketuk ayat, lalu pilih Tandai terakhir dibaca.</p>`}</div>`;
+}
+function khSheet(){
+  const r=rmd(),K=S.khatam,L=S.qLast,opts=[7,10,15,20,30,60];
+  if(r.on){const rem=r.len-r.day+1;if(rem>=3&&!opts.includes(rem))opts.unshift(rem)}
+  let D=K?K.d:(r.on?r.len-r.day+1:30),fromLast=!!(L&&!K);
+  const est=()=>{const f=fromLast&&L?qPos(L.s,L.a):0,tot=QTOT-f;return [Math.ceil(tot/D),Math.max(1,Math.round(604*tot/QTOT/D*10)/10)]};
+  const body=()=>{const [ay,pg]=est();return `<div class="prose"><p>Berapa hari target khatammu?</p></div>
+   <div class="chips2 khd">${opts.map(o=>`<button data-khd="${o}" class="${o===D?'on':''}"><span>${o} hari</span></button>`).join('')}</div>
+   ${L?`<div class="khf"><button data-khf="0" class="${fromLast?'':'on'}"><b>Dari awal</b><small>Al-Fatihah ayat 1</small></button><button data-khf="1" class="${fromLast?'on':''}"><b>Lanjut dari terakhir dibaca</b><small><span>${esc(SURAH[L.s-1][0])}</span> <span>ayat ${L.a}</span></small></button></div>`:''}
+   <div class="hunote khe"><span>Sekitar ${ay} ayat sehari</span> · <span>± ${pg} halaman mushaf</span></div>
+   <div style="padding:4px 8px;display:grid;gap:10px"><button class="btn" id="khOk">Simpan target</button>${K?'<button class="ghost" style="min-height:48px" id="khDel">Hapus target</button>':''}</div>`};
+  openSheet({title:'Target khatam',html:`<div id="khS">${body()}</div>`,mount:root=>{root.onclick=e=>{
+    const d=e.target.closest('[data-khd]');if(d){D=+d.dataset.khd;$('khS').innerHTML=body();return}
+    const f=e.target.closest('[data-khf]');if(f){fromLast=f.dataset.khf==='1';$('khS').innerHTML=body();return}
+    if(e.target.closest('#khOk')){S.khatam={d:D,st:dKey(cityNow()),f:fromLast&&L?qPos(L.s,L.a):0};if(!fromLast&&L&&!K)S.qLast=null;save();closeSheet();toast('Target khatam '+D+' hari tersimpan');khRefresh();pushMaybe();return}
+    if(e.target.closest('#khDel')){S.khatam=null;save();closeSheet();toast('Target khatam dihapus');khRefresh();pushMaybe()}}}});
+}
+function khRefresh(){if(S.tab==='ramadhan')renderRmd();if(S.tab==='quran')renderQList();RMHH='';renderRmdHome();renderHomeLast()}
+function khAfterMark(){const s=khState();if(!s)return;if(s.done)setTimeout(()=>toast('Alhamdulillah, khatam! Semoga Allah menerima tilawahmu.'),1600);else if(s.behind===0)setTimeout(()=>toast('Target hari ini tercapai, alhamdulillah.'),1600)}
+
+/* --- kartu di beranda --- */
+let RMHH='';
+var RMOK;function renderRmdHome(){const el=$('rmdHome');if(!el||!RMOK)return;const r=rmd();let h='';
+  if(!r.none&&(r.on||r.left<=60)){
+    const n=cityNow(),mins=n.getHours()*60+n.getMinutes();
+    if(r.on){const t=rmTimes(r.base);let lab,at,left;
+      if(mins<t.imsak){lab='Imsak';at=t.imsak}else if(mins<t.maghrib){lab='Berbuka';at=t.maghrib}else{lab='Imsak besok';at=rmTimes(dAdd(r.base,1)).imsak}
+      left=(at-mins+1440)%1440;
+      h=`<button class="rmh on" data-go="ramadhan"><span class="rmi">${LANTERN}</span><span class="tx"><small><span>Ramadhan ${r.y} H</span> · <span>Hari ke-${r.day}</span></small><b><span>${lab}</span> ${hmL(at)}</b><em><span>${Math.floor(left/60)} jam ${left%60} menit lagi</span></em></span>${CHEV}</button>`}
+    else h=`<button class="rmh" data-go="ramadhan"><span class="rmi">${LANTERN}</span><span class="tx"><small><span>Menuju Ramadhan ${r.y} H</span></small><b><span>${r.left} hari lagi</span></b><em><span>Perkiraan mulai</span> <span>${dFmt(r.start)}</span></em></span>${CHEV}</button>`;
+  }else if(r.eid)h=`<button class="rmh on" data-go="ramadhan"><span class="rmi">${LANTERN}</span><span class="tx"><small>Idul Fitri</small><b>Taqabbalallahu minna wa minkum</b><em>Semoga Allah menerima amal kita</em></span>${CHEV}</button>`;
+  if(h!==RMHH){RMHH=h;el.innerHTML=h}
+}
+
+/* --- halaman Ramadhan --- */
+function rmCard(x){return `<div class="card rmc"><small class="rmk">${esc(x.t)}</small><div class="ar">${x.ar}</div><p>“${esc(x.tr)}”</p><span class="src">${esc(x.src)}</span></div>`}
+function renderRmd(){
+  const r=rmd(),el=$('rmView');if(!el)return;
+  const head=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Ramadhan</h2><button class="iconb" data-rmstory aria-label="Bagikan ke Story">${ISTORY}</button></div>`;
+  if(r.none){el.innerHTML=head+'<p class="small">Kalender Hijriah tidak tersedia di browser ini.</p>';return}
+  const city=CITY()[0],n=cityNow(),mins=n.getHours()*60+n.getMinutes();
+  const tDay=r.on?r.base:r.start,t=rmTimes(tDay);
+  let hero;
+  if(r.on){hero=`<div class="rmhero"><small><span>Ramadhan ${r.y} H</span></small><b><span>Hari ke-${r.day}</span></b><span class="khbar lt"><i style="width:${Math.round(r.day*100/r.len)}%"></i></span><p><span>${r.len-r.day} hari lagi</span> · <span>${dFmt(r.base)}</span></p>
+     <div class="rmt">${[['Imsak',t.imsak],['Subuh',t.subuh],['Maghrib',t.maghrib]].map(([k,v])=>`<div class="${(k==='Maghrib'&&mins<v&&mins>=t.subuh)||(k==='Imsak'&&mins<v)?'nx':''}"><small>${k}</small><b>${hmL(v)}</b></div>`).join('')}</div></div>`}
+  else hero=`<div class="rmhero"><small><span>Menuju Ramadhan ${r.y} H</span></small><b><span>${r.left} hari lagi</span></b><p><span>Perkiraan mulai</span> <span>${dFmt(r.start)}</span></p>
+     <div class="rmt">${[['Imsak',t.imsak],['Subuh',t.subuh],['Maghrib',t.maghrib]].map(([k,v])=>`<div><small>${k}</small><b>${hmL(v)}</b></div>`).join('')}</div><p class="rmc0"><span>Jadwal hari pertama</span> · <span>${esc(city)}</span></p></div>`;
+  const note=`<div class="hunote"><b>Catatan:</b> Imsak hanya pengingat 10 menit sebelum Subuh. Batas akhir sahur adalah terbit fajar, yaitu masuk waktu Subuh (QS. Al-Baqarah: 187).</div>
+   <div class="hunote">Tanggal mengikuti kalender Ummul Qura. Awal puasa mengikuti keputusan resmi di negerimu. <button class="lnk" data-rmhj>Atur koreksi tanggal Hijriah</button></div>`;
+  let mid='';
+  if(r.on){const k=dKey(r.base),done=(S.rmd&&S.rmd[k])||[];
+    mid=`<div class="ttl"><b>Amalan hari ini</b><span class="rmcnt"><span>${done.length} dari ${RMCK.length}</span></span></div>
+     <div class="grp rmck">${RMCK.map(([id,l])=>`<label class="it"><span class="tx">${l}</span><input type="checkbox" data-rmck="${id}" ${done.includes(id)?'checked':''} aria-label="${l}"><i class="cbx"></i></label>`).join('')}</div>
+     <div class="rmgrid" aria-label="Riwayat amalan Ramadhan">${Array.from({length:r.len},(_,i)=>{const dk=dKey(dAdd(r.start,i)),c=((S.rmd&&S.rmd[dk])||[]).length,lv=i+1>r.day?'f':c===0?'0':c<3?'1':c<RMCK.length?'2':'3';return `<span class="l${lv}${i+1===r.day?' td':''}">${i+1}</span>`}).join('')}</div>`;
+    if(r.day>=20)mid+=`<div class="card rmc qadr"><small class="rmk">Doa lailatul qadar</small><div class="ar">${RMQADR.ar}</div>${S.set.lat!==false?`<p class="lat">${esc(RMQADR.lat)}</p>`:''}<p>“${esc(RMQADR.tr)}”</p><span class="src">${esc(RMQADR.src)}</span></div>`;
+  }else mid=`<div class="ttl"><b>Persiapan Ramadhan</b></div>${rmCard(RMQADHA)}
+     <div class="grp rmprep">${[['Pasang target khatam',S.khatam?'Sudah aktif':'Bagi Al-Qur\'an jadi porsi harian','khset'],['Pengingat sahur',S.set.rem.sahur&&S.set.rem.sahur.on?'Aktif, 45 menit sebelum Subuh':'Nonaktif','rmrem']].map(([a,b,k])=>`<button class="it" data-${k}><span class="tx">${a}<small>${b}</small></span>${CHEV}</button>`).join('')}</div>`;
+  const doaB=DOA.find(d=>d.t==='Berbuka puasa');
+  const doa=doaB?`<div class="card rmc"><small class="rmk">Doa berbuka puasa</small><div class="ar">${doaB.ar}</div>${S.set.lat!==false?`<p class="lat">${esc(doaB.lat)}</p>`:''}<p>“${esc(doaB.tr)}”</p><span class="src">${esc(doaB.src)}</span></div>`:'';
+  const rows=Array.from({length:r.len},(_,i)=>{const d=dAdd(r.start,i),x=rmTimes(d);return `<tr class="${r.on&&i+1===r.day?'td':''}"><td><b>${i+1}</b><small>${dFmt(d,{day:'numeric',month:'short'})}</small></td><td>${hmL(x.imsak)}</td><td>${hmL(x.subuh)}</td><td>${hmL(x.maghrib)}</td></tr>`}).join('');
+  el.innerHTML=head+hero+mid+`<div class="ttl"><b>Target khatam</b></div>`+khatamCard()+
+   `<div class="ttl"><b>Keutamaan Ramadhan</b></div><div class="rmhs">${RMHD.map(rmCard).join('')}</div>`+doa+
+   `<div class="ttl"><b>Jadwal imsakiyah</b></div><p class="small" style="margin:0 0 8px"><span>${esc(city)}</span> · <span>${r.len} hari</span></p>
+   <div class="card rmtab"><table><thead><tr><th>Hari</th><th>Imsak</th><th>Subuh</th><th>Maghrib</th></tr></thead><tbody>${rows}</tbody></table></div>`+note;
+}
+function rmStory(){const r=rmd();if(r.none)return;const x=RMHD[0];
+  if(r.on){const done=((S.rmd&&S.rmd[dKey(r.base)])||[]).length;openStory({kind:'Ramadhan',title:'Hari ke-'+r.day+' Ramadhan',ar:x.ar,tr:x.tr,src:x.src,font:'naskh',stats:[['Hari',r.day+'/'+r.len],['Amalan',done+'/'+RMCK.length]]})}
+  else{const s=khState();openStory({kind:'Ramadhan',title:r.left+' hari menuju Ramadhan',ar:x.ar,tr:x.tr,src:x.src,font:'naskh',stats:[['Hari lagi',String(r.left)],['Target khatam',s?s.K.d+' hari':'—']]})}}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-rmck]');if(!c)return;const r=rmd();if(!r.on)return;const k=dKey(r.base);S.rmd=S.rmd||{};let a=S.rmd[k]||[];a=c.checked?[...new Set(a.concat(c.dataset.rmck))]:a.filter(x=>x!==c.dataset.rmck);S.rmd[k]=a;save();renderRmd();if(a.length===RMCK.length)toast('Masya Allah, semua amalan hari ini tercentang')});
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-khset]'))return khSheet();
+  if(e.target.closest('[data-rmstory]'))return rmStory();
+  if(e.target.closest('[data-rmhj]')){S.psub='jadwal';go('profil');renderProfile();return}
+  if(e.target.closest('[data-rmrem]')){S.psub='amal';go('profil');renderProfile();return}
+});
+RMOK=1;try{renderRmdHome()}catch(e){}
 /* ===== Notifikasi waktu sholat (Web Push via Supabase) ===== */
 let VAPID='';async function getVapid(){if(!VAPID&&SB){try{const {data}=await SB.rpc('push_pubkey');VAPID=data||''}catch(e){}}return VAPID}
 const pushSupported=()=>NATIVE?!!LN:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&!!SB;
 const pushPerm=()=>NATIVE?(S.nPerm||'default'):('Notification' in window)?Notification.permission:'unsupported';
 function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
 const NTL={
-id:{sun:'Matahari terbit · {t}',sunB:'Waktu Subuh telah berakhir di {c}.',pt:'Waktu {p} · {t}',pb:'Telah masuk waktu sholat {p} untuk {c} dan sekitarnya.',tap:'Ketuk untuk memutar adzan.',go:'Mari tunaikan sholat.',pre:'{n} menit lagi {p}',preB:'{p} pukul {t}. Bersiap dan ambil wudhu.',fT:'Besok {d}',fB:'Yuk niatkan puasa sunnah {d} dan siapkan sahur.',adzT:'Telah masuk waktu {p}. Ketuk di mana saja untuk menghentikan adzan'},
-en:{sun:'Sunrise · {t}',sunB:'Fajr time has ended in {c}.',pt:'{p} time · {t}',pb:'It is now time for {p} prayer in {c} and surroundings.',tap:'Tap to play the adhan.',go:"Let's pray.",pre:'{p} in {n} minutes',preB:'{p} at {t}. Get ready and make wudu.',fT:'Tomorrow is {d}',fB:'Intend the Sunnah fast on {d} and prepare suhoor.',adzT:'It is now time for {p}. Tap anywhere to stop the adhan'},
-ms:{sun:'Matahari terbit · {t}',sunB:'Waktu Subuh telah berakhir di {c}.',pt:'Waktu {p} · {t}',pb:'Telah masuk waktu solat {p} bagi {c} dan sekitarnya.',tap:'Ketik untuk memainkan azan.',go:'Mari tunaikan solat.',pre:'{n} minit lagi {p}',preB:'{p} pada {t}. Bersiap dan ambil wuduk.',fT:'Esok {d}',fB:'Jom niatkan puasa sunat {d} dan sediakan sahur.',adzT:'Telah masuk waktu {p}. Ketik di mana-mana untuk menghentikan azan'},
-ar:{sun:'الشروق · {t}',sunB:'انتهى وقت الفجر في {c}.',pt:'وقت {p} · {t}',pb:'حان وقت صلاة {p} في {c} وما حولها.',tap:'اضغط لتشغيل الأذان.',go:'حيّ على الصلاة.',pre:'{p} بعد {n} دقيقة',preB:'{p} الساعة {t}. استعد وتوضأ.',fT:'غدًا {d}',fB:'انوِ صيام {d} واستعد للسحور.',adzT:'حان وقت {p}. اضغط في أي مكان لإيقاف الأذان'},
-ja:{sun:'日の出 · {t}',sunB:'{c}のファジュルの時間が終わりました。',pt:'{p}の時刻 · {t}',pb:'{c}周辺で{p}の礼拝の時間になりました。',tap:'タップしてアザーンを再生。',go:'礼拝しましょう。',pre:'あと{n}分で{p}',preB:'{p}は{t}。準備してウドゥーをしましょう。',fT:'明日は{d}',fB:'{d}の任意の断食を意図し、スフールの準備をしましょう。',adzT:'{p}の時間になりました。どこかをタップするとアザーンが止まります'}};
+id:{sun:'Matahari terbit · {t}',sunB:'Waktu Subuh telah berakhir di {c}.',pt:'Waktu {p} · {t}',pb:'Telah masuk waktu sholat {p} untuk {c} dan sekitarnya.',tap:'Ketuk untuk memutar adzan.',go:'Mari tunaikan sholat.',pre:'{n} menit lagi {p}',preB:'{p} pukul {t}. Bersiap dan ambil wudhu.',fT:'Besok {d}',fB:'Yuk niatkan puasa sunnah {d} dan siapkan sahur.',sahT:'Waktunya sahur',sahB:'Imsak {t}, Subuh {s}. Bersahurlah, karena pada sahur ada keberkahan.',adzT:'Telah masuk waktu {p}. Ketuk di mana saja untuk menghentikan adzan'},
+en:{sun:'Sunrise · {t}',sunB:'Fajr time has ended in {c}.',pt:'{p} time · {t}',pb:'It is now time for {p} prayer in {c} and surroundings.',tap:'Tap to play the adhan.',go:"Let's pray.",pre:'{p} in {n} minutes',preB:'{p} at {t}. Get ready and make wudu.',fT:'Tomorrow is {d}',fB:'Intend the Sunnah fast on {d} and prepare suhoor.',sahT:'Time for suhoor',sahB:'Imsak {t}, Fajr {s}. Eat suhoor, for in suhoor there is blessing.',adzT:'It is now time for {p}. Tap anywhere to stop the adhan'},
+ms:{sun:'Matahari terbit · {t}',sunB:'Waktu Subuh telah berakhir di {c}.',pt:'Waktu {p} · {t}',pb:'Telah masuk waktu solat {p} bagi {c} dan sekitarnya.',tap:'Ketik untuk memainkan azan.',go:'Mari tunaikan solat.',pre:'{n} minit lagi {p}',preB:'{p} pada {t}. Bersiap dan ambil wuduk.',fT:'Esok {d}',fB:'Jom niatkan puasa sunat {d} dan sediakan sahur.',sahT:'Waktu sahur',sahB:'Imsak {t}, Subuh {s}. Bersahurlah, kerana pada sahur ada keberkatan.',adzT:'Telah masuk waktu {p}. Ketik di mana-mana untuk menghentikan azan'},
+ar:{sun:'الشروق · {t}',sunB:'انتهى وقت الفجر في {c}.',pt:'وقت {p} · {t}',pb:'حان وقت صلاة {p} في {c} وما حولها.',tap:'اضغط لتشغيل الأذان.',go:'حيّ على الصلاة.',pre:'{p} بعد {n} دقيقة',preB:'{p} الساعة {t}. استعد وتوضأ.',fT:'غدًا {d}',fB:'انوِ صيام {d} واستعد للسحور.',sahT:'حان وقت السحور',sahB:'الإمساك {t}، الفجر {s}. تسحّروا فإن في السحور بركة.',adzT:'حان وقت {p}. اضغط في أي مكان لإيقاف الأذان'},
+ja:{sun:'日の出 · {t}',sunB:'{c}のファジュルの時間が終わりました。',pt:'{p}の時刻 · {t}',pb:'{c}周辺で{p}の礼拝の時間になりました。',tap:'タップしてアザーンを再生。',go:'礼拝しましょう。',pre:'あと{n}分で{p}',preB:'{p}は{t}。準備してウドゥーをしましょう。',fT:'明日は{d}',fB:'{d}の任意の断食を意図し、スフールの準備をしましょう。',sahT:'スフールの時間です',sahB:'イムサーク {t}、ファジュル {s}。スフールを取りましょう。スフールには祝福があります。',adzT:'{p}の時間になりました。どこかをタップするとアザーンが止まります'}};
 const NT=(k,o)=>{const L=NTL[window.SI_LANG]||NTL.id;return (L[k]||NTL.id[k]).replace(/\{(\w)\}/g,(_,x)=>o&&o[x]!=null?o[x]:'')};
 function pushItems(extra){
   const st=S.set,[city,lat,lng,tz]=CITY(),out=[],now=Date.now(),base0=cityNow();
@@ -2909,6 +3080,8 @@ function pushItems(extra){
     const wd=d.getDay();
     if(R.kahfi&&R.kahfi.on&&wd===5)add(at(6*60+30),window.T('Hari Jumat'),window.T('Jangan lupa membaca surat Al-Kahfi dan memperbanyak shalawat.'),'kahfi','./#quran');
     if(R.senkam&&R.senkam.on&&(wd===0||wd===3))add(at(20*60),NT('fT',{d:window.T(wd===0?'Senin':'Kamis')}),NT('fB',{d:window.T(wd===0?'Senin':'Kamis')}),'puasa','./#beranda');
+    if(R.sahur&&R.sahur.on){const hj=hjP(d);if(hj&&hj.m===9){const pd=Object.fromEntries(prayer(d,lat,lng,tz));add(at(pd.Subuh-45),NT('sahT'),NT('sahB',{t:hm(pd.Subuh-10),s:hm(pd.Subuh)}),'sahur','./#ramadhan')}}
+    if(R.khatam&&R.khatam.on&&S.khatam){const ks=khState();if(ks&&!ks.done)add(tm(R.khatam.t),window.T('Target tilawah'),window.T("Sudah baca porsi Al-Qur'an hari ini? Lanjutkan target khatammu."),'khatam','./#quran')}
   }
   out.sort((a,b)=>a.at<b.at?-1:1);const L=out.slice(0,110);if(extra)L.unshift(extra);return L;
 }
@@ -2945,7 +3118,7 @@ async function pushOff(){
   try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await SB.rpc('push_unsub',{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}
   S.pushOn=0;store.set('state',S);
 }
-const pushSig=()=>JSON.stringify(['v2',S.city,S.gps,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem]);
+const pushSig=()=>JSON.stringify(['v2',S.city,S.gps,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem,S.khatam?S.khatam.st+S.khatam.d:0]);
 let pushT=0;
 function pushMaybe(){if(!S.pushOn||!pushSupported()||(!NATIVE&&pushPerm()!=='granted'))return;
   if(S.pushSig!==pushSig()||Date.now()-(S.pushAt||0)>12*3600e3){clearTimeout(pushT);pushT=setTimeout(()=>pushSync(false),2500)}}
