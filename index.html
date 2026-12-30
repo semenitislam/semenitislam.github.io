@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<script src="i18n/core.js?v=9"></script>
+<script src="i18n/core.js?v=10"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semenit Islam · Al-Qur'an, Dzikir, Doa Sesuai Sunnah</title>
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
@@ -1157,7 +1157,7 @@ let S={tab:"beranda",city:0,dzm:new Date().getHours()<15?"pagi":"petang",dz:{},d
 const saved=store.get('state',null);if(saved)S=Object.assign(S,saved);
 const DEFSET={name:"Hamba Allah",method:"kemenag",asr:1,hj:0,adj:{Subuh:0,Dzuhur:0,Ashar:0,Maghrib:0,Isya:0},
  notif:{Subuh:"d1",Terbit:"off",Dzuhur:"d1",Ashar:"d1",Maghrib:"d1",Isya:"d1"},preP:{Subuh:10,Terbit:0,Dzuhur:10,Ashar:10,Maghrib:10,Isya:10},sound:"d1",
- rem:{pagi:{on:true,t:"05:30"},petang:{on:true,t:"16:30"},tidur:{on:false,t:"21:30"},kahfi:{on:true},senkam:{on:true},sahur:{on:true},khatam:{on:true,t:"20:00"},pssun:{on:true}},
+ rem:{pagi:{on:true,t:"05:30"},petang:{on:true,t:"16:30"},tidur:{on:false,t:"21:30"},kahfi:{on:true},senkam:{on:true},sahur:{on:true},khatam:{on:true,t:"20:00"},pssun:{on:true},ajak:{on:true}},
  theme:"system",arz:.8,lat:true,tr:true,vib:true,lang:"id"};
 S.set=Object.assign({},DEFSET,S.set||{});
 for(const k of ["adj","notif","rem","preP"])S.set[k]=Object.assign({},DEFSET[k],S.set[k]||{});
@@ -1562,7 +1562,7 @@ $('dzReset').addEventListener('click',()=>{dzItems().forEach(x=>delete S.dz[S.dz
 $('bead').addEventListener('click',()=>{const tb=S.tb;tb.n++;tb.total++;tb.all++;if(+tb.t&&tb.n>=+tb.t){buzz([60,40,60]);$('tbN').textContent=tb.n;setTimeout(()=>{tb.n=0;renderTb();save()},500)}else buzz(15);renderTb();save()});
 $('tbUndo').addEventListener('click',()=>{if(S.tb.n>0){S.tb.n--;S.tb.total=Math.max(0,S.tb.total-1)}renderTb();save()});
 $('tbReset').addEventListener('click',()=>{S.tb.n=0;renderTb();save()});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='pasang'){go('beranda');return openInstall()}go(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='pasang'){go('beranda');return openInstall()}if(h==='bagikan'){go('beranda');return shareAsk()}go(h)});
 
 
 /* ---------- Profil & pengaturan ---------- */
@@ -1663,6 +1663,7 @@ function renderProfile(){
        ${tog('kahfi','book','#0e9f6e','Al-Kahfi hari Jumat',st.rem.kahfi.on,'Kamis malam & Jumat pagi')}
        ${tog('senkam','fast','#e8590c','Puasa Senin & Kamis',st.rem.senkam.on,'Diingatkan malam sebelumnya')}
        ${tog('pssun','fast','#2f9e44','Puasa sunnah lainnya',st.rem.pssun.on,"Ayyamul Bidh, Arafah, Tasu'a, Asyura, Syawal")}
+       ${tog('ajak','heart','#e64980','Ajakan dari Semenit Islam',st.rem.ajak.on,'Simpan progres dengan akun dan ajak sahabat, sesekali saja')}
        ${tog('sahur','moon','#7950f2','Pengingat sahur',st.rem.sahur.on,'45 menit sebelum Subuh, selama Ramadhan')}
        ${tog('khatam','quran','#14a3b8','Target khatam',st.rem.khatam.on,'Jika target khatam aktif',st.rem.khatam.t)}</div>`;
     if(sub==='quran')h+=`<div class="grp" style="margin-top:14px">
@@ -2525,6 +2526,7 @@ Detail dan konfirmasi: ${APP_URL}#donasi`;
 "Siapa yang menunjukkan kepada kebaikan, maka ia mendapat pahala seperti orang yang melakukannya." (HR. Muslim 1893)`;
   return base+(kind==='donasi'?don:'')+end;
 }
+function shareAsk(){openSheet({title:'Ajak keluarga dan sahabat',html:`<div class="card rmc" style="margin:0 8px 14px"><div class="ar">مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ</div><p>“Siapa menunjukkan kepada kebaikan, ia mendapat pahala seperti orang yang mengerjakannya.”</p><span class="src">HR. Muslim 1893</span></div><div style="padding:0 8px"><button class="btn" id="shNow">Bagikan sekarang</button></div>`,mount:r=>{r.onclick=e=>{if(e.target.closest('#shNow')){closeSheet();shareApp('app')}}}})}
 async function shareApp(kind){
   const text=shareText(kind);
   if(navigator.share){try{await navigator.share({title:'Semenit Islam',text});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -3233,9 +3235,48 @@ en:{sun:'Sunrise · {t}',sunB:'Fajr time has ended in {c}.',pt:'{p} time · {t}'
 ms:{sun:'Matahari terbit · {t}',sunB:'Waktu Subuh telah berakhir di {c}.',pt:'Waktu {p} · {t}',pb:'Telah masuk waktu solat {p} bagi {c} dan sekitarnya.',tap:'Ketik untuk memainkan azan.',go:'Mari tunaikan solat.',pre:'{n} minit lagi {p}',preB:'{p} pada {t}. Bersiap dan ambil wuduk.',fT:'Esok {d}',fB:'Jom niatkan puasa sunat {d} dan sediakan sahur.',swT:'Puasa 6 hari Syawal',swB:'Mulai esok boleh berpuasa 6 hari Syawal, pahalanya seperti berpuasa setahun (HR. Muslim 1164).',sahT:'Waktu sahur',sahB:'Imsak {t}, Subuh {s}. Bersahurlah, kerana pada sahur ada keberkatan.',adzT:'Telah masuk waktu {p}. Ketik di mana-mana untuk menghentikan azan'},
 ar:{sun:'الشروق · {t}',sunB:'انتهى وقت الفجر في {c}.',pt:'وقت {p} · {t}',pb:'حان وقت صلاة {p} في {c} وما حولها.',tap:'اضغط لتشغيل الأذان.',go:'حيّ على الصلاة.',pre:'{p} بعد {n} دقيقة',preB:'{p} الساعة {t}. استعد وتوضأ.',fT:'غدًا {d}',fB:'انوِ صيام {d} واستعد للسحور.',swT:'صيام ست من شوال',swB:'من الغد يمكنك صيام ست من شوال، وأجرها كصيام الدهر (رواه مسلم 1164).',sahT:'حان وقت السحور',sahB:'الإمساك {t}، الفجر {s}. تسحّروا فإن في السحور بركة.',adzT:'حان وقت {p}. اضغط في أي مكان لإيقاف الأذان'},
 ja:{sun:'日の出 · {t}',sunB:'{c}のファジュルの時間が終わりました。',pt:'{p}の時刻 · {t}',pb:'{c}周辺で{p}の礼拝の時間になりました。',tap:'タップしてアザーンを再生。',go:'礼拝しましょう。',pre:'あと{n}分で{p}',preB:'{p}は{t}。準備してウドゥーをしましょう。',fT:'明日は{d}',fB:'{d}の任意の断食を意図し、スフールの準備をしましょう。',swT:'シャウワール月の6日間の断食',swB:'明日からシャウワール月の6日間の断食ができます。1年間断食したのと同じ報奨があります（ムスリム1164）。',sahT:'スフールの時間です',sahB:'イムサーク {t}、ファジュル {s}。スフールを取りましょう。スフールには祝福があります。',adzT:'{p}の時間になりました。どこかをタップするとアザーンが止まります'}};
+const NTX={
+id:{dzPT:'Dzikir pagi dulu, yuk',dzP0:'Bacaan pagi menjaga hatimu sepanjang hari. Cukup beberapa menit, insya Allah.',dzP1:'Allah berfirman: “Ingatlah Aku, niscaya Aku ingat kepadamu.” (QS. Al-Baqarah: 152)',dzP2:'Sayyidul istighfar di pagi hari: siapa membacanya dengan yakin lalu wafat sebelum petang, ia termasuk penghuni surga (HR. Al-Bukhari 6306).',dzP3:'Perumpamaan orang yang berdzikir dan yang tidak, seperti orang hidup dan orang mati (HR. Al-Bukhari 6407).',
+ dzST:'Waktunya dzikir petang',dzS0:'Sudah dzikir petang hari ini? Cukup beberapa menit.',dzS1:'Siapa membaca “Bismillahilladzi la yadhurru…” tiga kali di petang hari, tidak tertimpa musibah mendadak hingga pagi (HR. Abu Dawud 5088, At-Tirmidzi 3388).',dzS2:'Dzikir petang adalah benteng untuk dirimu dan keluargamu malam ini. Luangkan semenit, yuk.',
+ tdT:'Sebelum tidur',td0:'Baca ayat kursi, tiga qul, dan doa sebelum tidur.',td1:'Siapa membaca Ayat Kursi sebelum tidur, Allah terus menjaganya dan setan tidak mendekatinya hingga pagi (HR. Al-Bukhari 2311).',td2:'Rasulullah ﷺ meniup kedua telapak tangan, membaca tiga qul, lalu mengusapkannya ke tubuh sebelum tidur (HR. Al-Bukhari 5017).',td3:'Berwudhulah seperti wudhu untuk sholat, lalu berbaring di sisi kanan (HR. Al-Bukhari 247, Muslim 2710).',
+ jmT:'Hari Jumat, hari yang mulia',jm0:'Jangan lupa membaca surat Al-Kahfi dan memperbanyak shalawat.',jm1:'Perbanyaklah shalawat kepadaku pada hari Jumat (HR. Abu Dawud 1047, shahih).',jm2:'Di hari Jumat ada satu waktu, tidaklah seorang muslim berdoa bertepatan dengannya kecuali Allah mengabulkannya (HR. Al-Bukhari 935, Muslim 852).',jm3:'Siapa membaca surat Al-Kahfi pada hari Jumat, ia diterangi cahaya di antara dua Jumat (dishahihkan Al-Albani, Shahih Al-Jami 6470).',
+ khT:'Target tilawah hari ini',khB:'Sampai {s} ayat {a}. Amalan yang paling dicintai Allah adalah yang rutin walau sedikit (HR. Al-Bukhari 6464).',
+ gT0:'Simpan amalanmu dengan aman',gB0:'Buat akun gratis supaya catatan sholat, target khatam, dan favoritmu tidak hilang saat ganti HP.',gT1:'Satu akun, semua perangkat',gB1:'Masuk dengan Google atau email, progres ibadahmu tersimpan di HP dan laptop. Gratis, tanpa iklan.',
+ shT:'Ajak keluarga dan sahabat',shB:'Siapa menunjukkan kepada kebaikan, ia mendapat pahala seperti orang yang mengerjakannya (HR. Muslim 1893). Bagikan Semenit Islam, yuk.'},
+en:{dzPT:'Time for morning adhkar',dzP0:'Morning remembrance guards your heart all day. Just a few minutes, insha Allah.',dzP1:'Allah says: “Remember Me; I will remember you.” (Al-Baqarah: 152)',dzP2:'Sayyid al-Istighfar in the morning: whoever says it with conviction and dies before evening is among the people of Paradise (Al-Bukhari 6306).',dzP3:'The one who remembers his Lord and the one who does not are like the living and the dead (Al-Bukhari 6407).',
+ dzST:'Time for evening adhkar',dzS0:'Have you done your evening adhkar today? Just a few minutes.',dzS1:'Whoever says “Bismillahilladhi la yadurru…” three times in the evening will not be struck by sudden calamity until morning (Abu Dawud 5088, At-Tirmidhi 3388).',dzS2:'Evening adhkar are a fortress for you and your family tonight. Spare a minute.',
+ tdT:'Before sleep',td0:'Recite Ayat al-Kursi, the three Quls, and the sleep dua.',td1:'Whoever recites Ayat al-Kursi before sleeping remains under Allah’s protection, and no devil comes near him until morning (Al-Bukhari 2311).',td2:'The Prophet ﷺ would blow into his palms, recite the three Quls, and wipe over his body before sleeping (Al-Bukhari 5017).',td3:'Make wudu as for prayer, then lie on your right side (Al-Bukhari 247, Muslim 2710).',
+ jmT:'Friday, a blessed day',jm0:'Don’t forget to read Surah Al-Kahf and send abundant salawat.',jm1:'Send abundant salawat upon me on Friday (Abu Dawud 1047, sahih).',jm2:'On Friday there is an hour in which no Muslim asks Allah for good except that He grants it (Al-Bukhari 935, Muslim 852).',jm3:'Whoever reads Surah Al-Kahf on Friday will have light between the two Fridays (authenticated by Al-Albani, Sahih Al-Jami 6470).',
+ khT:'Today’s recitation goal',khB:'Up to {s} verse {a}. The deeds most beloved to Allah are the consistent ones, even if small (Al-Bukhari 6464).',
+ gT0:'Keep your deeds safe',gB0:'Create a free account so your prayer log, khatam goal, and favorites aren’t lost when you change phones.',gT1:'One account, every device',gB1:'Sign in with Google or email and your progress syncs across phone and laptop. Free, no ads.',
+ shT:'Invite family and friends',shB:'Whoever guides to good gets a reward like the one who does it (Muslim 1893). Share Semenit Islam.'},
+ms:{dzPT:'Jom zikir pagi dahulu',dzP0:'Bacaan pagi menjaga hatimu sepanjang hari. Cukup beberapa minit, insya-Allah.',dzP1:'Allah berfirman: “Ingatlah Aku, nescaya Aku ingat kepadamu.” (QS. Al-Baqarah: 152)',dzP2:'Sayyidul istighfar pada waktu pagi: sesiapa membacanya dengan yakin lalu meninggal sebelum petang, dia termasuk ahli syurga (HR. Al-Bukhari 6306).',dzP3:'Perumpamaan orang yang berzikir dan yang tidak, seperti orang hidup dan orang mati (HR. Al-Bukhari 6407).',
+ dzST:'Waktu zikir petang',dzS0:'Sudah berzikir petang hari ini? Cukup beberapa minit.',dzS1:'Sesiapa membaca “Bismillahilladzi la yadhurru…” tiga kali pada waktu petang, tidak ditimpa musibah mengejut hingga pagi (HR. Abu Dawud 5088, At-Tirmizi 3388).',dzS2:'Zikir petang ialah benteng untuk dirimu dan keluargamu malam ini. Luangkan seminit.',
+ tdT:'Sebelum tidur',td0:'Baca ayat Kursi, tiga qul dan doa sebelum tidur.',td1:'Sesiapa membaca ayat Kursi sebelum tidur, Allah sentiasa menjaganya dan syaitan tidak mendekatinya hingga pagi (HR. Al-Bukhari 2311).',td2:'Rasulullah ﷺ meniup kedua tapak tangan, membaca tiga qul, lalu menyapunya ke tubuh sebelum tidur (HR. Al-Bukhari 5017).',td3:'Berwuduklah seperti wuduk untuk solat, kemudian berbaring di sisi kanan (HR. Al-Bukhari 247, Muslim 2710).',
+ jmT:'Hari Jumaat, hari yang mulia',jm0:'Jangan lupa membaca surah Al-Kahfi dan memperbanyak selawat.',jm1:'Perbanyakkanlah selawat kepadaku pada hari Jumaat (HR. Abu Dawud 1047, sahih).',jm2:'Pada hari Jumaat ada satu waktu, tidaklah seorang muslim berdoa bertepatan dengannya melainkan Allah mengabulkannya (HR. Al-Bukhari 935, Muslim 852).',jm3:'Sesiapa membaca surah Al-Kahfi pada hari Jumaat, dia diterangi cahaya antara dua Jumaat (disahihkan Al-Albani, Sahih Al-Jami 6470).',
+ khT:'Sasaran tilawah hari ini',khB:'Sehingga {s} ayat {a}. Amalan yang paling dicintai Allah ialah yang berterusan walaupun sedikit (HR. Al-Bukhari 6464).',
+ gT0:'Simpan amalanmu dengan selamat',gB0:'Buat akaun percuma supaya catatan solat, sasaran khatam dan kegemaranmu tidak hilang apabila tukar telefon.',gT1:'Satu akaun, semua peranti',gB1:'Log masuk dengan Google atau e-mel, kemajuan ibadahmu tersimpan di telefon dan komputer riba. Percuma, tanpa iklan.',
+ shT:'Ajak keluarga dan sahabat',shB:'Sesiapa yang menunjukkan kepada kebaikan, dia mendapat pahala seperti orang yang melakukannya (HR. Muslim 1893). Kongsikan Semenit Islam.'},
+ar:{dzPT:'حان وقت أذكار الصباح',dzP0:'أذكار الصباح تحفظ قلبك طوال اليوم، دقائق يسيرة إن شاء الله.',dzP1:'قال الله تعالى: ﴿فَاذْكُرُونِي أَذْكُرْكُمْ﴾ (البقرة: 152)',dzP2:'سيد الاستغفار صباحًا: من قاله موقنًا به فمات قبل أن يمسي فهو من أهل الجنة (رواه البخاري 6306).',dzP3:'مثل الذي يذكر ربه والذي لا يذكر ربه مثل الحي والميت (رواه البخاري 6407).',
+ dzST:'حان وقت أذكار المساء',dzS0:'هل قرأت أذكار المساء اليوم؟ دقائق يسيرة.',dzS1:'من قال «بسم الله الذي لا يضر مع اسمه شيء…» ثلاثًا حين يمسي لم تصبه فجأة بلاء حتى يصبح (رواه أبو داود 5088 والترمذي 3388).',dzS2:'أذكار المساء حصن لك ولأهلك هذه الليلة، فاغتنم دقيقة.',
+ tdT:'قبل النوم',td0:'اقرأ آية الكرسي والمعوذات ودعاء النوم.',td1:'من قرأ آية الكرسي قبل النوم لم يزل عليه من الله حافظ ولا يقربه شيطان حتى يصبح (رواه البخاري 2311).',td2:'كان النبي ﷺ ينفث في كفيه ويقرأ المعوذات ثم يمسح بهما جسده قبل النوم (رواه البخاري 5017).',td3:'توضأ وضوءك للصلاة ثم اضطجع على شقك الأيمن (رواه البخاري 247 ومسلم 2710).',
+ jmT:'يوم الجمعة يوم مبارك',jm0:'لا تنسَ قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ.',jm1:'أكثروا من الصلاة عليّ يوم الجمعة (رواه أبو داود 1047، صحيح).',jm2:'في يوم الجمعة ساعة لا يوافقها مسلم يسأل الله خيرًا إلا أعطاه إياه (رواه البخاري 935 ومسلم 852).',jm3:'من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين (صححه الألباني، صحيح الجامع 6470).',
+ khT:'ورد التلاوة اليوم',khB:'حتى {s} آية {a}. أحب الأعمال إلى الله أدومها وإن قلّ (رواه البخاري 6464).',
+ gT0:'احفظ أعمالك',gB0:'أنشئ حسابًا مجانيًا حتى لا تضيع سجلات صلاتك وهدف الختمة ومفضلاتك عند تغيير الهاتف.',gT1:'حساب واحد لكل الأجهزة',gB1:'سجّل الدخول بجوجل أو البريد لتتزامن عباداتك بين الهاتف والحاسوب. مجاني وبلا إعلانات.',
+ shT:'ادعُ أهلك وأصدقاءك',shB:'من دلّ على خير فله مثل أجر فاعله (رواه مسلم 1893). شارك «سمنيت إسلام».'},
+ja:{dzPT:'朝のズィクルの時間です',dzP0:'朝の唱念は一日中あなたの心を守ります。ほんの数分で大丈夫です。',dzP1:'アッラーは仰せられた。「われを念じなさい。われもあなたがたを念じよう。」（雌牛章152節）',dzP2:'朝のサイイドゥル・イスティグファール：確信して唱え、夕方までに亡くなった者は天国の民である（ブハーリー6306）。',dzP3:'主を念じる者と念じない者は、生きている者と死んでいる者のようである（ブハーリー6407）。',
+ dzST:'夕方のズィクルの時間です',dzS0:'今日の夕方のズィクルはもう済みましたか？ほんの数分です。',dzS1:'夕方に「ビスミッラーヒッラズィー・ラー・ヤドゥッル…」を3回唱える者は、朝まで突然の災いに遭わない（アブー・ダーウード5088、ティルミズィー3388）。',dzS2:'夕方のズィクルは今夜のあなたと家族の砦です。1分だけ時間をとりましょう。',
+ tdT:'寝る前に',td0:'アーヤト・アル＝クルスィー、3つのクル章、寝る前のドゥアーを唱えましょう。',td1:'寝る前にアーヤト・アル＝クルスィーを読む者は、朝までアッラーに守られ、悪魔が近づかない（ブハーリー2311）。',td2:'預言者ﷺは寝る前に両手に息を吹きかけ、3つのクル章を読み、体をなでられた（ブハーリー5017）。',td3:'礼拝のときのようにウドゥーをし、右側を下にして横になりなさい（ブハーリー247、ムスリム2710）。',
+ jmT:'金曜日、祝福された日',jm0:'カフフ章を読み、預言者への祝福を多く唱えることを忘れずに。',jm1:'金曜日には私への祝福を多く唱えなさい（アブー・ダーウード1047、真正）。',jm2:'金曜日には、ムスリムが善を願えばアッラーが必ず叶えてくださる時がある（ブハーリー935、ムスリム852）。',jm3:'金曜日にカフフ章を読む者には、次の金曜日まで光が照らされる（アルバーニーが真正と判定、サヒーフ・アル＝ジャーミウ6470）。',
+ khT:'今日の読誦の目標',khB:'{s} 第{a}節まで。アッラーに最も愛される行いは、少なくても続けられるものである（ブハーリー6464）。',
+ gT0:'善行の記録を安全に',gB0:'無料アカウントを作れば、礼拝の記録、完読目標、お気に入りが機種変更でも消えません。',gT1:'1つのアカウントで全端末',gB1:'Googleまたはメールでログインすると、スマホとパソコンで記録が同期されます。無料・広告なし。',
+ shT:'家族や友人を誘いましょう',shB:'善に導いた者には、それを行った者と同じ報奨がある（ムスリム1893）。セメニット・イスラームをシェアしましょう。'}};
+for(const l in NTX)Object.assign(NTL[l],NTX[l]);
 const NT=(k,o)=>{const L=NTL[window.SI_LANG]||NTL.id;return (L[k]||NTL.id[k]).replace(/\{(\w)\}/g,(_,x)=>o&&o[x]!=null?o[x]:'')};
 function pushItems(extra){
   const st=S.set,[city,lat,lng,tz]=CITY(),out=[],now=Date.now(),base0=cityNow();
+  const nm=(st.name&&st.name!=='Hamba Allah'?st.name.trim().split(/\s+/)[0]:'').slice(0,16),pz=t=>nm?nm+', '+(window.SI_LANG==='ar'||window.SI_LANG==='ja'?t:t.charAt(0).toLowerCase()+t.slice(1)):t;
+  const ks0=S.khatam?khState():null,doy=Math.floor((base0-new Date(base0.getFullYear(),0,0))/864e5);
   const add=(ms,title,body,tag,url,silent,ch)=>{if(ms>now+5000)out.push({at:new Date(ms).toISOString(),title,body,tag,url:url||'./#beranda',silent:!!silent,ch:ch||(silent?'vib':'beep')})};
   for(let i=0;i<7;i++){
     const d=new Date(base0.getFullYear(),base0.getMonth(),base0.getDate()+i,12);
@@ -3243,22 +3284,27 @@ function pushItems(extra){
     for(const [p,m] of prayer(d,lat,lng,tz)){
       const mode=st.notif[p];if(!mode||mode==='off')continue;const sil=mode==='vib';
       if(p==='Terbit')add(at(m),NT('sun',{t:hm(m)}),NT('sunB',{c:city}),'Terbit','./#beranda',sil,mode);
-      else add(at(m),NT('pt',{p:window.T(p),t:hm(m)}),NT('pb',{p:window.T(p),c:city})+' '+NT(isAdzan(mode)?'tap':'go'),p,isAdzan(mode)?'./?adzan='+encodeURIComponent(p)+'&at='+at(m)+'#beranda':'./#beranda',sil,mode);
+      else add(at(m),NT('pt',{p:window.T(p),t:hm(m)}),pz(NT('pb',{p:window.T(p),c:city}))+' '+NT(isAdzan(mode)?'tap':'go'),p,isAdzan(mode)?'./?adzan='+encodeURIComponent(p)+'&at='+at(m)+'#beranda':'./#beranda',sil,mode);
       const pre=+st.preP[p]||0;if(pre>0&&p!=='Terbit')add(at(m-pre),NT('pre',{n:pre,p:window.T(p)}),NT('preB',{p:window.T(p),t:hm(m)}),'pre-'+p,'./#beranda',true,'vib');
     }
     const R=st.rem||{},tm=t=>{const [h,mm]=(t||'0:0').split(':').map(Number);return at(h*60+mm)};
-    if(R.pagi&&R.pagi.on)add(tm(R.pagi.t),window.T('Dzikir pagi'),window.T('Luangkan semenit untuk dzikir pagi sesuai Hisnul Muslim.'),'dz-pagi','./#dzikir');
-    if(R.petang&&R.petang.on)add(tm(R.petang.t),window.T('Dzikir petang'),window.T('Sudah dzikir petang hari ini? Cukup beberapa menit.'),'dz-petang','./#dzikir');
-    if(R.tidur&&R.tidur.on)add(tm(R.tidur.t),window.T('Sebelum tidur'),window.T('Baca ayat kursi, tiga qul, dan doa sebelum tidur.'),'tidur','./#doa');
+    const v=doy+i;
+    if(R.pagi&&R.pagi.on)add(tm(R.pagi.t),pz(NT('dzPT')),NT('dzP'+(v%4)),'dz-pagi','./#dzikir');
+    if(R.petang&&R.petang.on)add(tm(R.petang.t),pz(NT('dzST')),NT('dzS'+(v%3)),'dz-petang','./#dzikir');
+    if(R.tidur&&R.tidur.on)add(tm(R.tidur.t),pz(NT('tdT')),NT('td'+(v%4)),'tidur','./#doa');
     const wd=d.getDay();
-    if(R.kahfi&&R.kahfi.on&&wd===5)add(at(6*60+30),window.T('Hari Jumat'),window.T('Jangan lupa membaca surat Al-Kahfi dan memperbanyak shalawat.'),'kahfi','./#quran');
+    if(R.kahfi&&R.kahfi.on&&wd===5)add(at(6*60+30),NT('jmT'),pz(NT('jm'+(Math.floor(v/7)%4))),'kahfi','./#quran');
+    const isya=(prayer(d,lat,lng,tz).find(x=>x[0]==='Isya')||[0,19*60+30])[1];
+    if(!R.ajak||R.ajak.on!==false){
+      if(!USER&&(i===1||i===4))add(at(isya+45),pz(NT('gT'+(i===1?0:1))),NT('gB'+(i===1?0:1)),'akun','./#auth');
+      else if(USER&&wd===3&&doy%14<7)add(at(isya+50),pz(NT('shT')),NT('shB'),'bagikan','./#bagikan');}
     {const f=fastInfo(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1,12));
      if(!f.haram&&!f.wajib){const sp=f.items.filter(k=>k!=='senkam');
       if(R.pssun&&R.pssun.on&&sp.length){const nm=window.T(PSL[sp[0]]);add(at(20*60),NT('fT',{d:nm}),NT('fB',{d:nm}),'puasa','./#kalender')}
       else if(R.senkam&&R.senkam.on&&f.items.includes('senkam'))add(at(20*60),NT('fT',{d:window.T(wd===0?'Senin':'Kamis')}),NT('fB',{d:window.T(wd===0?'Senin':'Kamis')}),'puasa','./#kalender');
       if(R.pssun&&R.pssun.on&&f.syawal&&f.h.d===2)add(at(20*60+5),NT('swT'),NT('swB'),'syawal','./#kalender')}}
     if(R.sahur&&R.sahur.on){const hj=hjP(d);if(hj&&hj.m===9){const pd=Object.fromEntries(prayer(d,lat,lng,tz));add(at(pd.Subuh-45),NT('sahT'),NT('sahB',{t:hm(pd.Subuh-10),s:hm(pd.Subuh)}),'sahur','./#ramadhan')}}
-    if(R.khatam&&R.khatam.on&&S.khatam){const ks=khState();if(ks&&!ks.done)add(tm(R.khatam.t),window.T('Target tilawah'),window.T("Sudah baca porsi Al-Qur'an hari ini? Lanjutkan target khatammu."),'khatam','./#quran')}
+    if(R.khatam&&R.khatam.on&&ks0&&!ks0.done){const K=ks0.K,dd=Math.min(ks0.day+i,K.d),[ts,ta]=qAt(K.f+Math.ceil(ks0.total*dd/K.d));add(tm(R.khatam.t),pz(NT('khT')),NT('khB',{s:SURAH[ts-1][0],a:ta}),'khatam','./#quran')}
   }
   out.sort((a,b)=>a.at<b.at?-1:1);const L=out.slice(0,110);if(extra)L.unshift(extra);return L;
 }
@@ -3279,7 +3325,7 @@ async function nativeSync(ask,extra){
   await LN.schedule({notifications:its.map((it,i)=>({id:1000+i,title:it.title,body:it.body,largeBody:it.body,schedule:{at:new Date(it.at),allowWhileIdle:true},channelId:NCH[it.ch]||'notif',smallIcon:'ic_stat_semenit',iconColor:'#1F4D3A',autoCancel:true,extra:{url:it.url}}))});
   S.pushOn=1;S.pushAt=Date.now();S.pushSig=pushSig();store.set('state',S);return true}
 if(LN){LN.addListener('localNotificationActionPerformed',ev=>{try{const u=new URL((ev.notification&&ev.notification.extra&&ev.notification.extra.url)||'./',location.href),p=u.searchParams.get('adzan');
-  if(p)setTimeout(()=>adzOverlay(p,+u.searchParams.get('at')||Date.now(),true),300);else{const h=u.hash.slice(1);if(h&&VIEWS.includes(h))go(h)}}catch(e){}});
+  if(p)setTimeout(()=>adzOverlay(p,+u.searchParams.get('at')||Date.now(),true),300);else{const h=u.hash.slice(1);if(h==='bagikan'){go('beranda');shareAsk()}else if(h&&VIEWS.includes(h))go(h)}}catch(e){}});
   LN.checkPermissions().then(p=>{S.nPerm=p.display}).catch(()=>{})}
 async function pushSync(ask,extra){
   if(NATIVE)return LN?nativeSync(ask,extra):false;
@@ -3295,7 +3341,7 @@ async function pushOff(){
   try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(sub){await SB.rpc('push_unsub',{p_endpoint:sub.endpoint});await sub.unsubscribe()}}catch(e){}
   S.pushOn=0;store.set('state',S);
 }
-const pushSig=()=>JSON.stringify(['v2',S.city,S.gps,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem,S.khatam?S.khatam.st+S.khatam.d:0]);
+const pushSig=()=>JSON.stringify(['v2',S.city,S.gps,S.set.method,S.set.asr,S.set.adj,S.set.notif,S.set.preP,S.set.rem,S.khatam?S.khatam.st+S.khatam.d:0,S.set.name,!!USER,window.SI_LANG]);
 let pushT=0;
 function pushMaybe(){if(!S.pushOn||!pushSupported()||(!NATIVE&&pushPerm()!=='granted'))return;
   if(S.pushSig!==pushSig()||Date.now()-(S.pushAt||0)>12*3600e3){clearTimeout(pushT);pushT=setTimeout(()=>pushSync(false),2500)}}
@@ -3320,8 +3366,9 @@ addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY
 {let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<6)return;const B=document.body;if(d>0&&y>80)B.classList.add('navhide');else if(d<0||y<=80)B.classList.remove('navhide');ly=y},{passive:true});addEventListener('hashchange',()=>{document.body.classList.remove('navhide');ly=scrollY})}
 renderInstallCard();try{renderHomePromos()}catch(e){}setTimeout(()=>{try{pushMaybe()}catch(e){}},3000);
 const H0=location.hash.slice(1);
-go(H0==='pasang'?'beranda':(H0||S.tab));
+go(H0==='pasang'||H0==='bagikan'?'beranda':(H0||S.tab));
 if(H0==='pasang')setTimeout(()=>openInstall(),400);
+if(H0==='bagikan')setTimeout(()=>shareAsk(),600);
 if(SB){SB.auth.onAuthStateChange((ev,ss)=>{setTimeout(()=>onAuth(ev,ss),0)});SB.auth.getSession().then(r=>onAuth('INIT',r.data&&r.data.session))}
 if(!S.onb){S.onb=1;save()}if(S.tab==='auth'&&H0!=='auth'&&!/[?&]code=/.test(location.search))go('beranda');
 if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
