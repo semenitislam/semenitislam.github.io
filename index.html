@@ -217,8 +217,14 @@ html[dir=rtl] .kmh .iconb svg{transform:scaleX(-1)}html[dir=rtl] .kmh .kfw svg{t
 .zstep{display:inline-flex!important;align-items:center;gap:6px;background:var(--soft);border-radius:14px;padding:4px}.zstep button{width:40px;height:40px;border:0;border-radius:11px;background:var(--card);font-size:20px;font-weight:700;color:var(--ink)}.zstep b{min-width:40px;text-align:center;font-size:18px}
 .zchk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:600;margin:4px 0 14px}.zchk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:1px}
 .zres{padding:16px;border-radius:18px;background:var(--soft);text-align:center}.zres.ok{background:var(--accs)}.zres>small{font-size:12.5px;color:var(--mute);font-weight:700}.zres>b{display:block;font-size:28px;letter-spacing:-.5px;margin:2px 0}.zres p{margin:4px 0 0;font-size:13.5px}.zsub{color:var(--mute)}.zwarn{color:#e8590c;font-weight:700}
+.zmini{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 16px;border:0;border-radius:18px;background:var(--ink);color:var(--card);text-align:left;font-size:13px;font-weight:600;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}.zmini b{font-size:17px;white-space:nowrap}
 .zbig{margin-top:12px;padding:12px;border-radius:14px;background:var(--acc);color:#fff}.zbig small{font-size:12.5px;font-weight:700;opacity:.9}.zbig b{display:block;font-size:26px}
 html[lang=ar] .rmtab td:first-child{text-align:right;padding-right:12px}
+.hlast{width:100%;display:flex;align-items:center;gap:12px;margin:12px 0 0;padding:10px 14px 10px 10px;border:0;border-radius:20px;background:var(--card);box-shadow:var(--sh);color:var(--ink);text-align:left}
+.hlast .hli{width:42px;height:42px;border-radius:14px;background:var(--accs);color:var(--acct);display:grid;place-items:center;flex:none}.hlast .hli svg{width:20px;height:20px}
+.hlast .tx{flex:1;min-width:0}.hlast small{display:block;font-size:12px;color:var(--mute);font-weight:600}.hlast b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hlast>.chev{width:18px;height:18px;color:var(--mute);flex:none}
+.hlk{position:relative;width:40px;height:40px;flex:none;display:grid;place-items:center}.hlk i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--soft) 0);-webkit-mask:radial-gradient(farthest-side,transparent 72%,#000 74%);mask:radial-gradient(farthest-side,transparent 72%,#000 74%)}.hlk em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--acct)}
+html[dir=rtl] .hlast{text-align:right}
 .khc .ic,.khlink .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff}.khc .ic svg,.khlink .ic svg{width:22px;height:22px}
 .khlink{width:100%;display:flex;align-items:center;gap:12px;margin:10px 0 4px;padding:12px 14px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);text-align:left;color:var(--ink)}.khlink>span:nth-child(2){flex:1}.khlink b{display:block;font-size:15px}.khlink small{font-size:12.5px;color:var(--mute)}.khlink .chev{width:18px;height:18px;color:var(--mute)}
 </style>
@@ -704,7 +710,7 @@ body.nonav #dzList.dzsw>.dz{height:calc(100dvh - 300px - env(safe-area-inset-bot
 .dztoc button span{flex:none;width:24px;color:var(--mute);font-variant-numeric:tabular-nums}.dztoc button b{flex:1;font-weight:500;line-height:1.35}.dztoc button.cur b,.dztoc button.cur span{color:var(--acct);font-weight:700}
 .dztoc button i{font-style:normal;color:var(--acc);font-weight:800}.dztoc button.fin b{color:var(--mute)}
 .dzfz{position:fixed;right:0;top:45%;z-index:4;display:none;flex-direction:column;background:linear-gradient(#2f9a7a,#1f6f58);border-radius:16px 0 0 16px;padding:4px 0;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-body:has(#v-dzikir.on) .dzfz{display:flex}.dzfz button{border:0;background:none;color:#fff;font-weight:800;font-size:15px;width:40px;height:42px}
+body:has(#v-dzikir.on) .dzfz{display:none}.dzfz button{border:0;background:none;color:#fff;font-weight:800;font-size:15px;width:40px;height:42px}
 #dzList.dzsw{display:block;overflow:visible;margin:0;padding:0}
 .dzfull{padding:6px 2px 150px;cursor:pointer;user-select:none;-webkit-user-select:none}.dzfull .dz-h{margin-bottom:8px}.dzfull .dzt b{font-size:19px}.dzfull .ar{font-size:calc(30px*var(--arz,1));line-height:2.05}
 #dzList.sl1 .dzfull{animation:dzin1 .28s ease}#dzList.sl-1 .dzfull{animation:dzin2 .28s ease}@keyframes dzin1{from{opacity:0;transform:translateX(40px)}}@keyframes dzin2{from{opacity:0;transform:translateX(-40px)}}
@@ -720,7 +726,7 @@ body:has(#v-dzikir.on) .dzfz{display:flex}.dzfz button{border:0;background:none;
 .dzbar em{position:static!important;transform:none!important;box-shadow:none!important;background:none!important;padding:0!important;order:-1;margin-right:auto;min-width:44px}
 .dzbar::after{content:"";min-width:44px;margin-left:auto}
 .dzfull{padding-bottom:90px!important}
-.dzbar::after{display:none!important}.dzbar .dzrb{margin-left:auto;min-width:44px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0}.dzbar .dzrb svg{width:17px;height:17px}
+.dzbar::after{display:none!important}.dzbar .dzrb{margin-left:auto;min-width:44px;border:0;background:none;color:var(--mute);font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0}.dzbar .dzrb svg{width:17px;height:17px}.dzbar .dzrb[hidden]{display:none}
 #dzSeg[hidden]{display:none}
 .dztb{display:flex;align-items:center;gap:8px;margin:2px 0 4px}.dztb .dzv{margin:0}.dztb #dzInfo{flex:1;min-width:0;text-align:right;margin-right:2px}
 .dztb .dzv+#dzInfo[style*="none"]+.dztbb{margin-left:auto}
@@ -1249,7 +1255,7 @@ const AMAL=[
  {ar:"سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَٰهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ",lat:"Subhanallah, walhamdulillah, wa la ilaha illallah, wallahu akbar.",tr:"Mahasuci Allah, segala puji bagi Allah, tiada ilah yang berhak disembah selain Allah, dan Allah Maha Besar.",t:"Kalimat yang paling dicintai Allah",src:"HR. Muslim 2137"}
 ];
 function setTheme(){const m=document.querySelector('meta[name=theme-color]');if(!m)return;const home=document.body.classList.contains('home');m.content=home&&skyNow&&SKY[skyNow]?SKY[skyNow].g[0]:home?'#0b1438':getComputedStyle(document.body).backgroundColor}
-function renderHomeLast(){const L=S.qLast;$('homeLast').innerHTML=L?`<button class="last lastc" data-qopen="${L.s}" data-qa="${L.a}" style="margin-top:14px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span><small>Lanjutkan membaca</small><b>${esc(SURAH[L.s-1][0])} · ayat ${L.a}</b></span></button>`:''}
+function renderHomeLast(){const L=S.qLast,k=typeof khState==='function'&&RMOK?khState():null;$('homeLast').innerHTML=L?`<button class="hlast" data-qopen="${L.s}" data-qa="${L.a}"><span class="hli"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></span><span class="tx"><small>Lanjutkan membaca</small><b><span>${esc(SURAH[L.s-1][0])}</span> · <span>ayat ${L.a}</span></b></span>${k&&!k.done?`<span class="hlk" aria-label="Progres target khatam"><i style="--p:${k.pct}"></i><em>${k.pct}%</em></span>`:''}${CHEV}</button>`:''}
 /* ===== Ikon menu gaya 3D (clay): ketebalan, gradasi, kilau, bayangan ===== */
 function shade(h,a){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);let r=n>>16,g=n>>8&255,b=n&255;
   const f=v=>Math.max(0,Math.min(255,Math.round(a<0?v*(1+a):v+(255-v)*a)));return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('')}
@@ -1289,7 +1295,7 @@ function renderDz(){
   $('dzBar').style.width=(tot?done/tot*100:0)+'%';
   if(tot&&done>=tot)$('dzList').insertAdjacentHTML('afterbegin',`<div class="donec"><div><b>Masya Allah, selesai!</b><small>Dzikir ${S.dzm==='sholat'?'setelah sholat':S.dzm} hari ini lengkap</small></div><div class="dnb"><button data-dzinvite>Ajak teman</button><button data-dzstory>Story</button></div></div>`);
   $('dzInfo').textContent=`${items.filter(x=>(S.dz[key(x.id)]||0)>=x.n).length}/${items.length} selesai`;
-  if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><div class="dzbp"><i style="width:${tot?done/tot*100:0}%"></i></div><div class="dzbl"><span>Bacaan ${DZI+1} dari ${items.length}</span><span id="dzSel">${items.filter(i=>(S.dz[key(i.id)]||0)>=i.n).length} selesai</span></div><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span></button><button class="dzrb" data-dzr="${x.id}" ${c?'':'style="visibility:hidden"'} aria-label="Ulangi bacaan ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>`}else $('dzPos').innerHTML='';
+  if(SW){const x=items[DZI],c=Math.min(S.dz[key(x.id)]||0,x.n),fin=c>=x.n;$('dzPos').innerHTML=`<div class="dzbar"><div class="dzbp"><i style="width:${tot?done/tot*100:0}%"></i></div><div class="dzbl"><span>Bacaan ${DZI+1} dari ${items.length}</span><span id="dzSel">${items.filter(i=>(S.dz[key(i.id)]||0)>=i.n).length} selesai</span></div><button class="dzcnt${fin?' fin':''}" data-dzcnt="${x.id}"><b>${c}<small>/${x.n}</small></b><span>${fin?'Selesai':'Hitung'}</span></button><button class="dzrb" data-dzr="${x.id}" ${c?'':'hidden'} aria-label="Ulangi bacaan ini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>`}else $('dzPos').innerHTML='';
 }
 let DZI=0;
 {let sx=0,sy=0,st=0;document.addEventListener('touchstart',e=>{if(!e.target.closest('#dzList.dzsw'))return;const t=e.touches[0];if(t.clientX<EDGEW)return;sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
@@ -3069,7 +3075,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-rmhj]')){S.psub='jadwal';go('profil');renderProfile();return}
   if(e.target.closest('[data-rmrem]')){S.psub='amal';go('profil');renderProfile();return}
 });
-RMOK=1;try{renderRmdHome()}catch(e){}
+RMOK=1;try{renderRmdHome();renderHomeLast()}catch(e){}
 /* ===== Kalender Hijriah & puasa sunnah ===== */
 const HMN=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadhan','Syawal',"Dzulqa'dah",'Dzulhijjah'];
 const PS={
@@ -3138,7 +3144,7 @@ function renderKal(){
 document.addEventListener('click',e=>{
   const km=e.target.closest('[data-km]');if(km){KAL.m+=+km.dataset.km;if(KAL.m<0){KAL.m=11;KAL.y--}if(KAL.m>11){KAL.m=0;KAL.y++}renderKal();return}
   if(e.target.closest('[data-ktoday]')){KAL=null;renderKal();return}
-  const kd=e.target.closest('[data-kd]');if(kd){KAL.sel=kd.dataset.kd;if(kd.dataset.kjump){const [y,m]=kd.dataset.kd.split('-').map(Number);KAL.y=y;KAL.m=m-1}renderKal();if(kd.dataset.kjump)$('kalView').querySelector('.kdet').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const kd=e.target.closest('[data-kd]');if(kd){KAL.sel=kd.dataset.kd;if(kd.dataset.kjump){const [y,m]=kd.dataset.kd.split('-').map(Number);KAL.y=y;KAL.m=m-1}renderKal();const kt=$('kalView').querySelector('.kdet');if(kt)kt.scrollIntoView({behavior:'smooth',block:kd.dataset.kjump?'center':'nearest'});return}
   if(e.target.closest('[data-kpush]')){S.psub='amal';go('profil');renderProfile()}
 });
 
@@ -3168,14 +3174,18 @@ function renderZakat(){const el=$('zkView');if(!el)return;const z=zState();
     <div class="zf"><span>Nisab untuk uang</span><div class="chips2" style="padding:6px 0 0"><button data-znb="perak" class="${z.nb==='perak'?'on':''}">Perak (595 g)</button><button data-znb="emas" class="${z.nb==='emas'?'on':''}">Emas (85 g)</button></div></div>
     <label class="zchk"><input type="checkbox" data-zhaul ${z.haul?'checked':''}><span>Harta sudah mencapai nisab selama satu tahun Hijriah (haul)</span></label>
     <div id="zOut">${zCalc()}</div></div>
+   <button class="zmini" id="zMini" data-zgo>${zMini()}</button>
    <div class="hunote"><b>Catatan:</b> Masukkan angka dalam mata uangmu sendiri dan harga emas atau perak terbaru di tempatmu. Nisab emas 20 dinar (sekitar 85 gram) dan perak 200 dirham (sekitar 595 gram). Untuk uang, Lajnah Da'imah dan Syaikh Ibnu Baz memakai nisab perak karena lebih hati-hati dan lebih bermanfaat bagi fakir miskin. Zakat perhiasan emas yang dipakai diperselisihkan ulama; Syaikh Ibnu Baz dan Syaikh Ibnu Utsaimin mewajibkannya. Untuk zakat usaha, pertanian, dan ternak, tanyakan kepada ustadz.</div>`+zCard(ZK.mal)+zCard({ar:'وَفِي الرِّقَةِ رُبْعُ الْعُشْرِ',tr:'Dan pada perak (zakatnya) seperempat dari sepersepuluh, yaitu 2,5%.',src:'HR. Al-Bukhari 1454'});
   el.innerHTML=`<div class="subh"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Zakat</h2><span></span></div>
    <div class="qseg zseg" role="tablist"><button role="tab" data-ztab="fit" class="${z.tab==='fit'?'on':''}" aria-selected="${z.tab==='fit'}">Zakat fitrah</button><button role="tab" data-ztab="mal" class="${z.tab==='mal'?'on':''}" aria-selected="${z.tab==='mal'}">Zakat mal</button></div>`+body;
 }
+function zMini(){const z=zState();if(z.tab==='fit')return `<span>Zakat fitrah</span><b><span>${zF(z.jiwa*z.kg,1)} kg</span></b>`;const he=zN(z.hEmas),hp=zN(z.hPerak),tot=zN(z.uang)+zN(z.emas)*he+zN(z.perak)*hp+zN(z.piut)-zN(z.utang),nh=z.nb==='emas'?he:hp,nis=(z.nb==='emas'?85:595)*nh;if(!nh)return `<span>Isi harga ${z.nb==='emas'?'emas':'perak'} per gram untuk menghitung nisab.</span>`;if(tot<nis)return `<span>Belum mencapai nisab, belum wajib zakat.</span>`;if(!z.haul)return `<span>Sudah mencapai nisab. Zakat wajib setelah genap satu tahun Hijriah.</span>`;return `<span>Zakat yang wajib dikeluarkan (2,5%)</span><b>${zF(tot*.025)}</b>`}
 function zCard(x){return `<div class="card rmc"><div class="ar">${x.ar}</div><p>“${esc(x.tr)}”</p><span class="src">${esc(x.src)}</span></div>`}
-document.addEventListener('input',e=>{const i=e.target.closest('[data-z]');if(!i)return;zState()[i.dataset.z]=i.value;save();const o=$('zOut');if(o)o.innerHTML=zCalc()});
-document.addEventListener('change',e=>{if(e.target.closest('[data-zhaul]')){zState().haul=e.target.checked;save();$('zOut').innerHTML=zCalc()}});
+document.addEventListener('focusout',e=>{const i=e.target.closest('[data-z]');if(!i||!i.value.trim())return;const v=zN(i.value);i.value=v?zF(v,2):'';zState()[i.dataset.z]=i.value;save()});
+document.addEventListener('input',e=>{const i=e.target.closest('[data-z]');if(!i)return;zState()[i.dataset.z]=i.value;save();const o=$('zOut');if(o)o.innerHTML=zCalc();const m=$('zMini');if(m)m.innerHTML=zMini()});
+document.addEventListener('change',e=>{if(e.target.closest('[data-zhaul]')){zState().haul=e.target.checked;save();$('zOut').innerHTML=zCalc();const m=$('zMini');if(m)m.innerHTML=zMini()}});
 document.addEventListener('click',e=>{
+  if(e.target.closest('[data-zgo]')){$('zOut').scrollIntoView({behavior:'smooth',block:'center'});return}
   const t=e.target.closest('[data-ztab]');if(t){zState().tab=t.dataset.ztab;save();renderZakat();return}
   const j=e.target.closest('[data-zj]');if(j){const z=zState();z.jiwa=Math.max(1,Math.min(50,z.jiwa+ +j.dataset.zj));save();$('zJ').textContent=z.jiwa;$('zOut').innerHTML=zCalc();return}
   const k=e.target.closest('[data-zkg]');if(k){zState().kg=+k.dataset.zkg;save();renderZakat();return}
