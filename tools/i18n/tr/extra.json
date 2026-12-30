@@ -742,5 +742,677 @@
 "Amalan",
 "الأعمال",
 "善行"
+],
+"Kalender": [
+"Calendar",
+"Kalendar",
+"التقويم",
+"カレンダー"
+],
+"Zakat": [
+"Zakat",
+"Zakat",
+"الزكاة",
+"ザカート"
+],
+"Muharram": [
+"Muharram",
+"Muharam",
+"محرم",
+"ムハッラム"
+],
+"Safar": [
+"Safar",
+"Safar",
+"صفر",
+"サファル"
+],
+"Rabiul Awal": [
+"Rabi' al-Awwal",
+"Rabiulawal",
+"ربيع الأول",
+"ラビーウ・アル＝アウワル"
+],
+"Rabiul Akhir": [
+"Rabi' al-Akhir",
+"Rabiulakhir",
+"ربيع الآخر",
+"ラビーウ・アッ＝サーニー"
+],
+"Jumadil Awal": [
+"Jumada al-Ula",
+"Jamadilawal",
+"جمادى الأولى",
+"ジュマーダー・アル＝ウーラー"
+],
+"Jumadil Akhir": [
+"Jumada al-Akhirah",
+"Jamadilakhir",
+"جمادى الآخرة",
+"ジュマーダー・アッ＝サーニヤ"
+],
+"Rajab": [
+"Rajab",
+"Rejab",
+"رجب",
+"ラジャブ"
+],
+"Sya'ban": [
+"Sha'ban",
+"Syaaban",
+"شعبان",
+"シャアバーン"
+],
+"Syawal": [
+"Shawwal",
+"Syawal",
+"شوال",
+"シャウワール"
+],
+"Dzulqa'dah": [
+"Dhul-Qa'dah",
+"Zulkaedah",
+"ذو القعدة",
+"ズー・アル＝カアダ"
+],
+"Dzulhijjah": [
+"Dhul-Hijjah",
+"Zulhijah",
+"ذو الحجة",
+"ズー・アル＝ヒッジャ"
+],
+"Sen": [
+"Mon",
+"Isn",
+"إث",
+"月"
+],
+"Sel": [
+"Tue",
+"Sel",
+"ث",
+"火"
+],
+"Rab": [
+"Wed",
+"Rab",
+"أر",
+"水"
+],
+"Kam": [
+"Thu",
+"Kha",
+"خ",
+"木"
+],
+"Jum": [
+"Fri",
+"Jum",
+"ج",
+"金"
+],
+"Sab": [
+"Sat",
+"Sab",
+"س",
+"土"
+],
+"Min": [
+"Sun",
+"Ahd",
+"أح",
+"日"
+],
+"Bulan sebelumnya": [
+"Previous month",
+"Bulan sebelumnya",
+"الشهر السابق",
+"前の月"
+],
+"Bulan berikutnya": [
+"Next month",
+"Bulan berikutnya",
+"الشهر التالي",
+"次の月"
+],
+"Puasa sunnah": [
+"Sunnah fast",
+"Puasa sunat",
+"صيام مستحب",
+"任意の断食"
+],
+"Sangat dianjurkan": [
+"Highly recommended",
+"Sangat digalakkan",
+"مؤكد الاستحباب",
+"特に推奨"
+],
+"Dilarang puasa": [
+"Fasting forbidden",
+"Dilarang berpuasa",
+"يحرم الصيام",
+"断食禁止"
+],
+"Kembali ke hari ini": [
+"Back to today",
+"Kembali ke hari ini",
+"العودة إلى اليوم",
+"今日に戻る"
+],
+"Tidak boleh berpuasa": [
+"Fasting is not allowed",
+"Tidak boleh berpuasa",
+"لا يجوز الصيام",
+"断食してはいけません"
+],
+"Idul Adha": [
+"Eid al-Adha",
+"Hari Raya Aidiladha",
+"عيد الأضحى",
+"イード・アル＝アドハー"
+],
+"Hari tasyrik": [
+"Days of Tashriq",
+"Hari tasyrik",
+"أيام التشريق",
+"タシュリークの日"
+],
+"Bulan Ramadhan: puasa wajib.": [
+"Month of Ramadan: obligatory fasting.",
+"Bulan Ramadan: puasa wajib.",
+"شهر رمضان: صيام واجب.",
+"ラマダーン月：義務の断食。"
+],
+"Buka halaman Ramadhan": [
+"Open Ramadan page",
+"Buka halaman Ramadan",
+"فتح صفحة رمضان",
+"ラマダーンのページを開く"
+],
+"Disunnahkan puasa:": [
+"Recommended fast:",
+"Disunatkan puasa:",
+"يستحب صيام:",
+"推奨される断食："
+],
+"Bulan Syawal: kesempatan puasa 6 hari Syawal.": [
+"Month of Shawwal: a chance to fast six days of Shawwal.",
+"Bulan Syawal: peluang puasa 6 hari Syawal.",
+"شهر شوال: فرصة لصيام ست من شوال.",
+"シャウワール月：6日間の断食の機会です。"
+],
+"Tidak ada puasa sunnah khusus di hari ini.": [
+"No specific sunnah fast on this day.",
+"Tiada puasa sunat khusus pada hari ini.",
+"لا يوجد صيام مستحب خاص في هذا اليوم.",
+"この日に特別な任意の断食はありません。"
+],
+"Jangan mengkhususkan puasa hari Jumat saja.": [
+"Do not single out Friday alone for fasting.",
+"Jangan mengkhususkan puasa pada hari Jumaat sahaja.",
+"لا تخصّ يوم الجمعة وحده بالصيام.",
+"金曜日だけを断食の日として特定しないでください。"
+],
+"Puasa sunnah terdekat": [
+"Upcoming sunnah fasts",
+"Puasa sunat terdekat",
+"أقرب الصيام المستحب",
+"近い任意の断食"
+],
+"Hari dilarang puasa": [
+"Days when fasting is forbidden",
+"Hari dilarang berpuasa",
+"أيام يحرم صيامها",
+"断食が禁じられた日"
+],
+"Tanggal Hijriah mengikuti kalender Ummul Qura dan bisa berbeda satu hari dengan keputusan di negerimu.": [
+"Hijri dates follow the Umm al-Qura calendar and may differ by one day from the decision in your country.",
+"Tarikh Hijrah mengikut kalendar Ummul Qura dan mungkin berbeza sehari dengan keputusan di negara anda.",
+"التواريخ الهجرية وفق تقويم أم القرى وقد تختلف بيوم واحد عن قرار بلدك.",
+"ヒジュラ暦の日付はウンム・アル＝クラー暦に基づき、お住まいの国の決定と1日ずれることがあります。"
+],
+"Pengingat puasa sunnah": [
+"Sunnah fast reminders",
+"Peringatan puasa sunat",
+"تذكير الصيام المستحب",
+"任意の断食のリマインダー"
+],
+"Kalkulator zakat": [
+"Zakat calculator",
+"Kalkulator zakat",
+"حاسبة الزكاة",
+"ザカート計算機"
+],
+"Zakat fitrah dan zakat mal": [
+"Zakat al-Fitr and zakat on wealth",
+"Zakat fitrah dan zakat harta",
+"زكاة الفطر وزكاة المال",
+"ザカート・アル＝フィトルと財産のザカート"
+],
+"Kalender & puasa sunnah": [
+"Calendar & sunnah fasts",
+"Kalendar & puasa sunat",
+"التقويم والصيام المستحب",
+"カレンダーと任意の断食"
+],
+"Termasuk {n} hari Syawal": [
+"Including {n} days of Shawwal",
+"Termasuk {n} hari Syawal",
+"بما في ذلك ست من شوال",
+"シャウワール月の{n}日間を含む"
+],
+"Puasa sunnah lainnya": [
+"Other sunnah fasts",
+"Puasa sunat lain",
+"صيام مستحب آخر",
+"その他の任意の断食"
+],
+"Ayyamul Bidh, Arafah, Tasu'a, Asyura, Syawal": [
+"Ayyam al-Bid, Arafah, Tasu'a, Ashura, Shawwal",
+"Ayyamul Bidh, Arafah, Tasua, Asyura, Syawal",
+"الأيام البيض، عرفة، تاسوعاء، عاشوراء، شوال",
+"白い日々、アラファ、タースーアー、アーシューラー、シャウワール"
+],
+"Senin & Kamis": [
+"Monday & Thursday",
+"Isnin & Khamis",
+"الاثنين والخميس",
+"月曜日と木曜日"
+],
+"Ayyamul Bidh": [
+"Ayyam al-Bid",
+"Ayyamul Bidh",
+"الأيام البيض",
+"白い日々（13〜15日）"
+],
+"Arafah": [
+"Arafah",
+"Arafah",
+"عرفة",
+"アラファの日"
+],
+"Tasu'a": [
+"Tasu'a",
+"Tasua",
+"تاسوعاء",
+"タースーアー"
+],
+"Asyura": [
+"Ashura",
+"Asyura",
+"عاشوراء",
+"アーシューラー"
+],
+"{n} hari Syawal": [
+"{n} days of Shawwal",
+"{n} hari Syawal",
+"ست من شوال",
+"シャウワール月の{n}日間"
+],
+"Puasa Ayyamul Bidh": [
+"Fasting Ayyam al-Bid",
+"Puasa Ayyamul Bidh",
+"صيام الأيام البيض",
+"白い日々の断食"
+],
+"Puasa Arafah": [
+"Fasting the Day of Arafah",
+"Puasa Arafah",
+"صيام عرفة",
+"アラファの日の断食"
+],
+"Puasa Tasu'a": [
+"Fasting Tasu'a",
+"Puasa Tasua",
+"صيام تاسوعاء",
+"タースーアーの断食"
+],
+"Puasa Asyura": [
+"Fasting Ashura",
+"Puasa Asyura",
+"صيام عاشوراء",
+"アーシューラーの断食"
+],
+"Puasa {n} hari Syawal": [
+"Fasting {n} days of Shawwal",
+"Puasa {n} hari Syawal",
+"صيام ست من شوال",
+"シャウワール月の{n}日間の断食"
+],
+"Bulan Muharram": [
+"The month of Muharram",
+"Bulan Muharam",
+"شهر محرم",
+"ムハッラム月"
+],
+"Bulan Sya'ban": [
+"The month of Sha'ban",
+"Bulan Syaaban",
+"شهر شعبان",
+"シャアバーン月"
+],
+"Sepuluh hari pertama Dzulhijjah": [
+"The first ten days of Dhul-Hijjah",
+"Sepuluh hari pertama Zulhijah",
+"العشر الأوائل من ذي الحجة",
+"ズー・アル＝ヒッジャ月の最初の10日間"
+],
+"Hari raya: dilarang puasa": [
+"Eid days: fasting forbidden",
+"Hari raya: dilarang berpuasa",
+"العيدان: يحرم الصيام",
+"イードの日：断食禁止"
+],
+"Hari tasyrik: dilarang puasa": [
+"Days of Tashriq: fasting forbidden",
+"Hari tasyrik: dilarang berpuasa",
+"أيام التشريق: يحرم الصيام",
+"タシュリークの日：断食禁止"
+],
+"Jangan khususkan puasa hari Jumat": [
+"Do not single out Friday for fasting",
+"Jangan khususkan puasa hari Jumaat",
+"لا تخصّ الجمعة بالصيام",
+"金曜日だけの断食をしない"
+],
+"Amal-amal dihadapkan kepada Allah pada hari Senin dan Kamis, maka aku suka amalku dihadapkan dalam keadaan aku berpuasa.": [
+"Deeds are presented to Allah on Mondays and Thursdays, and I love that my deeds be presented while I am fasting.",
+"Amalan-amalan dibentangkan kepada Allah pada hari Isnin dan Khamis, maka aku suka amalanku dibentangkan dalam keadaan aku berpuasa.",
+"",
+"行いは月曜日と木曜日にアッラーに示される。私は断食している状態で自分の行いが示されることを好む。"
+],
+"Jika engkau berpuasa tiga hari dalam sebulan, berpuasalah pada tanggal {n}, {n}, dan {n}.": [
+"If you fast three days a month, fast on the {n}th, {n}th and {n}th.",
+"Jika engkau berpuasa tiga hari dalam sebulan, berpuasalah pada tarikh {n}, {n} dan {n}.",
+"",
+"1か月に3日断食するなら、{n}日、{n}日、{n}日に断食しなさい。"
+],
+"Puasa hari Arafah, aku berharap kepada Allah agar menghapus dosa setahun sebelumnya dan setahun sesudahnya.": [
+"Fasting the Day of Arafah, I hope from Allah that it expiates the sins of the year before and the year after.",
+"Puasa hari Arafah, aku berharap kepada Allah agar menghapuskan dosa setahun sebelumnya dan setahun selepasnya.",
+"",
+"アラファの日の断食について、私はアッラーがそれによって前年と翌年の罪を消してくださることを望む。"
+],
+"Disunnahkan bagi yang tidak sedang berhaji.": [
+"Recommended for those not performing Hajj.",
+"Disunatkan bagi yang tidak sedang menunaikan haji.",
+"يستحب لغير الحاج.",
+"ハッジ中でない人に推奨されます。"
+],
+"Jika aku masih hidup sampai tahun depan, sungguh aku akan berpuasa pada hari kesembilan.": [
+"If I live until next year, I will certainly fast the ninth day.",
+"Jika aku masih hidup sehingga tahun hadapan, sungguh aku akan berpuasa pada hari kesembilan.",
+"",
+"来年まで生きていたら、必ず9日目にも断食しよう。"
+],
+"Dan puasa hari Asyura, aku berharap kepada Allah agar menghapus dosa setahun sebelumnya.": [
+"And fasting the Day of Ashura, I hope from Allah that it expiates the sins of the year before.",
+"Dan puasa hari Asyura, aku berharap kepada Allah agar menghapuskan dosa setahun sebelumnya.",
+"",
+"アーシューラーの日の断食について、私はアッラーがそれによって前年の罪を消してくださることを望む。"
+],
+"Barangsiapa berpuasa Ramadhan lalu mengikutinya dengan enam hari di bulan Syawal, maka seperti puasa setahun penuh.": [
+"Whoever fasts Ramadan and follows it with six days of Shawwal, it is as if he fasted the whole year.",
+"Sesiapa yang berpuasa Ramadan kemudian mengikutinya dengan enam hari pada bulan Syawal, maka seperti berpuasa setahun penuh.",
+"",
+"ラマダーンに断食し、続けてシャウワール月に6日間断食する者は、1年中断食したのと同じである。"
+],
+"Puasa paling utama setelah Ramadhan adalah puasa di bulan Allah, Muharram.": [
+"The best fasting after Ramadan is in Allah's month, Muharram.",
+"Puasa paling utama selepas Ramadan ialah puasa pada bulan Allah, Muharam.",
+"",
+"ラマダーンの次に最も優れた断食は、アッラーの月ムハッラムの断食である。"
+],
+"Aisyah berkata: Aku tidak pernah melihat beliau lebih banyak berpuasa dalam sebulan melebihi bulan Sya'ban.": [
+"Aisha said: I never saw him fast more in any month than in Sha'ban.",
+"Aisyah berkata: Aku tidak pernah melihat baginda lebih banyak berpuasa dalam sebulan melebihi bulan Syaaban.",
+"",
+"アーイシャは言った。「シャアバーン月ほど多く断食される月を見たことはありません。」"
+],
+"Jangan mendahului Ramadhan dengan puasa sehari atau dua hari, kecuali yang memang sudah terbiasa berpuasa pada hari itu (HR. Al-Bukhari {n}, Muslim {n}).": [
+"Do not precede Ramadan by fasting a day or two, except for someone who regularly fasts on that day (Al-Bukhari {n}, Muslim {n}).",
+"Jangan mendahului Ramadan dengan puasa sehari atau dua hari, kecuali yang memang sudah biasa berpuasa pada hari itu (HR. Al-Bukhari {n}, Muslim {n}).",
+"لا تتقدّموا رمضان بصوم يوم أو يومين إلا من كان يصوم صومًا فليصمه (رواه البخاري {n} ومسلم {n}).",
+"ラマダーンの1〜2日前に断食して先取りしてはいけません。ただし、その日にいつも断食している人は別です（ブハーリー{n}、ムスリム{n}）。"
+],
+"Tidak ada hari-hari yang amal saleh di dalamnya lebih dicintai Allah daripada hari-hari ini, yaitu sepuluh hari pertama Dzulhijjah.": [
+"There are no days in which righteous deeds are more beloved to Allah than these days, meaning the first ten days of Dhul-Hijjah.",
+"Tiada hari-hari yang amal soleh di dalamnya lebih dicintai Allah daripada hari-hari ini, iaitu sepuluh hari pertama Zulhijah.",
+"",
+"この日々、すなわちズー・アル＝ヒッジャ月の最初の10日間ほど、善行がアッラーに愛される日はない。"
+],
+"Dua hari ini Rasulullah ﷺ melarang berpuasa padanya: hari kalian berbuka dari puasa kalian, dan hari ketika kalian makan dari sembelihan kalian.": [
+"These are two days on which the Messenger of Allah ﷺ forbade fasting: the day you break your fast, and the day you eat from your sacrifices.",
+"Dua hari ini Rasulullah ﷺ melarang berpuasa padanya: hari kamu berbuka daripada puasa kamu, dan hari ketika kamu makan daripada sembelihan kamu.",
+"",
+"この2日間、アッラーの使徒ﷺは断食を禁じられた。あなたがたが断食を終える日と、犠牲の肉を食べる日である。"
+],
+"Hari-hari tasyrik adalah hari makan dan minum.": [
+"The days of Tashriq are days of eating and drinking.",
+"Hari-hari tasyrik ialah hari makan dan minum.",
+"",
+"タシュリークの日々は食べて飲む日である。"
+],
+"Janganlah salah seorang dari kalian berpuasa pada hari Jumat, kecuali bersama sehari sebelumnya atau sesudahnya.": [
+"None of you should fast on Friday unless together with a day before or after it.",
+"Janganlah seseorang daripada kamu berpuasa pada hari Jumaat, kecuali bersama sehari sebelumnya atau selepasnya.",
+"",
+"あなたがたの誰も金曜日に断食してはならない。ただし、その前日か翌日と合わせる場合は別である。"
+],
+"Zakat fitrah": [
+"Zakat al-Fitr",
+"Zakat fitrah",
+"زكاة الفطر",
+"ザカート・アル＝フィトル"
+],
+"Zakat mal": [
+"Zakat on wealth",
+"Zakat harta",
+"زكاة المال",
+"財産のザカート"
+],
+"Jumlah jiwa yang ditanggung": [
+"Number of dependents (incl. yourself)",
+"Jumlah tanggungan",
+"عدد من تعولهم",
+"扶養する人数（本人を含む）"
+],
+"Kurangi": [
+"Decrease",
+"Kurangkan",
+"إنقاص",
+"減らす"
+],
+"Tambah": [
+"Increase",
+"Tambah",
+"زيادة",
+"増やす"
+],
+"Takaran per jiwa ({n} sha')": [
+"Measure per person ({n} sa')",
+"Sukatan seorang ({n} gantang)",
+"المقدار للفرد ({n} صاع)",
+"1人あたりの量（{n}サーア）"
+],
+"Harga beras per kg (opsional)": [
+"Price of staple food per kg (optional)",
+"Harga beras sekilo (pilihan)",
+"سعر الكيلو من القوت (اختياري)",
+"主食1kgの価格（任意）"
+],
+"Zakat fitrah yang dikeluarkan": [
+"Zakat al-Fitr to give",
+"Zakat fitrah yang dikeluarkan",
+"زكاة الفطر الواجب إخراجها",
+"支払うザカート・アル＝フィトル"
+],
+"{n} kg": [
+"{n} kg",
+"{n} kg",
+"{n} كغ",
+"{n} kg"
+],
+"{n} jiwa × {n} kg makanan pokok": [
+"{n} people × {n} kg of staple food",
+"{n} orang × {n} kg makanan asasi",
+"{n} أشخاص × {n} كغ من القوت",
+"{n}人 × 主食{n}kg"
+],
+"Perkiraan biaya beras": [
+"Estimated cost",
+"Anggaran kos beras",
+"التكلفة التقديرية",
+"概算費用"
+],
+"1 sha' sekitar 2,5 sampai 3 kg. Mayoritas ulama (Malik, Asy-Syafi'i, Ahmad) berpendapat zakat fitrah dikeluarkan berupa makanan pokok, sesuai praktik Nabi ﷺ dan para sahabat (HR. Al-Bukhari 1506). Waktunya sebelum shalat Id, dan boleh satu atau dua hari sebelumnya (HR. Al-Bukhari 1511).": [
+"1 sa' is about 2.5 to 3 kg. Most scholars (Malik, Ash-Shafi'i, Ahmad) hold that zakat al-Fitr is given as staple food, following the practice of the Prophet ﷺ and his Companions (Al-Bukhari 1506). It is due before the Eid prayer, and may be given one or two days earlier (Al-Bukhari 1511).",
+"1 gantang (sha') kira-kira 2.5 hingga 3 kg. Majoriti ulama (Malik, Asy-Syafi'i, Ahmad) berpendapat zakat fitrah dikeluarkan dalam bentuk makanan asasi, sesuai amalan Nabi ﷺ dan para sahabat (HR. Al-Bukhari 1506). Waktunya sebelum solat hari raya, dan boleh sehari atau dua hari sebelumnya (HR. Al-Bukhari 1511).",
+"الصاع نحو 2.5 إلى 3 كغ. ذهب جمهور العلماء (مالك والشافعي وأحمد) إلى أن زكاة الفطر تُخرج من قوت البلد، اتباعًا لفعل النبي ﷺ وأصحابه (رواه البخاري 1506). ووقتها قبل صلاة العيد، ويجوز تقديمها بيوم أو يومين (رواه البخاري 1511).",
+"1サーアは約2.5〜3kgです。大多数の学者（マーリク、シャーフィイー、アフマド）は、預言者ﷺと教友の慣行に従い、ザカート・アル＝フィトルは主食で支払うとしています（ブハーリー1506）。イードの礼拝の前までに支払い、1〜2日前でも構いません（ブハーリー1511）。"
+],
+"Uang tunai & tabungan": [
+"Cash & savings",
+"Wang tunai & simpanan",
+"النقد والمدخرات",
+"現金と預金"
+],
+"Emas yang dimiliki": [
+"Gold owned",
+"Emas yang dimiliki",
+"الذهب المملوك",
+"所有する金"
+],
+"Harga emas per gram": [
+"Gold price per gram",
+"Harga emas segram",
+"سعر غرام الذهب",
+"金1グラムの価格"
+],
+"Perak yang dimiliki": [
+"Silver owned",
+"Perak yang dimiliki",
+"الفضة المملوكة",
+"所有する銀"
+],
+"Harga perak per gram": [
+"Silver price per gram",
+"Harga perak segram",
+"سعر غرام الفضة",
+"銀1グラムの価格"
+],
+"Piutang yang diharapkan kembali": [
+"Receivables expected to be repaid",
+"Hutang orang yang dijangka dibayar",
+"الديون المرجو سدادها لك",
+"返済が見込める貸付金"
+],
+"Utang yang jatuh tempo": [
+"Debts currently due",
+"Hutang yang sudah sampai tempoh",
+"الديون الحالّة عليك",
+"期日が来た借金"
+],
+"gram": [
+"g",
+"gram",
+"غرام",
+"g"
+],
+"Nisab untuk uang": [
+"Nisab for money",
+"Nisab untuk wang",
+"نصاب النقود",
+"現金のニサーブ"
+],
+"Perak ({n} g)": [
+"Silver ({n} g)",
+"Perak ({n} g)",
+"الفضة ({n} غ)",
+"銀（{n}g）"
+],
+"Emas ({n} g)": [
+"Gold ({n} g)",
+"Emas ({n} g)",
+"الذهب ({n} غ)",
+"金（{n}g）"
+],
+"Harta sudah mencapai nisab selama satu tahun Hijriah (haul)": [
+"Wealth has been at or above nisab for one Hijri year (hawl)",
+"Harta sudah mencapai nisab selama setahun Hijrah (haul)",
+"مضى على المال حول هجري كامل وهو بالغ النصاب",
+"財産が1ヒジュラ年の間ニサーブ以上（ハウル）"
+],
+"Total harta": [
+"Total wealth",
+"Jumlah harta",
+"مجموع المال",
+"財産の合計"
+],
+"Isi harga emas per gram untuk menghitung nisab.": [
+"Enter the gold price per gram to calculate nisab.",
+"Isi harga emas segram untuk mengira nisab.",
+"أدخل سعر غرام الذهب لحساب النصاب.",
+"ニサーブを計算するには金1グラムの価格を入力してください。"
+],
+"Isi harga perak per gram untuk menghitung nisab.": [
+"Enter the silver price per gram to calculate nisab.",
+"Isi harga perak segram untuk mengira nisab.",
+"أدخل سعر غرام الفضة لحساب النصاب.",
+"ニサーブを計算するには銀1グラムの価格を入力してください。"
+],
+"Nisab ({n} gram emas)": [
+"Nisab ({n} g of gold)",
+"Nisab ({n} gram emas)",
+"النصاب ({n} غ ذهب)",
+"ニサーブ（金{n}g）"
+],
+"Nisab ({n} gram perak)": [
+"Nisab ({n} g of silver)",
+"Nisab ({n} gram perak)",
+"النصاب ({n} غ فضة)",
+"ニサーブ（銀{n}g）"
+],
+"Belum mencapai nisab, belum wajib zakat.": [
+"Below nisab, zakat is not yet due.",
+"Belum mencapai nisab, belum wajib zakat.",
+"لم يبلغ النصاب، فلا تجب الزكاة بعد.",
+"ニサーブに達していないため、まだザカートの義務はありません。"
+],
+"Sudah mencapai nisab. Zakat wajib setelah genap satu tahun Hijriah.": [
+"Nisab reached. Zakat is due once a full Hijri year has passed.",
+"Sudah mencapai nisab. Zakat wajib selepas genap setahun Hijrah.",
+"بلغ النصاب، وتجب الزكاة بعد تمام الحول الهجري.",
+"ニサーブに達しています。1ヒジュラ年が満ちたらザカートが義務になります。"
+],
+"Zakat yang wajib dikeluarkan ({n}%)": [
+"Zakat due ({n}%)",
+"Zakat yang wajib dikeluarkan ({n}%)",
+"الزكاة الواجبة ({n}%)",
+"支払うべきザカート（{n}%）"
+],
+"Masukkan angka dalam mata uangmu sendiri dan harga emas atau perak terbaru di tempatmu. Nisab emas 20 dinar (sekitar 85 gram) dan perak 200 dirham (sekitar 595 gram). Untuk uang, Lajnah Da'imah dan Syaikh Ibnu Baz memakai nisab perak karena lebih hati-hati dan lebih bermanfaat bagi fakir miskin. Zakat perhiasan emas yang dipakai diperselisihkan ulama; Syaikh Ibnu Baz dan Syaikh Ibnu Utsaimin mewajibkannya. Untuk zakat usaha, pertanian, dan ternak, tanyakan kepada ustadz.": [
+"Enter amounts in your own currency and the latest local gold or silver price. The nisab of gold is 20 dinars (about 85 g) and of silver 200 dirhams (about 595 g). For money, the Permanent Committee and Shaykh Ibn Baz use the silver nisab, as it is more cautious and more beneficial to the poor. Scholars differ on zakat for gold jewellery that is worn; Shaykh Ibn Baz and Shaykh Ibn Uthaymin held it obligatory. For business, crops and livestock, ask a scholar.",
+"Masukkan angka dalam mata wang anda sendiri dan harga emas atau perak terkini di tempat anda. Nisab emas 20 dinar (kira-kira 85 gram) dan perak 200 dirham (kira-kira 595 gram). Untuk wang, Lajnah Da'imah dan Syeikh Ibnu Baz menggunakan nisab perak kerana lebih berhati-hati dan lebih bermanfaat bagi fakir miskin. Zakat perhiasan emas yang dipakai diperselisihkan ulama; Syeikh Ibnu Baz dan Syeikh Ibnu Uthaimin mewajibkannya. Untuk zakat perniagaan, pertanian dan ternakan, tanyakan kepada ustaz.",
+"أدخل المبالغ بعملتك وأحدث سعر للذهب أو الفضة في بلدك. نصاب الذهب عشرون دينارًا (نحو 85 غرامًا) ونصاب الفضة مئتا درهم (نحو 595 غرامًا). وفي النقود أخذت اللجنة الدائمة والشيخ ابن باز بنصاب الفضة لأنه أحوط وأنفع للفقراء. واختلف العلماء في زكاة حلي الذهب الملبوس، وأوجبها الشيخ ابن باز والشيخ ابن عثيمين. وفي زكاة التجارة والزروع والمواشي اسأل أهل العلم.",
+"金額はご自身の通貨で、金または銀の最新の現地価格とともに入力してください。金のニサーブは20ディーナール（約85g）、銀は200ディルハム（約595g）です。現金については、常設委員会とイブン・バーズ師が、より慎重で貧しい人々に有益であるとして銀のニサーブを用いています。身に着ける金の装飾品のザカートについては学者の間で見解が分かれ、イブン・バーズ師とイブン・ウサイミーン師は義務としています。事業・農作物・家畜のザカートについては学者に相談してください。"
+],
+"Rasulullah ﷺ mewajibkan zakat fitri satu sha' kurma atau satu sha' gandum atas setiap muslim, budak maupun merdeka, laki-laki maupun perempuan, anak kecil maupun dewasa, dan memerintahkan agar ditunaikan sebelum orang-orang keluar menuju shalat Id.": [
+"The Messenger of Allah ﷺ made zakat al-Fitr obligatory, one sa' of dates or one sa' of barley, on every Muslim, slave or free, male or female, young or old, and ordered that it be paid before people go out to the Eid prayer.",
+"Rasulullah ﷺ mewajibkan zakat fitrah satu gantang kurma atau satu gantang barli ke atas setiap muslim, hamba atau merdeka, lelaki atau perempuan, kanak-kanak atau dewasa, dan memerintahkan agar ditunaikan sebelum orang ramai keluar menuju solat hari raya.",
+"",
+"アッラーの使徒ﷺは、奴隷も自由人も、男も女も、子どもも大人も、すべてのムスリムにナツメヤシ1サーアまたは大麦1サーアのザカート・アル＝フィトルを義務とし、人々がイードの礼拝に出かける前に支払うよう命じられた。"
+],
+"Tidak ada kewajiban atasmu pada emas sampai engkau memiliki {n} dinar. Jika engkau memiliki {n} dinar dan telah berlalu satu tahun, maka zakatnya setengah dinar.": [
+"You owe nothing on gold until you have {n} dinars. If you have {n} dinars and a year has passed, its zakat is half a dinar.",
+"Tiada kewajipan atasmu pada emas sehingga engkau memiliki {n} dinar. Jika engkau memiliki {n} dinar dan telah berlalu setahun, maka zakatnya setengah dinar.",
+"",
+"金については{n}ディーナールを所有するまで義務はない。{n}ディーナールを所有して1年が過ぎたら、ザカートは半ディーナールである。"
+],
+"Dan pada perak (zakatnya) seperempat dari sepersepuluh, yaitu 2,5%.": [
+"And on silver (the zakat is) a quarter of a tenth, i.e. 2.5%.",
+"Dan pada perak (zakatnya) suku daripada sepersepuluh, iaitu 2.5%.",
+"",
+"銀には10分の1の4分の1、すなわち2.5%（のザカート）がある。"
 ]
 }
