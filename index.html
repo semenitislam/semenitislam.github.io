@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<script src="i18n/core.js?v=7"></script>
+<script src="i18n/core.js?v=8"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semenit Islam · Al-Qur'an, Dzikir, Doa Sesuai Sunnah</title>
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
@@ -88,7 +88,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 <header class="top">
   <div class="band" id="band"><div class="sky" id="sky" aria-hidden="true"></div>
     <div class="htop"><div class="bname"><img class="logo" src="icons/logo.png" alt="" width="36" height="36">Semenit Islam</div>
-      <div class="hact"><button class="hico" id="sbox" aria-label="Cari doa dan dzikir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="ava avaBtn" aria-label="Profil"></button></div></div>
+      <div class="hact"><button class="hico" id="sbox" aria-label="Cari doa, surat, atau fitur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="ava avaBtn" aria-label="Profil"></button></div></div>
     <div id="hero"></div>
   </div>
   <div class="bar" id="bar" hidden>
@@ -217,6 +217,7 @@ html[dir=rtl] .kmh .iconb svg{transform:scaleX(-1)}html[dir=rtl] .kmh .kfw svg{t
 .zstep{display:inline-flex!important;align-items:center;gap:6px;background:var(--soft);border-radius:14px;padding:4px}.zstep button{width:40px;height:40px;border:0;border-radius:11px;background:var(--card);font-size:20px;font-weight:700;color:var(--ink)}.zstep b{min-width:40px;text-align:center;font-size:18px}
 .zchk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:600;margin:4px 0 14px}.zchk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:1px}
 .zres{padding:16px;border-radius:18px;background:var(--soft);text-align:center}.zres.ok{background:var(--accs)}.zres>small{font-size:12.5px;color:var(--mute);font-weight:700}.zres>b{display:block;font-size:28px;letter-spacing:-.5px;margin:2px 0}.zres p{margin:4px 0 0;font-size:13.5px}.zsub{color:var(--mute)}.zwarn{color:#e8590c;font-weight:700}
+.sgh{font-size:12.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin:16px 4px 8px}.grp .it .snum{width:32px;height:32px;border-radius:10px;background:var(--accs);color:var(--acct);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}.grp .it .sar{font-family:var(--arf,inherit);font-size:20px;color:var(--acct)}
 .zmini{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 16px;border:0;border-radius:18px;background:var(--ink);color:var(--card);text-align:left;font-size:13px;font-weight:600;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}.zmini b{font-size:17px;white-space:nowrap}
 .zbig{margin-top:12px;padding:12px;border-radius:14px;background:var(--acc);color:#fff}.zbig small{font-size:12.5px;font-weight:700;opacity:.9}.zbig b{display:block;font-size:26px}
 html[lang=ar] .rmtab td:first-child{text-align:right;padding-right:12px}
@@ -1969,7 +1970,7 @@ function renderDoaView(){
   if(v.v==='main'){
     const L=S.dLast&&dById(S.dLast);
     h=`<div class="qtop"><button class="back" data-go="beranda" aria-label="Kembali ke Beranda">${BACK}</button><h2>Doa &amp; Dzikir</h2><button class="iconb" data-drset aria-label="Pengaturan tampilan">${IAA}</button></div>
-    <input id="doaQ" class="search" type="search" placeholder="Cari doa: tidur, hujan, safar…" aria-label="Cari doa dan dzikir" style="margin:6px 0 4px">
+    <input id="doaQ" class="search" type="search" placeholder="Cari doa, surat, atau fitur…" aria-label="Cari doa, surat, atau fitur" style="margin:6px 0 4px">
     <div id="dRes"></div>
     <div id="dHome">
      ${L?`<button class="lastc" data-dopen="${L.id}" data-dk="${L.k}"><span><small>Terakhir dibaca</small><b>${esc(L.t)}</b><em>${esc(DCAT[L.k][1])}</em></span><span class="an" style="font-size:24px;max-width:40%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${L.ar.split('<br>')[0].split('،')[0]}</span></button>`:''}
@@ -2015,8 +2016,12 @@ function renderDoaSearch(){
   const q=($('doaQ')?.value||'').trim().toLowerCase();if(!$('dRes'))return;
   $('dHome').hidden=!!q;
   if(!q){$('dRes').innerHTML='';return}
+  const qn=sNorm(q),F=FEAT.filter(f=>(f[0]+' '+f[2]).toLowerCase().split(/\s+/).some(w=>w.startsWith(q))||sNorm(f[0]).includes(qn)).slice(0,4);
+  const SR=qn?SURAH.map((x,i)=>[x,i+1]).filter(([x,n])=>String(n)===q||sNorm(x[0]).includes(qn)||sNorm(x[1]).includes(qn)).slice(0,5):[];
+  const top=(F.length?`<div class="sgh">Fitur</div><div class="grp">${F.map(f=>`<button class="it" data-sfeat="${f[1]}"><span class="tx">${esc(f[0])}</span>${CHEV}</button>`).join('')}</div>`:'')+
+    (SR.length?`<div class="sgh">Surat</div><div class="grp">${SR.map(([x,n])=>`<button class="it" data-qopen="${n}"><span class="snum">${n}</span><span class="tx">${esc(x[0])}<small><span>${esc(x[1])}</span> · <span>${x[3]} ayat</span></small></span><span class="sar">${x[2]}</span></button>`).join('')}</div>`:'');
   const L=DALL.filter(d=>(d.t+' '+d.tr+' '+(d.lat||'')+' '+d.g+' '+DCAT[d.k][1]).toLowerCase().includes(q));
-  $('dRes').innerHTML=L.length?`<p class="small" style="margin:10px 2px">${L.length} hasil</p>`+L.map((d,i)=>dRow(d,i,true)).join(''):'<div class="empty"><p><b>Tidak ditemukan</b><br>Coba kata lain, misalnya "tidur" atau "sakit".</p></div>';
+  $('dRes').innerHTML=top+(L.length?`<div class="sgh">Doa & dzikir</div><p class="small" style="margin:0 2px 8px">${L.length} hasil</p>`+L.map((d,i)=>dRow(d,i,true)).join(''):top?'':'<div class="empty"><p><b>Tidak ditemukan</b><br>Coba kata lain, misalnya "tidur", "Yasin", atau "zakat".</p></div>');
 }
 function dNav(v){S.dv=v;save();renderDoaView();scrollTo(0,0)}
 function dStory(d){openStory({kind:'Doa',title:d.t,ar:d.ar.replace(/<br>/g,' ').replace(/\s*\(([٠-٩]+)×\)/g,''),tr:d.tr,src:d.src.split(';')[0].trim(),font:'naskh',stats:[['Kategori',DCAT[d.k][1].split(' ')[0].replace('Dzikir','Dzikir')],['Bacaan',d.n>1?d.n+'×':'1×']]})}
@@ -2028,6 +2033,7 @@ function dDisplay(){
   openSheet({title:'Tampilan bacaan',html:b(),mount:r=>{r.oninput=e=>{if(e.target.id==='arz3'){S.set.arz=+e.target.value;$('arzV3').textContent=Math.round(S.set.arz*100)+'%';applyPrefs();save()}if(e.target.id==='trz3'){S.set.trz=+e.target.value;$('trzV3').textContent=Math.round(S.set.trz*100)+'%';applyPrefs();save()}}}});
 }
 document.addEventListener('input',e=>{if(e.target.id==='doaQ')renderDoaSearch()});
+document.addEventListener('click',e=>{const f=e.target.closest('[data-sfeat]');if(f)moreGo(f.dataset.sfeat)});
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-dcat]');if(c){if(c.dataset.dcat==='pp'){S.dzm=new Date().getHours()<15?'pagi':'petang';save();return go('dzikir')}return dNav({v:'cat',k:c.dataset.dcat})}
   const o=e.target.closest('[data-dopen]');if(o){if(S.tab!=='doa')go('doa');return dNav({v:'read',k:o.dataset.dk,id:o.dataset.dopen})}
@@ -2937,15 +2943,20 @@ function openMore(){
    ${G('Ilmu & panduan',[T('Tips Salaf','tips','Tips Salaf'),T('Live','live'),T('Video Kisah','video'),T('Haji & Umrah','haji','Haji & Umrah')])}
    ${G('Lokasi',[T('Arah Kiblat','kiblat','Arah Kiblat'),T('Masjid Terdekat','masjid'),T('Ganti Kota','city')])}
    ${G('Lainnya',[T('Donasi','donasi'),T('Pengaturan','profil'),T('Bagikan','share')].concat(isStandalone()?[]:[T('Pasang di HP','install')]))}
-  </div>`,mount:r=>r.onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;const k=b.dataset.more;closeSheet();
+  </div>`,mount:r=>r.onclick=e=>{const b=e.target.closest('[data-more]');if(!b)return;closeSheet();moreGo(b.dataset.more)}});
+}
+function moreGo(k){
+    if(k==='khatam'){go('quran');return setTimeout(khSheet,350)}
+    if(k==='lang')k='profil';
     if(k==='dzpagi'||k==='dzpetang'){S.dzm=k==='dzpagi'?'pagi':'petang';save();return go('dzikir')}
     if(k==='video'){S.tMode='video';save();return go('tips')}
     if(k==='city')return setTimeout(openCity,350);
     if(k==='share')return shareApp('app');
     if(k==='install')return setTimeout(openInstall,350);
     if(k==='profil')S.psub=null;
-    go(k)}});
-}
+    go(k)}
+const FEAT=[['Ramadhan','ramadhan','puasa imsak imsakiyah sahur berbuka tarawih lailatul qadar ramadan fasting suhoor iftar'],['Kalender & puasa sunnah','kalender','kalender hijriah tanggal puasa sunnah senin kamis ayyamul bidh arafah asyura syawal calendar hijri fast'],['Kalkulator zakat','zakat','zakat fitrah mal emas perak nisab beras zakah charity gold silver'],['Target khatam','khatam','khatam target tilawah quran goal'],['Jadwal sholat','sholat','sholat shalat jadwal waktu adzan azan subuh dzuhur ashar maghrib isya rawatib prayer times salah'],['Arah Kiblat','kiblat','kiblat qibla kompas qibla compass'],['Masjid Terdekat','masjid','masjid mushola musholla terdekat mosque nearby'],['Tasbih','tasbih','tasbih hitung counter'],['Haji & Umrah','haji','haji umrah umroh tawaf sai ihram manasik hajj umrah'],['Live','live','live makkah madinah siaran haram nabawi mecca medina'],['Video Kisah','video','video kisah nabi animasi stories prophets'],['Tips Salaf','tips','tips atsar salaf nasihat advice'],['Ganti Kota','city','kota lokasi pindah city location'],['Donasi','donasi','donasi infaq dukung donate support'],['Pengaturan','profil','pengaturan notifikasi tema gelap akun settings theme dark'],['Bahasa','lang','bahasa language english arab melayu jepang language']];
+const sNorm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 /* ===== Ramadhan & target khatam ===== */
 function hjP(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(d.getTime()+(S.set.hj||0)*864e5)),g=t=>parseInt((p.find(x=>x.type===t)||{}).value);return {d:g('day'),m:g('month'),y:g('year')}}catch(e){return null}}
 const dAdd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
