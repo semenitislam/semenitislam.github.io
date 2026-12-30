@@ -2,11 +2,12 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<script src="i18n/core.js?v=8"></script>
+<script src="i18n/core.js?v=9"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semenit Islam · Al-Qur'an, Dzikir, Doa Sesuai Sunnah</title>
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
 <meta name="theme-color" content="#0e9f6e">
+<link rel="preload" href="fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.json?v=2">
 <link rel="icon" href="icons/favicon-v2.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-v2.png">
@@ -85,15 +86,15 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dates i{opacity:.5;font-style:normal}
 </style>
 <div class="sbar" aria-hidden="true"></div>
-<div class="hbub" id="hbub" aria-hidden="true"><button class="hbm" data-hbtop aria-label="Kembali ke atas" tabindex="-1"><img src="icons/logo.png" alt="" width="30" height="30"><span id="hbubT"></span></button><button class="hico" data-sbox aria-label="Cari doa, surat, atau fitur" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="ava avaBtn" aria-label="Profil" tabindex="-1"></button></div>
+<div class="hbub" id="hbub" aria-hidden="true"><button class="hbm" data-hbtop aria-label="Kembali ke atas" tabindex="-1"><img src="icons/logo.png" alt="" width="30" height="30" decoding="async"><span id="hbubT"></span></button><button class="hico" data-sbox aria-label="Cari doa, surat, atau fitur" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="ava avaBtn" aria-label="Profil" tabindex="-1"></button></div>
 <header class="top">
   <div class="band" id="band"><div class="sky" id="sky" aria-hidden="true"></div>
-    <div class="htop"><div class="bname"><img class="logo" src="icons/logo.png" alt="" width="36" height="36">Semenit Islam</div>
+    <div class="htop"><div class="bname"><img class="logo" src="icons/logo.png" alt="" width="36" height="36" fetchpriority="high">Semenit Islam</div>
       <div class="hact"><button class="hico" id="sbox" aria-label="Cari doa, surat, atau fitur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="ava avaBtn" aria-label="Profil"></button></div></div>
     <div id="hero"></div>
   </div>
   <div class="bar" id="bar" hidden>
-    <div class="brand"><img class="logo" src="icons/logo.png" alt="" width="36" height="36"><div>Semenit <span>Islam</span></div></div>
+    <div class="brand"><img class="logo" src="icons/logo.png" alt="" width="36" height="36" fetchpriority="high"><div>Semenit <span>Islam</span></div></div>
     <div style="display:flex;gap:8px;align-items:center"><button class="city cityBtn" aria-haspopup="dialog"></button><button class="ava avaBtn" aria-label="Profil"></button></div>
   </div>
 </header>
@@ -1464,8 +1465,9 @@ profil:'<circle cx="12" cy="7.5" r="4.5" fill="currentColor"/><path d="M3.5 21a8
 kiblat:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="light-dark(#fff,#181c1a)" stroke="light-dark(#fff,#181c1a)"/>'};
 const sv=(c,p)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
 $('nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}">${sv('f',FILLED[k])}<span>${l}</span></button>`).join('');
+const SCR={};
 function go(t){document.body.classList.remove("hbon");
-  if(!VIEWS.includes(t))t="beranda";S.tab=t;save();
+  if(!VIEWS.includes(t))t="beranda";const prev=S.tab;if(prev&&prev!==t)SCR[prev]=scrollY;S.tab=t;save();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
   const nt=(t==='kiblat'||t==='tasbih'||t==='tips'||t==='dzikir'||t==='haji'||t==='live'||t==='ramadhan'||t==='kalender'||t==='zakat')?'beranda':t==='masjid'?'sholat':t==='stat'?'profil':t;document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===nt);b.setAttribute('aria-current',b.dataset.tab===nt?'page':'false')});
@@ -1473,7 +1475,7 @@ function go(t){document.body.classList.remove("hbon");
   if(location.hash.slice(1)!==t){const sub=history.state&&history.state.sub;
     if(t==='beranda'&&sub)history.back();else if(t!=='beranda'&&t!=='auth'&&location.hash.slice(1)==='beranda')history.pushState({sub:1},'','#'+t);else history.replaceState(sub?{sub:1}:null,'','#'+t)}
   if(t==='dzikir')renderDz();if(t==='kiblat'){renderQ();if(!QON)kbStart(true)}if(t==='tasbih')renderTb();
-  window.scrollTo(0,0);
+  if(prev===t&&scrollY>0)window.scrollTo({top:0,behavior:'smooth'});else if(prev!==t&&(t==='beranda'||t==='sholat'||t==='quran')&&SCR[t])requestAnimationFrame(()=>window.scrollTo(0,SCR[t]));else window.scrollTo(0,0);
 }
 
 /* ---------- Events ---------- */
@@ -2800,7 +2802,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-rawatib]'))return openRawatib();
   if(e.target.closest('[data-godzs]')){S.dzm='sholat';save();DZI=0;return go('dzikir')}
   if(e.target.closest('[data-adzset]'))return openAdzan();
-  const c=e.target.closest('[data-shck]');if(c&&!c.disabled){const k=dKey(SHD),p=c.dataset.shck;S.sh=S.sh||{};const o=Object.assign({},S.sh[k]);
+  const c=e.target.closest('[data-shck]');if(c&&!c.disabled){buzz(12);const k=dKey(SHD),p=c.dataset.shck;S.sh=S.sh||{};const o=Object.assign({},S.sh[k]);
     if(o[p])delete o[p];else{o[p]=1;buzz(25)}S.sh[k]=o;save();renderSholat();if(shCount(k)===5&&o[p])toast('Alhamdulillah, 5 waktu lengkap hari ini');return}
   const b=e.target.closest('[data-shbell]');if(b){const p=b.dataset.shbell,on=!adzOn(p);adzSet(p,on);save();renderSholat();renderHome();toast(p+(on?': notifikasi aktif':': notifikasi dimatikan'));return}
   const d=e.target.closest('[data-shday]');if(d&&!d.disabled){const [y,m,dd]=d.dataset.shday.split('-').map(Number);SHD=new Date(y,m-1,dd,12);renderSholat();return}
@@ -3097,7 +3099,7 @@ function renderRmd(){
 function rmStory(){const r=rmd();if(r.none)return;const x=RMHD[0];
   if(r.on){const done=((S.rmd&&S.rmd[dKey(r.base)])||[]).length;openStory({kind:'Ramadhan',title:'Hari ke-'+r.day+' Ramadhan',ar:x.ar,tr:x.tr,src:x.src,font:'naskh',stats:[['Hari',r.day+'/'+r.len],['Amalan',done+'/'+RMCK.length]]})}
   else{const s=khState();openStory({kind:'Ramadhan',title:r.left+' hari menuju Ramadhan',ar:x.ar,tr:x.tr,src:x.src,font:'naskh',stats:[['Hari lagi',String(r.left)],['Target khatam',s?s.K.d+' hari':'—']]})}}
-document.addEventListener('change',e=>{const c=e.target.closest('[data-rmck]');if(!c)return;const r=rmd();if(!r.on)return;const k=dKey(r.base);S.rmd=S.rmd||{};let a=S.rmd[k]||[];a=c.checked?[...new Set(a.concat(c.dataset.rmck))]:a.filter(x=>x!==c.dataset.rmck);S.rmd[k]=a;save();renderRmd();if(a.length===RMCK.length)toast('Masya Allah, semua amalan hari ini tercentang')});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-rmck]');if(!c)return;buzz(12);const r=rmd();if(!r.on)return;const k=dKey(r.base);S.rmd=S.rmd||{};let a=S.rmd[k]||[];a=c.checked?[...new Set(a.concat(c.dataset.rmck))]:a.filter(x=>x!==c.dataset.rmck);S.rmd[k]=a;save();renderRmd();if(a.length===RMCK.length)toast('Masya Allah, semua amalan hari ini tercentang')});
 document.addEventListener('click',e=>{
   if(e.target.closest('[data-khset]'))return khSheet();
   if(e.target.closest('[data-rmstory]'))return rmStory();
@@ -3328,7 +3330,7 @@ if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
   navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60e3);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{});
 }
-setInterval(()=>renderHome(true),1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){RHK='';renderHome()}});
+setInterval(()=>renderHome(true),1000);addEventListener('offline',()=>toast('Sedang offline. Jadwal sholat, doa, dzikir, dan surat yang pernah dibuka tetap bisa dipakai.'));addEventListener('online',()=>toast('Kembali online'));document.addEventListener('visibilitychange',()=>{if(!document.hidden){RHK='';renderHome()}});
 setInterval(()=>{try{if(document.visibilityState!=='visible')return;const [,lat,lng,tz]=CITY(),n=cityNow(),m=n.getHours()*60+n.getMinutes();
   if($('adzOv')||(NATIVE&&S.pushOn))return;
   for(const [p,t] of prayer(n,lat,lng,tz)){if(p==='Terbit'||t!==m)continue;const mode=S.set.notif[p],key=today()+':'+p;if(!(isAdzan(mode)||mode==='lbeep')||S.adzPlayed===key)continue;

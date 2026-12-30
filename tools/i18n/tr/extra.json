@@ -1462,5 +1462,17 @@
 "Jadual solat",
 "مواقيت الصلاة",
 "礼拝時刻"
+],
+"Sedang offline. Jadwal sholat, doa, dzikir, dan surat yang pernah dibuka tetap bisa dipakai.": [
+"You're offline. Prayer times, duas, dhikr, and surahs you've opened still work.",
+"Sedang luar talian. Waktu solat, doa, zikir dan surah yang pernah dibuka masih boleh digunakan.",
+"أنت غير متصل. مواقيت الصلاة والأدعية والأذكار والسور التي فتحتها ما زالت تعمل.",
+"オフラインです。礼拝時刻、ドゥアー、ズィクル、開いたことのある章は引き続き使えます。"
+],
+"Kembali online": [
+"Back online",
+"Kembali dalam talian",
+"عدت متصلًا",
+"オンラインに戻りました"
 ]
 }
