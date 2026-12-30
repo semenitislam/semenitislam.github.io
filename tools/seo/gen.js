@@ -106,12 +106,12 @@ SURAH.forEach((s, i) => {
     alt: { lang: 'en', url: enUrl },
     body: `<p class="lead">Surat ${esc(name)} artinya “${esc(mean)}”. Surat ke-${n} dalam Al-Qur'an, terdiri dari ${ayat} ayat, dan termasuk golongan ${gol}.</p>
 ${share(`📖 *Surat ${name}* (${ar}) lengkap ${ayat} ayat: Arab, latin & artinya.\n\nBaca di sini, gratis tanpa iklan:\n${SITE}${idUrl}`, 'Bagikan surat ini', 'Salin link')}
-<div class="cta"><div><b>Dengarkan murottal per ayat</b><small>Gratis, tanpa iklan, tanpa download. Ada jadwal sholat, dzikir & doa harian.</small></div><a href="/#quran">Buka di aplikasi</a></div>
+<div class="cta"><div><b>Dengarkan murottal per ayat</b><small>Gratis, tanpa iklan, tanpa download. Ada jadwal sholat, dzikir & doa harian.</small></div><a href="/?s=${n}#quran">Buka di aplikasi</a></div>
 ${bsm}
 ${vid}
 <div class="pn">${prev ? `<a href="/surat/${prev[0]}/">← ${prev[2]}. ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a href="/surat/${next[0]}/">${next[2]}. ${esc(next[1])} →</a>` : '<span></span>'}</div>
 <div class="more"><a href="/surat/">Daftar 114 surat</a><a href="/doa/">Doa harian</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a></div>`,
-    fab: ['/#quran', 'Baca & dengarkan di aplikasi →']
+    fab: [`/?s=${n}#quran`, 'Baca & dengarkan di aplikasi →']
   }));
   add([idUrl, enUrl]);
 
@@ -129,12 +129,12 @@ ${vid}
     alt: { lang: 'id', url: idUrl },
     body: `<p class="lead">Surah ${esc(name)} is chapter ${n} of the Qur'an. It has ${ayat} verses and is a ${golEn} surah.</p>
 ${share(`📖 Surah ${name} (${ar}) — all ${ayat} verses in Arabic, transliteration & English:\n${SITE}${enUrl}`, 'Share on WhatsApp', 'Copy link')}
-<div class="cta"><div><b>Listen verse by verse</b><small>Free, no ads, no download. Prayer times, adhkar and daily duas in English.</small></div><a href="/#quran">Open the app</a></div>
+<div class="cta"><div><b>Listen verse by verse</b><small>Free, no ads, no download. Prayer times, adhkar and daily duas in English.</small></div><a href="/?s=${n}#quran">Open the app</a></div>
 ${bsm}
 ${ven}
 <div class="pn">${prev ? `<a href="/en/surah/${prev[0]}/">← ${prev[2]}. ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a href="/en/surah/${next[0]}/">${next[2]}. ${esc(next[1])} →</a>` : '<span></span>'}</div>
 <div class="more"><a href="/en/surah/">All 114 surahs</a></div>`,
-    fab: ['/#quran', 'Read & listen in the app →']
+    fab: [`/?s=${n}#quran`, 'Read & listen in the app →']
   }));
 });
 

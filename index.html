@@ -3369,6 +3369,8 @@ const H0=location.hash.slice(1);
 go(H0==='pasang'||H0==='bagikan'?'beranda':(H0||S.tab));
 if(H0==='pasang')setTimeout(()=>openInstall(),400);
 if(H0==='bagikan')setTimeout(()=>shareAsk(),600);
+/* Deep link dari halaman statis: ?s=nomor surat (&a=ayat) membuka surat itu langsung */
+{const q=new URLSearchParams(location.search),sn=+q.get('s'),sa=+q.get('a')||0;if(sn>=1&&sn<=114){setTimeout(()=>{try{go('quran');openSurah(sn,sa);history.replaceState(history.state,'',location.pathname+'#quran')}catch(e){}},350)}}
 if(SB){SB.auth.onAuthStateChange((ev,ss)=>{setTimeout(()=>onAuth(ev,ss),0)});SB.auth.getSession().then(r=>onAuth('INIT',r.data&&r.data.session))}
 if(!S.onb){S.onb=1;save()}if(S.tab==='auth'&&H0!=='auth'&&!/[?&]code=/.test(location.search))go('beranda');
 if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
