@@ -85,6 +85,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dates i{opacity:.5;font-style:normal}
 </style>
 <div class="sbar" aria-hidden="true"></div>
+<div class="hbub" id="hbub" aria-hidden="true"><button class="hbm" data-hbtop aria-label="Kembali ke atas" tabindex="-1"><img src="icons/logo.png" alt="" width="30" height="30"><span id="hbubT"></span></button><button class="hico" data-sbox aria-label="Cari doa, surat, atau fitur" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="ava avaBtn" aria-label="Profil" tabindex="-1"></button></div>
 <header class="top">
   <div class="band" id="band"><div class="sky" id="sky" aria-hidden="true"></div>
     <div class="htop"><div class="bname"><img class="logo" src="icons/logo.png" alt="" width="36" height="36">Semenit Islam</div>
@@ -217,6 +218,13 @@ html[dir=rtl] .kmh .iconb svg{transform:scaleX(-1)}html[dir=rtl] .kmh .kfw svg{t
 .zstep{display:inline-flex!important;align-items:center;gap:6px;background:var(--soft);border-radius:14px;padding:4px}.zstep button{width:40px;height:40px;border:0;border-radius:11px;background:var(--card);font-size:20px;font-weight:700;color:var(--ink)}.zstep b{min-width:40px;text-align:center;font-size:18px}
 .zchk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:600;margin:4px 0 14px}.zchk input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin-top:1px}
 .zres{padding:16px;border-radius:18px;background:var(--soft);text-align:center}.zres.ok{background:var(--accs)}.zres>small{font-size:12.5px;color:var(--mute);font-weight:700}.zres>b{display:block;font-size:28px;letter-spacing:-.5px;margin:2px 0}.zres p{margin:4px 0 0;font-size:13.5px}.zsub{color:var(--mute)}.zwarn{color:#e8590c;font-weight:700}
+.hbub{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:40;width:min(calc(100% - 24px),520px);display:flex;align-items:center;gap:6px;padding:5px 5px 5px 6px;border-radius:999px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 28px -10px rgba(0,0,0,.28),0 0 0 1px color-mix(in srgb,var(--ink) 6%,transparent);transform:translate(-50%,-140%);opacity:0;pointer-events:none;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s}
+body.hbon .hbub{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.hbub .hbm{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;color:var(--ink);text-align:left;font-size:14px}.hbub .hbm img{width:30px;height:30px;border-radius:50%;flex:none}
+.hbub #hbubT{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hbub #hbubT b{font-weight:800}.hbub #hbubT span{color:var(--mute);font-weight:600}.hbub #hbubT em{font-style:normal;font-weight:800;color:var(--acct);margin-left:8px;font-variant-numeric:tabular-nums}
+.hbub .hico{width:38px;height:38px;flex:none;border-radius:50%;background:var(--soft);color:var(--ink);border:0;display:grid;place-items:center}.hbub .hico svg{width:18px;height:18px}.hbub .ava{width:38px;height:38px;flex:none;font-size:13px;border-width:2px}
+html[dir=rtl] .hbub .hbm{text-align:right}html[dir=rtl] .hbub #hbubT em{margin-left:0;margin-right:8px}
+@media (prefers-reduced-motion:reduce){.hbub{transition:opacity .2s}}
 .sgh{font-size:12.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin:16px 4px 8px}.grp .it .snum{width:32px;height:32px;border-radius:10px;background:var(--accs);color:var(--acct);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}.grp .it .sar{font-family:var(--arf,inherit);font-size:20px;color:var(--acct)}
 .zmini{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 16px;border:0;border-radius:18px;background:var(--ink);color:var(--card);text-align:left;font-size:13px;font-weight:600;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}.zmini b{font-size:17px;white-space:nowrap}
 .zbig{margin-top:12px;padding:12px;border-radius:14px;background:var(--acc);color:#fff}.zbig small{font-size:12.5px;font-weight:700;opacity:.9}.zbig b{display:block;font-size:26px}
@@ -1233,6 +1241,7 @@ function renderHome(){
   <div class="dates"><span>${now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</span><i>•</i><span data-go="kalender" style="cursor:pointer">${esc(hijri(now))}</span></div></div>`;
   $('pt').innerHTML=fard.map(p=>`<div role="button" tabindex="0" data-bell="${p[0]}" aria-label="Atur adzan ${p[0]}" class="${p[0]===nx[0]?'now':(!tomorrow&&p[1]<=mins?'past':'')}"><i data-p="${p[0]}">${pic(p[0])}</i><small>${p[0]}</small><b>${hm(p[1])}</b><em class="bell">${bell(S.set.notif[p[0]])}</em></div>`).join('');
   $('ptn').innerHTML=`<button class="ptc cityBtn" aria-haspopup="dialog">${PIN}<span>${esc(nm)}</span></button><span>${TZN[tz]||'GMT+'+tz} · Terbit ${hm(pt[1][1])}</span>`;
+  const hb=$('hbubT');if(hb)hb.innerHTML=`<b>${nx[0]}</b> <span>${hm(nx[1])}</span><em>− ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}</em>`;
   renderRmdHome();
 }
 let hOff=0;const hIdx=()=>{const n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);return (doy+hOff)%HADITS.length};
@@ -1449,7 +1458,7 @@ profil:'<circle cx="12" cy="7.5" r="4.5" fill="currentColor"/><path d="M3.5 21a8
 kiblat:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="light-dark(#fff,#181c1a)" stroke="light-dark(#fff,#181c1a)"/>'};
 const sv=(c,p)=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${p}</svg>`;
 $('nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}">${sv('f',FILLED[k])}<span>${l}</span></button>`).join('');
-function go(t){
+function go(t){document.body.classList.remove("hbon");
   if(!VIEWS.includes(t))t="beranda";S.tab=t;save();
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
   $('band').hidden=t!=='beranda';$('bar').hidden=true;document.body.classList.toggle('home',t==='beranda');setTheme();
@@ -1522,7 +1531,8 @@ $('tbTarget').addEventListener('click',()=>openSheet({title:'Target hitungan',va
 document.addEventListener('click',e=>{
   const nb=e.target.closest('[data-tab]');if(nb){if(nb.dataset.tab==='profil')S.psub=null;if(nb.dataset.tab==='doa'&&S.tab==='doa'&&S.dv?.v!=='main'){S.dv={v:'main'};}if(nb.dataset.tab==='quran'&&S.tab==='quran'&&!$('qRead').hidden)return closeSurah();return go(nb.dataset.tab)}
   if(e.target.closest('.cityBtn'))return openCity();
-  if(e.target.closest('#sbox')){S.dv={v:'main'};go('doa');setTimeout(()=>$('doaQ')?.focus(),50);return}
+  if(e.target.closest('[data-hbtop]')){scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('#sbox,[data-sbox]')){S.dv={v:'main'};go('doa');setTimeout(()=>$('doaQ')?.focus(),50);return}
   if(e.target.closest('#hNext')){hOff++;return renderHadits()}
   const sv=e.target.closest('[data-svc]');if(sv){const x=SVC[+sv.dataset.svc];
     if(x.go==='hadits')return $('hadits').scrollIntoView({behavior:'smooth',block:'center'});
@@ -3298,7 +3308,7 @@ document.addEventListener('click',async e=>{
 });
 {const v=$('vstrip');if(v)v.innerHTML=vStrip()}loadVideos();adzFromUrl();
 document.addEventListener('click',e=>{if(e.target.closest('[data-seevid]')){S.tMode='video';save();go('tips')}});
-addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>8),{passive:true});
+addEventListener('scroll',()=>{document.body.classList.toggle('scrolled',scrollY>8);const b=$('band'),on=S.tab==='beranda'&&b&&scrollY>b.offsetHeight-40;if(document.body.classList.contains('hbon')!==on){document.body.classList.toggle('hbon',on);const hb=$('hbub');hb.setAttribute('aria-hidden',!on);hb.querySelectorAll('button').forEach(x=>x.tabIndex=on?0:-1)}},{passive:true});
 {let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)<6)return;const B=document.body;if(d>0&&y>80)B.classList.add('navhide');else if(d<0||y<=80)B.classList.remove('navhide');ly=y},{passive:true});addEventListener('hashchange',()=>{document.body.classList.remove('navhide');ly=scrollY})}
 renderInstallCard();try{renderHomePromos()}catch(e){}setTimeout(()=>{try{pushMaybe()}catch(e){}},3000);
 const H0=location.hash.slice(1);
