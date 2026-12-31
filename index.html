@@ -940,7 +940,6 @@ nav button.on svg{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
 </div>
 
 <script src="config.js?v=6"></script>
-<script src="vendor/supabase.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -1195,7 +1194,7 @@ function prayer(date,lat,lng,tz){
 }
 const hm=m=>String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 
-function hijri(d0){const d=new Date(d0.getTime()+(S.set.hj||0)*864e5);try{return new Intl.DateTimeFormat('id-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d).replace(/\s?(H|AH)$/,'')+' H'}catch(e){return''}}
+let HIF=null;function hijri(d0){const d=new Date(d0.getTime()+(S.set.hj||0)*864e5);try{return (HIF||(HIF=new Intl.DateTimeFormat('id-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}))).format(d).replace(/\s?(H|AH)$/,'')+' H'}catch(e){return''}}
 
 /* ---------- Render: home ---------- */
 function cityNow(){
@@ -1326,7 +1325,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-dzinvite]'))re
 /* Statistik anonim: ID acak per perangkat (tanpa nama/email), satu catatan per hari per item */
 const DID=(()=>{let d='';try{d=localStorage.getItem('si_did')||''}catch(e){}if(!/^[a-z0-9]{8,40}$/.test(d)){d=Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(36)).join('').slice(0,24);try{localStorage.setItem('si_did',d)}catch(e){}}return d})();
 const jktDay=()=>new Date(Date.now()+7*36e5).toISOString().slice(0,10);
-function hit(kind,v){try{if(!SB||!DID)return;const day=jktDay();let h={};try{h=JSON.parse(localStorage.getItem('si_hits')||'{}')}catch(e){}if(h.d!==day)h={d:day,k:[]};const k=kind+':'+v;if(h.k.includes(k))return;h.k.push(k);localStorage.setItem('si_hits',JSON.stringify(h));
+function hit(kind,v){try{if(!SB){(window.HQ=window.HQ||[]).push([kind,v]);return}if(!DID)return;const day=jktDay();let h={};try{h=JSON.parse(localStorage.getItem('si_hits')||'{}')}catch(e){}if(h.d!==day)h={d:day,k:[]};const k=kind+':'+v;if(h.k.includes(k))return;h.k.push(k);localStorage.setItem('si_hits',JSON.stringify(h));
   SB.from('hits').insert({did:DID,kind,v}).then(r=>{if(r.error&&r.error.code!=='23505'){h.k=h.k.filter(x=>x!==k);localStorage.setItem('si_hits',JSON.stringify(h))}})}catch(e){}}
 const openMode=()=>NATIVE?'android':isStandalone()?'pwa':'browser';
 setTimeout(()=>{hit('open',openMode());try{const c=CITY();if(c&&c[0])hit('city',String(c[0]).split(',')[0].trim().slice(0,30));const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;if(tz)hit('tz',tz.slice(0,30));hit('lang',window.SI_LANG||'id')}catch(e){}},1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hit('open',openMode())});
@@ -2372,7 +2371,7 @@ function renderWall(){const w=$('dWall');if(w)w.innerHTML=wallHTML();const a=$('
 /* ---------- Akun: login, daftar, tamu, sinkron (Supabase) ---------- */
 const CFG=window.SEMENIT_CONFIG||{};
 let SB=null,USER=null,AUTHMODE='masuk',syncT=0,syncing=false;
-try{if(CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}})}catch(e){SB=null}
+function initSB(){try{if(!SB&&CFG.supabaseUrl&&CFG.supabaseAnonKey&&window.supabase)SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,detectSessionInUrl:true,flowType:'pkce'}})}catch(e){SB=null}}
 const REDIR=()=>location.origin+location.pathname;
 const uName=u=>u?(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||(u.email||'').split('@')[0]||'Pengguna':'';
 const IGOOG='<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3A12 12 0 1 1 24 12a11.9 11.9 0 0 1 8.4 3.3l5.7-5.7A20 20 0 1 0 44 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8A12 12 0 0 1 24 12a11.9 11.9 0 0 1 8.4 3.3l5.7-5.7A20 20 0 0 0 6.3 14.7z"/><path fill="#4CAF50" d="M24 44a19.9 19.9 0 0 0 13.4-5.2l-6.2-5.2A12 12 0 0 1 12.7 28l-6.5 5A20 20 0 0 0 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>';
@@ -2978,7 +2977,9 @@ function moreGo(k){
 const FEAT=[['Ramadhan','ramadhan','puasa imsak imsakiyah sahur berbuka tarawih lailatul qadar ramadan fasting suhoor iftar'],['Kalender & puasa sunnah','kalender','kalender hijriah tanggal puasa sunnah senin kamis ayyamul bidh arafah asyura syawal calendar hijri fast'],['Kalkulator zakat','zakat','zakat fitrah mal emas perak nisab beras zakah charity gold silver'],['Target khatam','khatam','khatam target tilawah quran goal'],['Jadwal sholat','sholat','sholat shalat jadwal waktu adzan azan subuh dzuhur ashar maghrib isya rawatib prayer times salah'],['Arah Kiblat','kiblat','kiblat qibla kompas qibla compass'],['Masjid Terdekat','masjid','masjid mushola musholla terdekat mosque nearby'],['Tasbih','tasbih','tasbih hitung counter'],['Haji & Umrah','haji','haji umrah umroh tawaf sai ihram manasik hajj umrah'],['Live','live','live makkah madinah siaran haram nabawi mecca medina'],['Video Kisah','video','video kisah nabi animasi stories prophets'],['Tips Salaf','tips','tips atsar salaf nasihat advice'],['Ganti Kota','city','kota lokasi pindah city location'],['Donasi','donasi','donasi infaq dukung donate support'],['Pengaturan','profil','pengaturan notifikasi tema gelap akun settings theme dark'],['Bahasa','lang','bahasa language english arab melayu jepang language']];
 const sNorm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
 /* ===== Ramadhan & target khatam ===== */
-function hjP(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}).formatToParts(new Date(d.getTime()+(S.set.hj||0)*864e5)),g=t=>parseInt((p.find(x=>x.type===t)||{}).value);return {d:g('day'),m:g('month'),y:g('year')}}catch(e){return null}}
+let HJF=null;const HJC=new Map();
+function hjP(d){const ck=Math.floor(d.getTime()/864e5)+'|'+(S.set.hj||0);const cv=HJC.get(ck);if(cv)return cv;const r=hjP0(d);if(r){if(HJC.size>3000)HJC.clear();HJC.set(ck,r)}return r}
+function hjP0(d){try{const p=(HJF||(HJF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'}))).formatToParts(new Date(d.getTime()+(S.set.hj||0)*864e5)),g=t=>parseInt((p.find(x=>x.type===t)||{}).value);return {d:g('day'),m:g('month'),y:g('year')}}catch(e){return null}}
 const dAdd=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
 const dFmt=(d,o)=>d.toLocaleDateString('id-ID',o||{weekday:'long',day:'numeric',month:'long'});
 let RMC=null;
@@ -3371,7 +3372,10 @@ if(H0==='pasang')setTimeout(()=>openInstall(),400);
 if(H0==='bagikan')setTimeout(()=>shareAsk(),600);
 /* Deep link dari halaman statis: ?s=nomor surat (&a=ayat) membuka surat itu langsung */
 {const q=new URLSearchParams(location.search),sn=+q.get('s'),sa=+q.get('a')||0;if(sn>=1&&sn<=114){setTimeout(()=>{try{go('quran');openSurah(sn,sa);history.replaceState(history.state,'',location.pathname+'#quran')}catch(e){}},350)}}
-if(SB){SB.auth.onAuthStateChange((ev,ss)=>{setTimeout(()=>onAuth(ev,ss),0)});SB.auth.getSession().then(r=>onAuth('INIT',r.data&&r.data.session))}
+function sbReady(){initSB();if(!SB)return;SB.auth.onAuthStateChange((ev,ss)=>{setTimeout(()=>onAuth(ev,ss),0)});SB.auth.getSession().then(r=>onAuth('INIT',r.data&&r.data.session));
+  const q=window.HQ||[];window.HQ=[];q.forEach(([k,v])=>hit(k,v));if(S.tab==='auth')renderAuth();if(S.tab==='profil')renderProfile();try{pushMaybe()}catch(e){}}
+/* Supabase (221 KB) dimuat setelah tampilan pertama, supaya aplikasi terbuka lebih cepat */
+{const sc=document.createElement('script');sc.src='vendor/supabase.min.js';sc.async=true;sc.onload=sbReady;(/[?&]code=/.test(location.search)?document.head:document.body).appendChild(sc)}
 if(!S.onb){S.onb=1;save()}if(S.tab==='auth'&&H0!=='auth'&&!/[?&]code=/.test(location.search))go('beranda');
 if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
   const had=!!navigator.serviceWorker.controller;let reloading=false;
