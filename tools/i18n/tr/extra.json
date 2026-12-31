@@ -1612,5 +1612,35 @@
 "Tidak dijumpai.",
 "لا توجد نتائج.",
 "見つかりません。"
+],
+"Dari galeri": [
+"From gallery",
+"Dari galeri",
+"من المعرض",
+"ギャラリーから"
+],
+"Samarkan foto (blur)": [
+"Blur photo",
+"Kaburkan foto (blur)",
+"تمويه الصورة",
+"写真をぼかす"
+],
+"Ganti foto": [
+"Change photo",
+"Tukar foto",
+"تغيير الصورة",
+"写真を変更"
+],
+"Pilih foto tanpa makhluk bernyawa, seperti alam, bangunan, atau benda. Foto hanya diproses di HP-mu, tidak di-upload.": [
+"Choose a photo without living beings, such as nature, buildings, or objects. The photo is processed only on your phone and never uploaded.",
+"Pilih foto tanpa makhluk bernyawa, seperti alam, bangunan atau objek. Foto hanya diproses di telefonmu, tidak dimuat naik.",
+"اختر صورة خالية من ذوات الأرواح، كالطبيعة أو المباني أو الأشياء. تُعالَج الصورة على هاتفك فقط ولا تُرفع.",
+"生き物が写っていない写真（自然、建物、物など）を選んでください。写真はスマホ内だけで処理され、アップロードされません。"
+],
+"Foto tidak bisa dibuka": [
+"Couldn't open the photo",
+"Foto tidak dapat dibuka",
+"تعذّر فتح الصورة",
+"写真を開けませんでした"
 ]
 }
