@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<script src="i18n/core.js?v=10"></script>
+<script src="i18n/core.js?v=11"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Semenit Islam · Al-Qur'an, Dzikir, Doa Sesuai Sunnah</title>
 <meta name="description" content="Semenit Islam: Al-Qur'an 114 surat dengan latin dan murottal, jadwal sholat, dzikir pagi petang, doa harian dengan sumber hadits, dan tips salaf. Gratis tanpa iklan.">
@@ -227,6 +227,22 @@ body.hbon .hbub{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 html[dir=rtl] .hbub .hbm{text-align:right}html[dir=rtl] .hbub #hbubT em{margin-left:0;margin-right:8px}
 @media (prefers-reduced-motion:reduce){.hbub{transition:opacity .2s}}
 .view#v-beranda>#atsr,.view#v-beranda>#amal,.view#v-beranda>#vstrip,.view#v-beranda>#lvHome{content-visibility:auto;contain-intrinsic-size:auto 320px}
+.strow{display:flex;gap:14px;overflow-x:auto;margin:16px -16px 0;padding:2px 16px 4px;scrollbar-width:none}.strow::-webkit-scrollbar{display:none}
+.stc{flex:none;width:72px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink)}.stc small{font-size:12px;font-weight:600;max-width:72px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stc>.stb{flex:none;width:70px;height:70px;min-height:0;aspect-ratio:1;box-sizing:border-box;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#0e9f6e,#e0af52,#f76707,#0e9f6e);display:grid;place-items:center}.stc.seen .stb{background:var(--line)}
+.stb>.sti{width:62px;height:62px;}.sti{border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 2px var(--bg)}.stc.mk .stb{background:none;border:2px dashed var(--line)}.stc.mk .sti{background:var(--soft);color:var(--acct);box-shadow:none}
+.sti.sm{width:34px;height:34px;box-shadow:none;flex:none}
+body.stvon{overflow:hidden}
+#stv{position:fixed;inset:0;z-index:300;background:linear-gradient(160deg,var(--b1),var(--b2));color:#fff;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none;animation:stin .22s ease}
+@keyframes stin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.stvbar{display:flex;gap:4px}.stvbar span{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}.stvbar i{display:block;height:100%;background:#fff}
+.stvh{display:flex;align-items:center;gap:10px;margin-top:12px;position:relative;z-index:2}.stvh b{font-size:15px}.stvh small{opacity:.8;font-size:13px;font-weight:600}.stx{margin-left:auto;width:42px;height:42px;border:0;border-radius:50%;background:rgba(0,0,0,.2);color:#fff;font-size:30px;line-height:1;display:grid;place-items:center;padding:0 0 3px}
+.stvc{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 6px;overflow:auto}.stvk{align-self:flex-start;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.18);font-size:13px;font-weight:800;letter-spacing:.3px}
+.stvc h3{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.3px}.stvc .ar{font-size:calc(var(--arz,1)*28px);line-height:2;text-align:center;padding:14px 8px;border-radius:20px;background:rgba(0,0,0,.14)}.stvc p{margin:0;font-size:17px;line-height:1.6}.stvc p.bd{font-size:18px}#stv .stvc .src{color:#ffe08a;font-weight:700;font-size:14px;background:none;padding:0;border:0;display:block}
+.stvf{display:flex;gap:10px;position:relative;z-index:2}.stvb{flex:1;min-height:50px;border:0;border-radius:16px;background:rgba(255,255,255,.18);color:#fff;font-weight:800;font-size:15px}.stvb.pr{background:#fff;color:#14231c}
+.stvl,.stvr{position:absolute;top:90px;bottom:90px;border:0;background:none;padding:0}.stvl{left:0;width:32%}.stvr{right:0;width:68%}
+html[dir=rtl] .stvl{left:auto;right:0}html[dir=rtl] .stvr{right:auto;left:0}
+@media (prefers-reduced-motion:reduce){#stv{animation:none}}
 .sgh{font-size:12.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.4px;margin:16px 4px 8px}.grp .it .snum{width:32px;height:32px;border-radius:10px;background:var(--accs);color:var(--acct);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}.grp .it .sar{font-family:var(--arf,inherit);font-size:20px;color:var(--acct)}
 .zmini{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 16px;border:0;border-radius:18px;background:var(--ink);color:var(--card);text-align:left;font-size:13px;font-weight:600;box-shadow:0 8px 24px -8px rgba(0,0,0,.35)}.zmini b{font-size:17px;white-space:nowrap}
 .zbig{margin-top:12px;padding:12px;border-radius:14px;background:var(--acc);color:#fff}.zbig small{font-size:12.5px;font-weight:700;opacity:.9}.zbig b{display:block;font-size:26px}
@@ -247,6 +263,7 @@ html[dir=rtl] .hlast{text-align:right}
   <div id="rmdHome"></div>
   <div id="homeLast"></div>
   <div class="svc" id="svc"></div>
+  <div class="strow" id="stRow" aria-label="Story harian"></div>
   <div class="ban" id="hadits"></div>
   <button class="donb" id="donb" data-godon><span><small>Infaq dakwah</small><b>Bantu Semenit Islam hadir di App Store dan Play Store</b></span><em>Dukung</em></button>
   <div id="instCard"></div>
@@ -1916,6 +1933,7 @@ async function storyDraw(d,tpl){
   c.textBaseline='alphabetic';
   c.fillStyle=C.ink;c.font=`800 64px ${UF}`;const tl=wrap(c,d.title,W-160).slice(0,2);tl.forEach((l,i)=>c.fillText(l,80,390+i*74));
   let y=390+tl.length*74+40;
+  if(d.note){c.font=`italic 600 40px ${UF}`;c.fillStyle=C.sub;const nl=wrap(c,d.note,W-160).slice(0,2);nl.forEach((l,i)=>c.fillText(l,80,y+10+i*52));y+=nl.length*52+30}
   /* text panel: fit */
   const PX=80,PW=W-160,inner=PW-100,maxH=1500-y-40;
   let as=92,ts=40,al,tlines;
@@ -3110,6 +3128,82 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-rmrem]')){S.psub='amal';go('profil');renderProfile();return}
 });
 RMOK=1;try{renderRmdHome();renderHomeLast()}catch(e){}
+/* ===== Story harian Semenit Islam (di bawah menu beranda) ===== */
+const SVI={hadits:'<path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h4"/>',doa:'<path d="M8 13V6a2 2 0 0 1 4 0v5M12 11V5a2 2 0 0 1 4 0v8c0 4-2 7-6 7s-6-3-6-6v-2a2 2 0 0 1 4 0"/>',salaf:'<path d="M4 19V8l8-4 8 4v11"/><path d="M9 19v-5h6v5"/>',dzikir:'<circle cx="12" cy="5" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="7" cy="15" r="2"/><circle cx="7" cy="9" r="2"/>',tips:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',rmd:'<path d="M15 4a8 8 0 1 0 5 13A7 7 0 0 1 15 4z"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
+const svgI=(k,w)=>`<svg viewBox="0 0 24 24" width="${w||26}" height="${w||26}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SVI[k]}</svg>`;
+const dayN=()=>{const n=cityNow();return Math.floor(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12)/864e5)};
+function stGroups(){
+  const n=dayN(),G=[],hr=cityNow().getHours();
+  {const k=hIdx(),x=HADITS[k];G.push({id:'hadits',n:'Hadits',bg:['#1f4d3a','#2f7a58'],ic:'hadits',s:[{kind:'Hadits hari ini',ar:x.ar,tr:x.tr,src:x.src}],share:()=>openStory({kind:'Hadits',title:'Hadits hari ini',ar:x.ar,tr:x.tr,src:x.src,font:'naskh',stats:[['Hadits','#'+(k+1)],['Koleksi',HADITS.length+' hadits']]})})}
+  {const L=DALL.filter(d=>d.ar&&d.tr&&d.ar.length<420),d=L[n%L.length];G.push({id:'doa',n:'Doa',bg:['#5f3dc4','#845ef7'],ic:'doa',s:[{kind:'Doa hari ini',title:d.t,ar:d.ar,tr:d.tr,src:d.src}],open:{a:`data-dopen="${d.id}" data-dk="${d.k}"`,l:'Buka doa'},share:()=>openStory({kind:'Doa',title:d.t,ar:d.ar,tr:d.tr,src:d.src,font:'naskh'})})}
+  {const m=hr<11?'pagi':hr>=14&&hr<19?'petang':'';if(m){const ar=m==='pagi'?'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ':'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ',tr=m==='pagi'?'Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah.':'Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah.';
+    G.push({id:'dz'+m,n:'Dzikir',bg:['#1864ab','#4dabf7'],ic:'dzikir',s:[{kind:m==='pagi'?'Dzikir pagi':'Dzikir petang',ar,tr,src:'HR. Muslim 2723'}],open:{a:`data-go="dzikir" data-dzm="${m}"`,l:m==='pagi'?'Mulai dzikir pagi':'Mulai dzikir petang'}})}}
+  {const x=ATSAR[n%ATSAR.length],s=[{kind:'Nasihat salaf',title:x.w,ar:x.ar,tr:x.tr,src:x.src}];if(x.tip)s.push({kind:'Amalkan',title:x.w,body:x.tip});G.push({id:'salaf',n:'Salaf',bg:['#862e9c','#cc5de8'],ic:'salaf',s,share:()=>openStory({kind:'Nasihat salaf',title:x.w,ar:x.ar,tr:x.tr,src:x.src,font:'naskh'})})}
+  {const t=TIPS[n%TIPS.length],s=[{kind:'Tips',title:t.title,body:t.hook}].concat((t.s||[]).slice(0,4).map((p,i)=>({kind:p.h,ar:p.ar,body:p.ar?'':p.b,tr:p.ar?p.b:'',src:p.src})));G.push({id:'tips',n:'Tips',bg:['#e8590c','#ffa94d'],ic:'tips',s,open:{a:'data-go="tips"',l:'Lihat semua tips'}})}
+  {const r=rmd();if(!r.none&&(r.on||r.left<=60)){const x=RMHD[(r.on?r.day:r.left)%RMHD.length];G.splice(1,0,{id:'rmd',n:'Ramadhan',bg:['#163a2c','#e0af52'],ic:'rmd',s:[{kind:r.on?'Hari ke-'+r.day+' Ramadhan':r.left+' hari menuju Ramadhan',title:x.t,ar:x.ar,tr:x.tr,src:x.src}],open:{a:'data-go="ramadhan"',l:'Buka halaman Ramadhan'},share:()=>rmStory()})}}
+  return G;
+}
+const stSeenK=()=>'s'+dayN();
+function stSeen(id){return ((S.stSeen||{})[stSeenK()]||[]).includes(id)}
+function stMark(id){const k=stSeenK();S.stSeen={[k]:[...new Set([...((S.stSeen||{})[k]||[]),id])]};save()}
+function renderStRow(){const el=$('stRow');if(!el)return;const G=stGroups();
+  el.innerHTML=`<button class="stc mk" data-stmake><span class="stb"><span class="sti">${svgI('plus',24)}</span></span><small>Buat story</small></button>`+
+   G.sort((a,b)=>stSeen(a.id)-stSeen(b.id)).map(g=>`<button class="stc${stSeen(g.id)?' seen':''}" data-stg="${g.id}"><span class="stb"><span class="sti" style="background:linear-gradient(135deg,${g.bg[0]},${g.bg[1]})">${svgI(g.ic)}</span></span><small>${g.n}</small></button>`).join('');}
+/* --- penampil --- */
+let SV=null;
+function stOpen(id){const G=stGroups().sort((a,b)=>stSeen(a.id)-stSeen(b.id));let gi=G.findIndex(g=>g.id===id);if(gi<0)gi=0;
+  let ov=$('stv');if(!ov){ov=document.createElement('div');ov.id='stv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');document.body.appendChild(ov)}
+  SV={G,gi,si:0,t0:0,el:0,paused:false,raf:0};document.body.classList.add('stvon');history.pushState({stv:1},'');stShow();}
+function stDur(sl){const L=((sl.tr||'')+(sl.body||'')+(sl.ar||'')).length;return Math.min(16000,5000+L*45)}
+function stShow(){const {G,gi,si}=SV,g=G[gi],sl=g.s[si],ov=$('stv');stMark(g.id);
+  ov.style.setProperty('--b1',g.bg[0]);ov.style.setProperty('--b2',g.bg[1]);
+  ov.innerHTML=`<div class="stvbar">${g.s.map((_,i)=>`<span><i style="width:${i<si?100:0}%"></i></span>`).join('')}</div>
+   <div class="stvh"><span class="sti sm" style="background:linear-gradient(135deg,${g.bg[0]},${g.bg[1]})">${svgI(g.ic,18)}</span><b>Semenit Islam</b><small>${g.n}</small><button class="stx" data-stx aria-label="Tutup"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+   <div class="stvc"><div class="stvk">${esc(sl.kind)}</div>${sl.title?`<h3>${esc(sl.title)}</h3>`:''}${sl.ar?`<div class="ar">${sl.ar}</div>`:''}${sl.tr?`<p>“${esc(sl.tr)}”</p>`:''}${sl.body?`<p class="bd">${esc(sl.body)}</p>`:''}${sl.src?`<span class="src">${esc(sl.src)}</span>`:''}</div>
+   <div class="stvf">${g.share?`<button class="stvb" data-stshare>${ISHARE2}Bagikan</button>`:''}${g.open?`<button class="stvb pr" data-stgo ${g.open.a}>${esc(g.open.l)}</button>`:''}</div>
+   <button class="stvl" data-stp aria-label="Sebelumnya"></button><button class="stvr" data-stn aria-label="Berikutnya"></button>`;
+  SV.dur=stDur(sl);SV.el=0;SV.t0=performance.now();cancelAnimationFrame(SV.raf);stTick();}
+function stTick(){if(!SV)return;const now=performance.now();if(!SV.paused)SV.el+=now-SV.t0;SV.t0=now;const p=Math.min(1,SV.el/SV.dur),b=$('stv').querySelectorAll('.stvbar i')[SV.si];if(b)b.style.width=(p*100)+'%';if(p>=1)return stNext();SV.raf=requestAnimationFrame(stTick)}
+function stNext(){const g=SV.G[SV.gi];if(SV.si<g.s.length-1){SV.si++;return stShow()}if(SV.gi<SV.G.length-1){SV.gi++;SV.si=0;return stShow()}stClose()}
+function stPrev(){if(SV.si>0){SV.si--;return stShow()}if(SV.gi>0){SV.gi--;SV.si=0;return stShow()}SV.el=0;stShow()}
+function stClose(fromPop){if(!SV)return;cancelAnimationFrame(SV.raf);SV=null;const ov=$('stv');if(ov)ov.remove();document.body.classList.remove('stvon');renderStRow();if(!fromPop&&history.state&&history.state.stv)history.back()}
+addEventListener('popstate',()=>{if(SV)stClose(true)});
+document.addEventListener('keydown',e=>{if(!SV)return;if(e.key==='Escape')stClose();if(e.key==='ArrowRight')stNext();if(e.key==='ArrowLeft')stPrev()});
+document.addEventListener('pointerdown',e=>{if(SV&&e.target.closest('#stv')&&!e.target.closest('button.stvb,.stx')){SV.paused=true;SV.pd=performance.now();SV.py=e.clientY}});
+document.addEventListener('pointerup',e=>{if(!SV)return;SV.paused=false;SV.t0=performance.now();if(SV.py!=null&&e.clientY-SV.py>90){SV.py=null;return stClose()}SV.py=null;SV.held=SV.pd&&performance.now()-SV.pd>350});
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-stg]');if(g)return stOpen(g.dataset.stg);
+  if(e.target.closest('[data-stmake]'))return stMake();
+  if(!SV)return;
+  if(e.target.closest('[data-stx]'))return stClose();
+  if(e.target.closest('[data-stshare]')){const f=SV.G[SV.gi].share;stClose();return setTimeout(f,250)}
+  const go_=e.target.closest('[data-stgo]');if(go_){const dzm=go_.dataset.dzm;stClose();if(dzm){S.dzm=dzm;save()}return}
+  if(SV.held){SV.held=false;return}
+  if(e.target.closest('[data-stn]'))return stNext();
+  if(e.target.closest('[data-stp]'))return stPrev();
+},true);
+/* --- pembuat story pengguna (dari konten terverifikasi) --- */
+function stMake(){let tp='doa',q='',pick=null,note='',SC={};
+  const src=()=>SC[tp]||(SC[tp]=src0());const src0=()=>tp==='doa'?DALL.filter(d=>d.ar&&d.tr).map(d=>({t:d.t,ar:d.ar,tr:d.tr,src:d.src,kind:'Doa'})):tp==='hadits'?HADITS.map((x,i)=>({t:(x.tr||'').slice(0,60)+'…',ar:x.ar,tr:x.tr,src:x.src,kind:'Hadits'})):ATSAR.map(x=>({t:x.w+': '+x.tr.slice(0,50)+'…',ar:x.ar,tr:x.tr,src:x.src,kind:'Nasihat salaf',w:x.w}));
+  const body=()=>{if(pick)return `<div class="prose"><p><b>${esc(pick.kind)}</b> · ${esc(pick.src)}</p></div><div class="card rmc" style="margin:0 8px 12px"><div class="ar">${pick.ar}</div><p>“${esc(pick.tr)}”</p></div>
+     <label class="zf" style="padding:0 8px"><span>Kalimat pengantar (opsional)</span><span class="zi"><input id="stNoteIn" maxlength="70" placeholder="Misal: Pengingat untuk diriku" value="${esc(note)}"></span></label>
+     <div style="padding:0 8px;display:grid;gap:10px"><button class="btn" id="stmGo">Buat gambar story</button><button class="ghost" style="min-height:46px" id="stmBack">Pilih yang lain</button></div>`;
+    const L=src().filter(x=>!q||(x.t+' '+x.tr+' '+x.src).toLowerCase().includes(q)).slice(0,40);
+    return `<div class="prose"><p>Pilih bacaan dari koleksi Semenit Islam. Semua bersumber dari dalil yang jelas.</p></div>
+     <div class="chips2" style="padding:0 8px 8px">${[['doa','Doa'],['hadits','Hadits'],['salaf','Nasihat salaf']].map(([k,l])=>`<button data-stmt="${k}" class="${tp===k?'on':''}">${l}</button>`).join('')}</div>
+     <div style="padding:0 8px 8px"><span class="zi"><input id="stmQ" placeholder="Cari…" value="${esc(q)}" autocomplete="off"></span></div>
+     <div class="grp" style="margin:0 8px">${L.map((x,i)=>`<button class="it" data-stmp="${src().indexOf(x)}"><span class="tx">${esc(x.t)}<small>${esc(x.src)}</small></span>${CHEV}</button>`).join('')||'<p class="small" style="padding:14px">Tidak ditemukan.</p>'}</div>`};
+  openSheet({title:'Buat story',html:`<div id="stmS">${body()}</div>`,mount:r=>{
+    const re=()=>{$('stmS').innerHTML=body()};
+    r.onclick=e=>{const t=e.target.closest('[data-stmt]');if(t){tp=t.dataset.stmt;q='';return re()}
+      const p=e.target.closest('[data-stmp]');if(p){pick=src()[+p.dataset.stmp];return re()}
+      if(e.target.closest('#stmBack')){pick=null;return re()}
+      if(e.target.closest('#stmGo')){note=($('stNoteIn')||{}).value||'';closeSheet();setTimeout(()=>openStory({kind:pick.kind,title:pick.kind==='Doa'?pick.t:pick.kind==='Nasihat salaf'?pick.w:'Hadits',ar:pick.ar,tr:pick.tr,src:pick.src,font:'naskh',note:note.trim()}),250)}};
+    r.oninput=e=>{if(e.target.id==='stmQ'){q=e.target.value.toLowerCase();const pos=e.target.selectionStart;re();const i=$('stmQ');i.focus();i.setSelectionRange(pos,pos)}}}});
+}
+try{renderStRow()}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!SV)try{renderStRow()}catch(e){}});
+
 /* ===== Kalender Hijriah & puasa sunnah ===== */
 const HMN=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab',"Sya'ban",'Ramadhan','Syawal',"Dzulqa'dah",'Dzulhijjah'];
 const PS={

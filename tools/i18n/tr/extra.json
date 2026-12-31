@@ -1504,5 +1504,113 @@
 "Kongsi sekarang",
 "شارك الآن",
 "今すぐシェア"
+],
+"Story harian": [
+"Daily stories",
+"Story harian",
+"قصص يومية",
+"デイリーストーリー"
+],
+"Buat story": [
+"Create story",
+"Buat story",
+"أنشئ قصة",
+"ストーリー作成"
+],
+"Salaf": [
+"Salaf",
+"Salaf",
+"السلف",
+"サラフ"
+],
+"Doa hari ini": [
+"Dua of the day",
+"Doa hari ini",
+"دعاء اليوم",
+"今日のドゥアー"
+],
+"Amalkan": [
+"Put it into practice",
+"Amalkan",
+"طبّق",
+"実践しよう"
+],
+"Buka doa": [
+"Open dua",
+"Buka doa",
+"افتح الدعاء",
+"ドゥアーを開く"
+],
+"Mulai dzikir pagi": [
+"Start morning adhkar",
+"Mula zikir pagi",
+"ابدأ أذكار الصباح",
+"朝のズィクルを始める"
+],
+"Mulai dzikir petang": [
+"Start evening adhkar",
+"Mula zikir petang",
+"ابدأ أذكار المساء",
+"夕方のズィクルを始める"
+],
+"Lihat semua tips": [
+"See all tips",
+"Lihat semua tip",
+"عرض كل النصائح",
+"すべてのヒントを見る"
+],
+"Sebelumnya": [
+"Previous",
+"Sebelumnya",
+"السابق",
+"前へ"
+],
+"Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah.": [
+"We have reached the morning and the dominion belongs to Allah; all praise is for Allah.",
+"Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah.",
+"",
+"朝を迎えました。主権はアッラーのもの、すべての称賛はアッラーに。"
+],
+"Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah.": [
+"We have reached the evening and the dominion belongs to Allah; all praise is for Allah.",
+"Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah.",
+"",
+"夕方を迎えました。主権はアッラーのもの、すべての称賛はアッラーに。"
+],
+"Pilih bacaan dari koleksi Semenit Islam. Semua bersumber dari dalil yang jelas.": [
+"Pick a text from the Semenit Islam collection. Everything comes with a clear source.",
+"Pilih bacaan daripada koleksi Semenit Islam. Semuanya bersumberkan dalil yang jelas.",
+"اختر نصًا من مجموعة سمنيت إسلام، وكلها بأدلة واضحة.",
+"セメニット・イスラームのコレクションから選んでください。すべて出典が明確です。"
+],
+"Kalimat pengantar (opsional)": [
+"Intro line (optional)",
+"Ayat pengantar (pilihan)",
+"جملة تمهيدية (اختياري)",
+"ひとこと（任意）"
+],
+"Misal: Pengingat untuk diriku": [
+"e.g. A reminder for myself",
+"Contoh: Peringatan untuk diriku",
+"مثال: تذكير لنفسي",
+"例：自分への戒めとして"
+],
+"Buat gambar story": [
+"Create story image",
+"Buat gambar story",
+"أنشئ صورة القصة",
+"ストーリー画像を作成"
+],
+"Pilih yang lain": [
+"Pick another",
+"Pilih yang lain",
+"اختر غيره",
+"別のものを選ぶ"
+],
+"Tidak ditemukan.": [
+"Not found.",
+"Tidak dijumpai.",
+"لا توجد نتائج.",
+"見つかりません。"
 ]
 }
