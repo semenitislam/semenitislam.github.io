@@ -183,7 +183,7 @@ body:has(#pesan:not([hidden])) #spanduk{top:calc(258px + var(--t))}
 @media(prefers-reduced-motion:reduce){#mulai:disabled::after{animation:none}}
 </style>
 <script>addEventListener('error',e=>{const b=document.getElementById('mulai');if(b&&b.disabled&&(e.message||e.target.tagName=='SCRIPT')){b.disabled=false;b.textContent='Gagal memuat, coba lagi';b.onclick=()=>location.reload()}},true)</script>
-<script src="../vendor/three-0.160.0.min.js"></script>
+<script src="../vendor/three-0.160.0-tawaf.min.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),TAU=Math.PI*2,{sin,cos,PI,min,max,abs,floor}=Math,hypot=(a,b=0,c=0)=>Math.sqrt(a*a+b*b+c*c);
@@ -2206,7 +2206,7 @@ function panelUm(){buka(`<h2>Mode online</h2><p id="umS"></p><ul class="orang"><
  for(const[id,p]of TM){const l=document.createElement('li'),s=document.createElement('span'),b=document.createElement('button');s.textContent=p.n;b.textContent='Sembunyikan';b.onclick=()=>{UM.sembunyi.add(id);hapusTeman(id);panelUm()};l.append(s,b);ul.append(l)}
  K.querySelectorAll('[data-kt]').forEach(b=>{b.textContent=KATA[b.dataset.kt];b.onclick=()=>{if(S.t<(UM.jk||0))return;UM.jk=S.t+2;ON.kata=+b.dataset.kt;ON.nk=(ON.nk%9999)+1;kirim(true);tutup();pesan(`Kamu: ${KATA[ON.kata]}`,2500)}});klik('lanjut',tutup);klik('umT',()=>panelBareng('',true));klik('umF',()=>{tutup();setUm(false)})}
 // salinan di perangkat supaya game bisa dibuka tanpa internet
-let SLN=0;async function cekSalinan(){try{SLN=!!(window.caches&&await caches.match(new URL('./',location.href).href)&&await caches.match(new URL('../vendor/three-0.160.0.min.js',location.href).href))}catch(e){SLN=0}}
+let SLN=0;async function cekSalinan(){try{SLN=!!(window.caches&&await caches.match(new URL('./',location.href).href)&&await caches.match(new URL('../vendor/three-0.160.0-tawaf.min.js',location.href).href))}catch(e){SLN=0}}
 klik('bareng',()=>panelBareng());klik('barengA',()=>panelBareng());addEventListener('pagehide',()=>{if(ON.ok)try{ON.ch.send({type:'broadcast',event:'p',payload:{i:ON.id,u:1}})}catch(e){}});
 {const k=rapikan(new URLSearchParams(location.search).get('ruang'));if(k.length==6)setTimeout(()=>{if(S.mode=='awal')panelBareng(k)},400)}
 // ---------- UMROHKU: langkah berikutnya selalu jelas ----------
@@ -4082,7 +4082,7 @@ const BYr={};function bayangBenda(lewati,akar=W,rg=''){const L=[],v=new T.Vector
  const jl=o=>{if(lewati.has(o)||o.userData.tt||!o.visible&&o.parent===W&&o.isMesh)return;if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M4);cek(o.geometry,Mw.multiplyMatrices(o.matrixWorld,M4))}return}if(o.isMesh&&!Array.isArray(o.material)&&!o.material.transparent)cek(o.geometry,o.matrixWorld);for(const c of o.children)jl(c)};if(!rg)W.updateMatrixWorld(true);jl(akar);
  if(!rg)for(const[u,w,a,b]of KAKI)if(w<0&&abs(u)<12.6){const[x,z]=dariH(u,w);L.push([x,min(3.78,.42*(floor((tinggiH(x,z)-.2)/.42+.01)+1))+.2,z,qH,a,b,.6,.6])}else{const[x,z]=dariH(u,w);L.push([x,.1,z,qH,a,b,.7,a/b>1.3||b/a>1.3?-.62:.62])}
  if(!rg)L.push([0,DL+.06,0,PI/4,6.6,7.3,2.6,-.7]);if(!L.length)return 0;const B=BYm(L.length);BYr[rg]=B.o;for(const q of L)tulisB(B,...q);kirimB(B);return L.length}
-(async()=>{try{if(!('serviceWorker'in navigator))return cekSalinan();await navigator.serviceWorker.register('../sw.js');await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(o=>{navigator.serviceWorker.addEventListener('controllerchange',o,{once:true});setTimeout(o,4000)});await cekSalinan();if(!SLN&&navigator.onLine!==false){for(const u of['./','../vendor/three-0.160.0.min.js','manifest.json','ikon-180.png',...Object.values(SUARA)])await fetch(u);await cekSalinan()}}catch(e){}})();setInterval(()=>{const e=$('netS');if(e&&e.textContent!=stUm())e.textContent=stUm()},1000);const SHS={L:null,i:0};
+(async()=>{try{if(!('serviceWorker'in navigator))return cekSalinan();await navigator.serviceWorker.register('../sw.js');await navigator.serviceWorker.ready;if(!navigator.serviceWorker.controller)await new Promise(o=>{navigator.serviceWorker.addEventListener('controllerchange',o,{once:true});setTimeout(o,4000)});await cekSalinan();if(!SLN&&navigator.onLine!==false){for(const u of['./','../vendor/three-0.160.0-tawaf.min.js','manifest.json','ikon-180.png',...Object.values(SUARA)])await fetch(u);await cekSalinan()}}catch(e){}})();setInterval(()=>{const e=$('netS');if(e&&e.textContent!=stUm())e.textContent=stUm()},1000);const SHS={L:null,i:0};
 function daftarSh(){const ada=new Set();SHS.L=[];SHS.i=0;W.traverse(o=>{if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.material)return;const k=[].concat(o.material).map(m=>m.uuid).join()+!!o.isInstancedMesh+!!o.instanceColor+o.receiveShadow+!!o.geometry.attributes.color;if(!ada.has(k)){ada.add(k);SHS.L.push(o)}})}
 function cicilSh(ms){if(!SHS.L)daftarSh();const t=performance.now();while(SHS.i<SHS.L.length&&performance.now()-t<ms){const o=SHS.L[SHS.i++],c=o.children;o.children=[];try{R.compile(o,cam,W)}catch(e){}o.children=c}return SHS.i>=SHS.L.length}
 const siapkanSh=async()=>{while(!cicilSh(8))await new Promise(f=>setTimeout(f));};
