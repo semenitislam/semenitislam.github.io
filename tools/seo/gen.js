@@ -151,7 +151,7 @@ write('surat/index.html', page({
   desc: "Daftar lengkap 114 surat Al-Qur'an dengan teks Arab, latin, dan terjemahan Indonesia per ayat. Gratis, tanpa iklan.",
   h1: "Al-Qur'an 114 Surat: Arab, Latin & Artinya", type: 'CollectionPage',
   crumbs: [['Semenit Islam', '/'], ["Al-Qur'an", '/surat/']], alt: { lang: 'en', url: '/en/surah/' },
-  body: `<p class="lead">Pilih surat untuk membaca teks Arab, latin, dan artinya per ayat.</p><ul class="grid">${listId}</ul><div class="more"><a href="/ayat-kursi/">Ayat Kursi</a><a href="/doa/">Doa harian</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a></div>`,
+  body: `<p class="lead">Pilih surat untuk membaca teks Arab, latin, dan artinya per ayat.</p><ul class="grid">${listId}</ul><div class="more"><a href="/jadwal-sholat/">Jadwal sholat</a><a href="/ayat-kursi/">Ayat Kursi</a><a href="/doa/">Doa harian</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a></div>`,
   fab: ['/#quran', 'Buka di aplikasi →']
 }));
 const listEn = SURAH.map((s, i) => `<li><a href="/en/surah/${slugs[i]}/"><span class="no">${i + 1}</span><span><b>${esc(s[0])}</b><small>${s[3]} verses</small></span><span class="ara" lang="ar">${esc(s[2])}</span></a></li>`).join('');
@@ -203,7 +203,7 @@ write('doa/index.html', page({
   crumbs: [['Semenit Islam', '/'], ['Doa harian', '/doa/']],
   body: `<p class="lead">${all.length} doa dan dzikir dari Al-Qur'an dan hadits shahih, lengkap dengan sumbernya.</p>
 ${cats.map(c => `<h3 class="cat">${esc(c)}</h3><div class="more">${all.filter(d => d.cat === c).map(d => `<a href="/doa/${d.slug}/">${esc(d.t)}</a>`).join('')}</div>`).join('\n')}
-<div class="more"><a href="/ayat-kursi/">Ayat Kursi</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a><a href="/dzikir-setelah-sholat/">Dzikir setelah sholat</a><a href="/surat/">Al-Qur'an</a></div>`,
+<div class="more"><a href="/jadwal-sholat/">Jadwal sholat</a><a href="/ayat-kursi/">Ayat Kursi</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a><a href="/dzikir-setelah-sholat/">Dzikir setelah sholat</a><a href="/surat/">Al-Qur'an</a></div>`,
   fab: ['/#doa', 'Buka di aplikasi →']
 }));
 add(['/doa/']);
