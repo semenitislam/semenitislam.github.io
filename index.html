@@ -3486,9 +3486,13 @@ function sbReady(){initSB();if(!SB)return;SB.auth.onAuthStateChange((ev,ss)=>{se
 if(!S.onb){S.onb=1;save()}if(S.tab==='auth'&&H0!=='auth'&&!/[?&]code=/.test(location.search))go('beranda');
 if('serviceWorker' in navigator&&/^https:|localhost/.test(location.href)){
   const had=!!navigator.serviceWorker.controller;let reloading=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!reloading){reloading=true;location.reload()}});
-  navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60e3);
+  /* versi baru tidak memuat ulang saat sedang dipakai (misal tengah dzikir); dimuat ulang diam-diam saat app ke latar */
+  let pend=false;const rl=()=>{if(!reloading){reloading=true;location.reload()}};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;if(document.hidden)rl();else pend=true});
+  document.addEventListener('visibilitychange',()=>{if(pend&&document.hidden)rl()});
+  const regSW=()=>navigator.serviceWorker.register('sw.js').then(reg=>{const chk=()=>reg.update().catch(()=>{});setInterval(chk,30*60e3);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})}).catch(()=>{});
+  if(document.readyState==='complete')setTimeout(regSW,1500);else addEventListener('load',()=>setTimeout(regSW,1500),{once:true});
 }
 setInterval(()=>renderHome(true),1000);addEventListener('offline',()=>toast('Sedang offline. Jadwal sholat, doa, dzikir, dan surat yang pernah dibuka tetap bisa dipakai.'));addEventListener('online',()=>toast('Kembali online'));document.addEventListener('visibilitychange',()=>{if(!document.hidden){RHK='';renderHome()}});
 setInterval(()=>{try{if(document.visibilityState!=='visible')return;const [,lat,lng,tz]=CITY(),n=cityNow(),m=n.getHours()*60+n.getMinutes();

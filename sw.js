@@ -1,7 +1,7 @@
 /* Semenit Islam service worker: app shell offline + cache surat & audio yang sudah dibuka */
-const V='semenit-v212';
-const CORE=['./','index.html','config.js','manifest.json','vendor/supabase.min.js','icons/icon-192-v2.png','icons/icon-512-v2.png','icons/apple-touch-icon-v2.png',
- 'fonts/amiri-quran-arabic-400-normal.woff2','fonts/noto-naskh-arabic-arabic-400-normal.woff2','fonts/noto-naskh-arabic-arabic-600-normal.woff2','fonts/manrope-latin-wght-normal.woff2','audio/bsm.mp3'];
+const V='semenit-v213';
+const CORE=['index.html','config.js','manifest.json','vendor/supabase.min.js','icons/icon-192-v2.png',
+ 'fonts/amiri-quran-arabic-400-normal.woff2','fonts/noto-naskh-arabic-arabic-400-normal.woff2','fonts/noto-naskh-arabic-arabic-600-normal.woff2','fonts/manrope-latin-wght-normal.woff2'];
 const RT='semenit-rt';/* surat, terjemahan Al-Qur'an, audio & font yang sudah dibuka tetap tersimpan saat versi aplikasi naik */
 const LIM=400;
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
