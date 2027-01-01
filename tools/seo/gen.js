@@ -18,7 +18,7 @@ const CSS = `@font-face{font-family:"Amiri Quran";src:url(/fonts/amiri-quran-ara
 header{background:var(--g);color:#fff}header .w{display:flex;align-items:center;gap:10px;padding:14px 20px}header img{width:34px;height:34px;border-radius:9px}header a{color:#fff;text-decoration:none;font-weight:700}header .lang{margin-left:auto;font-weight:600;font-size:14px;opacity:.9}
 .w{max-width:760px;margin:0 auto;padding:0 20px}
 .bc{font-size:13.5px;color:var(--mute);margin:18px 0 0}.bc a{color:var(--acc);text-decoration:none}
-h1{font-size:30px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.5px}.lead{color:var(--mute);font-size:16px;margin:0 0 18px}
+h1{font-size:30px;line-height:1.2;margin:10px 0 10px;letter-spacing:-.5px}.lead{color:var(--mute);font-size:16px;margin:0 0 18px}.lead a,.f a{color:var(--acc)}
 .cta{display:flex;align-items:center;gap:14px;background:#eaf6f0;border:1px solid #cfe9dc;border-radius:18px;padding:14px 16px;margin:18px 0 24px}
 .cta b{display:block}.cta small{color:var(--mute)}.cta a{margin-left:auto;flex:none;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 18px;white-space:nowrap}
 article{border-top:1px solid var(--line);padding:20px 0}h2{font-size:20px;margin:0 0 4px}.n{display:inline-block;background:var(--soft);color:var(--acc);font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:10px}
@@ -81,10 +81,15 @@ const urls = [];
 const add = u => urls.push(u);
 
 /* ---------- Surat (ID) & Surah (EN) ---------- */
+// Ejaan yang lazim dicari orang Indonesia (slug URL tetap memakai nama internasional)
+const ID_NAME = {3:"Ali 'Imran",4:"An-Nisa'",9:'At-Taubah',17:"Al-Isra'",18:'Al-Kahfi',20:'Thaha',21:"Al-Anbiya'",26:"Asy-Syu'ara'",28:'Al-Qashash',34:"Saba'",35:'Fathir',36:'Yasin',37:'Ash-Shaffat',38:'Shad',41:'Fushshilat',42:'Asy-Syura',45:'Al-Jatsiyah',51:'Adz-Dzariyat',52:'Ath-Thur',58:'Al-Mujadilah',59:'Al-Hasyr',61:'Ash-Shaff',65:'Ath-Thalaq',74:'Al-Muddatstsir',78:"An-Naba'",83:'Al-Muthaffifin',84:'Al-Insyiqaq',86:'Ath-Thariq',88:'Al-Ghasyiyah',91:'Asy-Syams',92:'Al-Lail',93:'Adh-Dhuha',94:'Al-Insyirah',99:'Az-Zalzalah',102:'At-Takatsur',103:"Al-'Ashr",106:'Quraisy',108:'Al-Kautsar',111:'Al-Lahab'};
+const ID_MEAN = {36:'Yasin',112:'Memurnikan Keesaan Allah'};
+const idn = n => ID_NAME[n] || SURAH[n - 1][0];
 const slugs = SURAH.map(s => slug(s[0]));
 const BSM = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
 SURAH.forEach((s, i) => {
-  const n = i + 1, [name, mean, ar, ayat, makki] = s, sl = slugs[i];
+  const n = i + 1, [name, mean0, ar, ayat, makki] = s, sl = slugs[i];
+  const nid = idn(n), mean = ID_MEAN[n] || mean0, aka = nid !== name ? ` (juga ditulis ${name})` : '';
   const q = JSON.parse(fs.readFileSync(path.join(ROOT, 'q', n + '.json'), 'utf8')).v;
   const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'q', 'en', n + '.json'), 'utf8'));
   const gol = makki ? 'Makkiyah' : 'Madaniyah';
@@ -98,18 +103,19 @@ SURAH.forEach((s, i) => {
 <p class="ar" lang="ar">${esc(v[0])} ﴿${k + 1}﴾</p>
 <p class="lat">${esc(clean(v[2]))}</p>
 <p class="tr">${esc(clean(v[1]))}</p></article>`).join('\n');
-  const descId = `Bacaan Surat ${name} (${mean}) lengkap ${ayat} ayat: teks Arab, latin, dan artinya. Surat ke-${n}, golongan ${gol}. Dengarkan murottal per ayat di aplikasi Semenit Islam, gratis tanpa iklan.`;
+  const descId = `Bacaan Surat ${nid} (${mean}) lengkap ${ayat} ayat: teks Arab, latin, dan artinya. Surat ke-${n}, golongan ${gol}. Dengarkan murottal per ayat di aplikasi Semenit Islam, gratis tanpa iklan.`;
   write(`surat/${sl}/index.html`, page({
-    lang: 'id', url: idUrl, title: `Surat ${name} Arab, Latin & Artinya (${ayat} Ayat) · Semenit Islam`, desc: descId,
-    h1: `Surat ${name} (${ar}): Arab, Latin & Artinya`,
-    crumbs: [['Semenit Islam', '/'], ["Al-Qur'an", '/surat/'], [`Surat ${name}`, idUrl]],
+    lang: 'id', url: idUrl, title: `Surat ${nid} Lengkap: Arab, Latin & Artinya (${ayat} Ayat) · Semenit Islam`, desc: descId,
+    h1: `Surat ${nid} (${ar}): Arab, Latin & Artinya`,
+    crumbs: [['Semenit Islam', '/'], ["Al-Qur'an", '/surat/'], [`Surat ${nid}`, idUrl]],
     alt: { lang: 'en', url: enUrl },
-    body: `<p class="lead">Surat ${esc(name)} artinya “${esc(mean)}”. Surat ke-${n} dalam Al-Qur'an, terdiri dari ${ayat} ayat, dan termasuk golongan ${gol}.</p>
-${share(`📖 *Surat ${name}* (${ar}) lengkap ${ayat} ayat: Arab, latin & artinya.\n\nBaca di sini, gratis tanpa iklan:\n${SITE}${idUrl}`, 'Bagikan surat ini', 'Salin link')}
+    body: `<p class="lead">Surat ${esc(nid)}${esc(aka)} artinya “${esc(mean)}”. Surat ke-${n} dalam Al-Qur'an, terdiri dari ${ayat} ayat, dan termasuk golongan ${gol}.</p>
+${share(`📖 *Surat ${nid}* (${ar}) lengkap ${ayat} ayat: Arab, latin & artinya.\n\nBaca di sini, gratis tanpa iklan:\n${SITE}${idUrl}`, 'Bagikan surat ini', 'Salin link')}
 <div class="cta"><div><b>Dengarkan murottal per ayat</b><small>Gratis, tanpa iklan, tanpa download. Ada jadwal sholat, dzikir & doa harian.</small></div><a href="/?s=${n}#quran">Buka di aplikasi</a></div>
 ${bsm}
 ${vid}
-<div class="pn">${prev ? `<a href="/surat/${prev[0]}/">← ${prev[2]}. ${esc(prev[1])}</a>` : '<span></span>'}${next ? `<a href="/surat/${next[0]}/">${next[2]}. ${esc(next[1])} →</a>` : '<span></span>'}</div>
+${n === 2 ? '<p class="f">Ayat Kursi adalah ayat ke-255 surat ini. <a href="/ayat-kursi/">Baca Ayat Kursi beserta keutamaannya →</a></p>' : ''}
+<div class="pn">${prev ? `<a href="/surat/${prev[0]}/">← ${prev[2]}. ${esc(idn(prev[2]))}</a>` : '<span></span>'}${next ? `<a href="/surat/${next[0]}/">${next[2]}. ${esc(idn(next[2]))} →</a>` : '<span></span>'}</div>
 <div class="more"><a href="/surat/">Daftar 114 surat</a><a href="/doa/">Doa harian</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a></div>`,
     fab: [`/?s=${n}#quran`, 'Baca & dengarkan di aplikasi →']
   }));
@@ -139,13 +145,13 @@ ${ven}
 });
 
 // Index pages
-const listId = SURAH.map((s, i) => `<li><a href="/surat/${slugs[i]}/"><span class="no">${i + 1}</span><span><b>${esc(s[0])}</b><small>${esc(s[1])} · ${s[3]} ayat</small></span><span class="ara" lang="ar">${esc(s[2])}</span></a></li>`).join('');
+const listId = SURAH.map((s, i) => `<li><a href="/surat/${slugs[i]}/"><span class="no">${i + 1}</span><span><b>${esc(idn(i + 1))}</b><small>${esc(ID_MEAN[i + 1] || s[1])} · ${s[3]} ayat</small></span><span class="ara" lang="ar">${esc(s[2])}</span></a></li>`).join('');
 write('surat/index.html', page({
   lang: 'id', url: '/surat/', title: "Al-Qur'an 114 Surat Lengkap: Arab, Latin & Artinya · Semenit Islam",
   desc: "Daftar lengkap 114 surat Al-Qur'an dengan teks Arab, latin, dan terjemahan Indonesia per ayat. Gratis, tanpa iklan.",
   h1: "Al-Qur'an 114 Surat: Arab, Latin & Artinya", type: 'CollectionPage',
   crumbs: [['Semenit Islam', '/'], ["Al-Qur'an", '/surat/']], alt: { lang: 'en', url: '/en/surah/' },
-  body: `<p class="lead">Pilih surat untuk membaca teks Arab, latin, dan artinya per ayat.</p><ul class="grid">${listId}</ul><div class="more"><a href="/doa/">Doa harian</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a></div>`,
+  body: `<p class="lead">Pilih surat untuk membaca teks Arab, latin, dan artinya per ayat.</p><ul class="grid">${listId}</ul><div class="more"><a href="/ayat-kursi/">Ayat Kursi</a><a href="/doa/">Doa harian</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a></div>`,
   fab: ['/#quran', 'Buka di aplikasi →']
 }));
 const listEn = SURAH.map((s, i) => `<li><a href="/en/surah/${slugs[i]}/"><span class="no">${i + 1}</span><span><b>${esc(s[0])}</b><small>${s[3]} verses</small></span><span class="ara" lang="ar">${esc(s[2])}</span></a></li>`).join('');
@@ -197,15 +203,61 @@ write('doa/index.html', page({
   crumbs: [['Semenit Islam', '/'], ['Doa harian', '/doa/']],
   body: `<p class="lead">${all.length} doa dan dzikir dari Al-Qur'an dan hadits shahih, lengkap dengan sumbernya.</p>
 ${cats.map(c => `<h3 class="cat">${esc(c)}</h3><div class="more">${all.filter(d => d.cat === c).map(d => `<a href="/doa/${d.slug}/">${esc(d.t)}</a>`).join('')}</div>`).join('\n')}
-<div class="more"><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a><a href="/dzikir-setelah-sholat/">Dzikir setelah sholat</a><a href="/surat/">Al-Qur'an</a></div>`,
+<div class="more"><a href="/ayat-kursi/">Ayat Kursi</a><a href="/dzikir-pagi/">Dzikir pagi</a><a href="/dzikir-petang/">Dzikir petang</a><a href="/dzikir-setelah-sholat/">Dzikir setelah sholat</a><a href="/surat/">Al-Qur'an</a></div>`,
   fab: ['/#doa', 'Buka di aplikasi →']
 }));
 add(['/doa/']);
 
+/* ---------- Ayat Kursi ---------- */
+{
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'q', '2.json'), 'utf8')).v[254];
+  const en = JSON.parse(fs.readFileSync(path.join(ROOT, 'q', 'en', '2.json'), 'utf8'))[254];
+  const clean = t => String(t || '').replace(/(?<=[^\s\d(])\d{1,4}\)/g, '').replace(/\s+/g, ' ').trim();
+  const arK = v[0], latK = clean(v[2]), trK = clean(v[1]);
+  write('ayat-kursi/index.html', page({
+    lang: 'id', url: '/ayat-kursi/', title: 'Ayat Kursi: Arab, Latin, Artinya & Keutamaannya (QS. Al-Baqarah 255) · Semenit Islam',
+    desc: 'Bacaan Ayat Kursi lengkap: teks Arab, latin, dan artinya (QS. Al-Baqarah: 255), beserta keutamaannya dari hadits shahih: ayat paling agung, dibaca sebelum tidur dan setelah sholat.',
+    h1: 'Ayat Kursi: Arab, Latin & Artinya', alt: { lang: 'en', url: '/en/ayatul-kursi/' },
+    crumbs: [['Semenit Islam', '/'], ["Al-Qur'an", '/surat/'], ['Ayat Kursi', '/ayat-kursi/']],
+    body: `<p class="lead">Ayat Kursi adalah ayat ke-255 dari <a href="/surat/al-baqarah/#255">Surat Al-Baqarah</a>. Dinamakan Ayat Kursi karena di dalamnya disebutkan Kursi Allah yang meliputi langit dan bumi.</p>
+${share(`🤲 *Ayat Kursi* (QS. Al-Baqarah: 255)\n\n${arK}\n\n${latK}\n\nArtinya: ${trK}\n\nBaca keutamaannya: ${SITE}/ayat-kursi/`)}
+<article><span class="n">QS. Al-Baqarah: 255</span>
+<p class="ar" lang="ar">${esc(arK)}</p>
+<p class="lat">${esc(latK)}</p>
+<p class="tr"><b>Artinya:</b> ${esc(trK)}</p></article>
+<article><h2>Keutamaan Ayat Kursi</h2>
+<p class="tr"><b>1. Ayat paling agung dalam Al-Qur'an.</b> Rasulullah ﷺ bertanya kepada Ubay bin Ka'b, ayat apa yang paling agung dalam Kitabullah. Ubay menjawab: Ayat Kursi. Beliau lalu menepuk dadanya dan bersabda: "Selamat atas ilmumu, wahai Abul Mundzir." <span class="src">(HR. Muslim no. 810)</span></p>
+<p class="tr"><b>2. Dibaca sebelum tidur, dijaga Allah hingga pagi.</b> "Jika engkau berbaring di tempat tidurmu, bacalah Ayat Kursi, maka akan senantiasa ada penjaga dari Allah untukmu dan setan tidak akan mendekatimu sampai pagi." <span class="src">(HR. Bukhari no. 2311, 3275, 5010)</span></p>
+<p class="tr"><b>3. Dibaca setiap selesai sholat wajib.</b> "Siapa yang membaca Ayat Kursi setiap selesai sholat wajib, tidak ada yang menghalanginya masuk surga kecuali kematian." <span class="src">(HR. An-Nasa'i dalam As-Sunan Al-Kubra no. 9848; dishahihkan Al-Albani dalam Shahih Al-Jami' no. 6464)</span></p></article>
+<div class="cta"><div><b>Baca Ayat Kursi setelah sholat & sebelum tidur</b><small>Ada di dzikir setelah sholat dan dzikir pagi-petang, lengkap dengan penghitung. Gratis, tanpa iklan.</small></div><a href="/?s=2&a=255#quran">Buka di aplikasi</a></div>
+<div class="more"><a href="/surat/al-baqarah/">Surat Al-Baqarah</a><a href="/dzikir-setelah-sholat/">Dzikir setelah sholat</a><a href="/doa/doa-sebelum-tidur/">Doa sebelum tidur</a><a href="/surat/al-ikhlas/">Surat Al-Ikhlas</a><a href="/surat/al-falaq/">Al-Falaq</a><a href="/surat/an-nas/">An-Nas</a></div>`,
+    fab: ['/?s=2&a=255#quran', 'Buka di aplikasi →']
+  }));
+  write('en/ayatul-kursi/index.html', page({
+    lang: 'en', url: '/en/ayatul-kursi/', title: 'Ayatul Kursi in Arabic, Transliteration & English (Qur\'an 2:255) · Semenit Islam',
+    desc: 'Read Ayatul Kursi (the Verse of the Throne, Qur\'an 2:255) in Arabic with transliteration and English translation, plus its virtues from authentic hadith.',
+    h1: 'Ayatul Kursi (Verse of the Throne): Arabic, Transliteration & English', alt: { lang: 'id', url: '/ayat-kursi/' },
+    crumbs: [['Semenit Islam', '/'], ["Qur'an", '/en/surah/'], ['Ayatul Kursi', '/en/ayatul-kursi/']],
+    body: `<p class="lead">Ayatul Kursi is verse 255 of <a href="/en/surah/al-baqarah/#255">Surah Al-Baqarah</a>.</p>
+${share(`Ayatul Kursi (Qur'an 2:255) in Arabic, transliteration & English:\n${SITE}/en/ayatul-kursi/`, 'Share on WhatsApp', 'Copy text')}
+<article><span class="n">Qur'an 2:255</span>
+<p class="ar" lang="ar">${esc(arK)}</p>
+<p class="lat">${esc(latK)}</p>
+<p class="tr">${esc(clean(en))}</p></article>
+<article><h2>Virtues</h2>
+<p class="tr"><b>The greatest verse in the Qur'an.</b> The Prophet ﷺ asked Ubayy ibn Ka'b which verse in the Book of Allah is the greatest; he answered Ayatul Kursi, and the Prophet ﷺ congratulated him on his knowledge. <span class="src">(Sahih Muslim 810)</span></p>
+<p class="tr"><b>Protection through the night.</b> Whoever recites it when going to bed will have a guardian from Allah, and no devil will come near him until morning. <span class="src">(Sahih al-Bukhari 2311, 3275, 5010)</span></p>
+<p class="tr"><b>After every obligatory prayer.</b> Nothing prevents the one who recites it after each obligatory prayer from entering Paradise except death. <span class="src">(an-Nasa'i, as-Sunan al-Kubra 9848; graded sahih by al-Albani)</span></p></article>
+<div class="cta"><div><b>Listen verse by verse</b><small>Free, no ads, no download.</small></div><a href="/?s=2&a=255#quran">Open the app</a></div>`,
+    fab: ['/?s=2&a=255#quran', 'Open the app →']
+  }));
+  add(['/ayat-kursi/', '/en/ayatul-kursi/']);
+}
+
 /* ---------- sitemap ---------- */
 const smPath = path.join(ROOT, 'sitemap.xml');
 let sm = fs.readFileSync(smPath, 'utf8');
-sm = sm.replace(/\s*<url>\s*<loc>[^<]*\/(surat|doa|en\/surah)\/[\s\S]*?<\/url>/g, '');
+sm = sm.replace(/\s*<url>\s*<loc>[^<]*\/(surat|doa|en\/surah|ayat-kursi|en\/ayatul-kursi)\/[\s\S]*?<\/url>/g, '');
 const entries = urls.flat().map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n');
 sm = sm.replace('</urlset>', entries + '\n</urlset>');
 fs.writeFileSync(smPath, sm);
